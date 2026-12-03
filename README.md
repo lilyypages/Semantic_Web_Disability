@@ -1,67 +1,44 @@
-# Kindred Care — Ontology-Based Knowledge System for Parents of Children with Special Needs
+# Kindred Care — Sistem Skrining & Edukasi Disabilitas Anak Berbasis Semantic Web
 
-> Sistem pengetahuan berbasis ontology untuk membantu orang tua anak berkebutuhan khusus memahami kondisi, asesmen, terapi, dan dukungan yang relevan — bukan pengganti diagnosis klinis.
-
----
-
-## 📖 Latar Belakang
-
-Orang tua anak berkebutuhan khusus sering menghadapi kebingungan: memahami kondisi anak, mencari informasi terpercaya, memahami hasil pemeriksaan, menentukan profesional yang tepat, hingga mencari informasi terapi dan pendidikan. Informasi tersebar di berbagai sumber dan sulit dihubungkan satu sama lain.
-
-**Kindred Care** menjawab masalah ini dengan membangun **ontology-based knowledge system** yang menyatukan pengetahuan dari berbagai bidang (perkembangan anak, asesmen, profesional, terapi, pendidikan, dukungan keluarga) ke dalam satu knowledge base. Dengan **ontology reasoning**, sistem dapat memahami keterkaitan antarpengetahuan dan menghubungkan pertanyaan orang tua dengan informasi yang relevan — terstruktur, terhubung, dan berdasarkan sumber tervalidasi ahli.
-
-**Disclaimer:** Sistem ini bersifat **edukatif**. Tidak dapat mendiagnosis, menyingkirkan, atau merekomendasikan terapi untuk anak tertentu. Untuk kekhawatiran serius, konsultasikan ke profesional.
+> Pendamping pra-konsultasi dan basis pengetahuan disabilitas anak (ABK) berbasis **OWL 2 DL, SWRL Reasoning, Apache Jena Fuseki (SPARQL 1.1), dan FastAPI**. Dirancang untuk membantu orang tua memahami tanda tumbuh kembang anak, tingkat urgensi, diagnosis banding, dan langkah persiapan sebelum berkonsultasi dengan dokter profesional — **bukan pengganti diagnosis klinis**.
 
 ---
 
-## 🎯 Dua Modul Utama
+## Arsitektur 5 Tahap
 
-Sistem ini punya **dua modul** yang saling melengkapi:
-
-### 1. 📚 Knowledge Library — *"Saya ingin belajar tentang suatu topik"*
-
-Modul untuk **menjelajahi pengetahuan** secara mandiri. Orang tua bisa browse kategori, kondisi, tanda, asesmen, profesional, terapi, pendidikan, dan dukungan. Setiap halaman kondisi menampilkan 10 area pengetahuan terstruktur yang terhubung ke ontology.
-
-**Cocok untuk:**
-- Orang tua yang sudah tahu topik yang ingin dipelajari
-- Mencari informasi umum tentang kondisi tertentu
-- Memahami istilah (asesmen, profesional, terapi)
-- Belajar sebelum/ sesudah konsultasi dengan profesional
-
-**Alur:** `index.html` → `library.html` → `condition.html`
-
-**Teknologi:** Static HTML + CSS. Konten bisa di-generate dari ontology (via SPARQL) atau diisi manual dari sumber tervalidasi.
+| Tahap | Komponen | File Utama |
+| :-: | :--- | :--- |
+| **1** | **Ontologi (Protégé)** | `ontology/ABK_Ontology.owl` (`v0.3`) — 628+ kelas, **121/121 kondisi** dengan `skos:definition` ramah orang tua, **172 ciri (`Sign`)**, **85 kondisi klinis dengan 11–15 ciri**, `Sex`, `UrgencyLevel` (4 level), `childHasRiskFactor` (17 `RF_*`), `onsetAgeMonths`, `gestationalAgeWeeks`, serta **98 tautan KB eksternal terverifikasi (40 DOID, 45 HPO via EBI OLS4, 13 WHO ICF)**. |
+| **2** | **Penalaran (Reasoning)** | **45 OWL 2 DL `EquivalentClasses`**, **30 aturan SWRL (`SWRL_R01`–`SWRL_R30`)** (triase 4 level, milestone usia/onset/durasi, keamanan diagnosis banding *rule-out*, auto-prematur `<37` minggu, validasi temporal), **35 pasangan `hasDifferentialDiagnosis`**, **8 `DisjointClasses`**, dan **19 kasus uji (`Child_001`–`Child_019`)**. Diuji di Protégé dengan **Pellet / Openllet**. |
+| **3** | **Database & Query (Fuseki)** | `ontology/ABK_Ontology.ttl` (W3C RDF 1.1 Turtle) + **10 query SPARQL 1.1** siap pakai di folder `sparql/` + panduan `sparql/FUSEKI_GUIDE.md`. |
+| **4** | **Backend API (FastAPI)** | `app.py`, `logic/fuseki_client.py`, `logic/clinical_rules.py` — 12 endpoint REST (`/docs` Swagger UI), skor kecocokan berbobot (*Ya* = penuh, *Kadang/Ragu* = `0.5×`, filter jenis kelamin, *risk factor boost*), penyimpanan riwayat `ChildCase` permanen ke Fuseki via **`SPARQL INSERT DATA`**, export `.ttl` terbaru untuk Protégé, dan fallback otomatis `rdflib`. |
+| **5** | **Frontend & Deployment** | `frontend/*.html`, `static/styles.css` (`Source Sans 3` + Lucide Icons), `static/js/*.js` — kuesioner bertahap gaya MBTI (8 pertanyaan/halaman, tombol besar *Ya / Kadang / Tidak*), halaman cetak PDF untuk dokter, Pustaka Kondisi, Detail Kondisi, halaman Riwayat Ontologi, plus `Dockerfile`, `docker-compose.yml`, dan `DEPLOY.md`. |
 
 ---
 
-### 2. 🔍 Guided Exploration — *"Saya ingin memahami apa yang saya amati pada anak"*
+## Cara Menjalankan Lokal
 
-Modul **tanya-jawab terpandu** untuk orang tua yang belum tahu harus mulai dari mana. Sistem memandu dengan pertanyaan bertahap, lalu menjalankan **ontology reasoning** untuk menemukan topik/kondisi yang relevan berdasarkan tanda-tanda yang dipilih.
+### 1. Jalankan Apache Jena Fuseki (Terminal 1)
+```powershell
+cd C:\tools\apache-jena-fuseki
+.\fuseki-server.bat
+```
+Buka `http://localhost:3030` → buat dataset **`abk`** (*Persistent TDB2*) → unggah `ontology/ABK_Ontology.ttl`.
 
-**Cocok untuk:**
-- Orang tua yang bingung harus mencari apa
-- Ingin memahami apakah yang diamati termasuk tanda yang perlu diperhatikan
-- Mencari tahu profesional/asesmen apa yang relevan
+### 2. Jalankan FastAPI Backend + Frontend (Terminal 2)
+```powershell
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8000
+```
+- **Aplikasi Web:** `http://localhost:8000`
+- **Swagger API Docs:** `http://localhost:8000/docs`
+- **Fuseki Web UI:** `http://localhost:3030`
 
-**Alur:** `index.html` → `profile.html` → `basics.html` → `questions.html` → `results.html`
+*(Jika Fuseki belum menyala, backend otomatis berjalan dalam mode fallback lokal `rdflib` dan tetap menyimpan riwayat ke `ontology/cases_history.ttl`.)*
 
-**Teknologi:** Flask + `owlready2` + HermiT reasoner + `scikit-fuzzy`.
-
-**Yang terjadi di balik layar:**
-1. User memilih area concern (komunikasi, pendengaran, dll.)
-2. Sistem menampilkan **checklist tanda spesifik** (Sign K1–P9) dari ontology
-3. User mencentang tanda yang diamati + durasi + lokasi pengamatan
-4. Flask membuat `ChildCase` sementara di ontology
-5. HermiT reasoner menginferensi class turunan (`SuspectedASD`, `SuspectedADHDCombined`, `RedFlagCase`, dll.)
-6. Query `hasCoreSign` / `hasSupportingSign` untuk menemukan kondisi terkait
-7. Fuzzy system menghitung skor urgensi (0–100)
-8. Hasil ditampilkan di `results.html` dengan **evidence** (kenapa topik muncul) dan **rekomendasi** (asesmen, profesional, terapi)
-
-**Fitur khusus:**
-- **Red flag detection** — tanda regresi (K6), halusinasi/penarikan sosial (P7), dan kejang (F4) otomatis memicu peringatan rujukan segera
-- **Evidence transparency** — setiap topik yang muncul disertai alasan (sign mana yang match)
-- **Tidak ada diagnosis** — sistem hanya menampilkan topik untuk dieksplorasi lebih lanjut
+Lihat **[DEPLOY.md](DEPLOY.md)** untuk panduan Docker Compose dan deploy gratis (GitHub Pages + Cloud Backend).
 
 ---
 
-## 🏗️ Arsitektur
+## Disclaimer Medis
+Sistem ini bersifat **edukatif dan pra-konsultasi**. Tidak menggantikan pemeriksaan, diagnosis klinis, maupun resep terapi dari dokter spesialis anak, psikolog klinis, atau tenaga medis profesional.
