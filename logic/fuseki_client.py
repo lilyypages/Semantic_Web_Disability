@@ -11,8 +11,10 @@ from typing import Any
 import httpx
 
 BASE_IRI = "http://www.semanticweb.org/ontologies/special-needs-disability#"
+FUSEKI_ENV_SET = bool(os.getenv("FUSEKI_URL"))
 FUSEKI_BASE_URL = os.getenv("FUSEKI_URL", "http://localhost:3030").rstrip("/")
 FUSEKI_DATASET = os.getenv("FUSEKI_DATASET", "abk")
+IS_VERCEL = bool(os.getenv("VERCEL"))
 
 SPARQL_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/sparql"
 UPDATE_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/update"
@@ -103,82 +105,103 @@ def _get_local_graph():
 
 
 def check_fuseki_health() -> dict[str, Any]:
-    """Cek apakah Fuseki server & dataset 'abk' aktif."""
+    """Cek apakah Fuseki server aktif; jika di Vercel tanpa FUSEKI_URL, cek graf lokal rdflib."""
+    if not (IS_VERCEL and not FUSEKI_ENV_SET):
+        try:
+            resp = httpx.post(
+                SPARQL_ENDPOINT,
+                data={"query": "SELECT (COUNT(*) AS ?triples) WHERE { ?s ?p ?o }"},
+                headers={"Accept": "application/sparql-results+json"},
+                timeout=3.0,
+            )
+            resp.raise_for_status()
+            bindings = resp.json().get("results", {}).get("bindings", [])
+            triples = int(bindings[0]["triples"]["value"]) if bindings else 0
+            return {
+                "connected": True,
+                "mode": "fuseki",
+                "endpoint": SPARQL_ENDPOINT,
+                "triples": triples,
+            }
+        except Exception as exc:
+            err_msg = str(exc)
+    else:
+        err_msg = "FUSEKI_URL tidak diset di Vercel; memakai mode lokal rdflib."
+
     try:
-        resp = httpx.post(
-            SPARQL_ENDPOINT,
-            data={"query": "SELECT (COUNT(*) AS ?triples) WHERE { ?s ?p ?o }"},
-            headers={"Accept": "application/sparql-results+json"},
-            timeout=3.0,
-        )
-        resp.raise_for_status()
-        bindings = resp.json().get("results", {}).get("bindings", [])
-        triples = int(bindings[0]["triples"]["value"]) if bindings else 0
-        return {
-            "connected": True,
-            "mode": "fuseki",
-            "endpoint": SPARQL_ENDPOINT,
-            "triples": triples,
-        }
-    except Exception as exc:
+        g = _get_local_graph()
         return {
             "connected": False,
             "mode": "local_rdflib_fallback",
-            "endpoint": SPARQL_ENDPOINT,
-            "error": str(exc),
+            "ttl_exists": TTL_PATH.exists(),
+            "triples": len(g),
+            "note": err_msg,
+        }
+    except Exception as exc2:
+        return {
+            "connected": False,
+            "mode": "error",
+            "ttl_exists": TTL_PATH.exists(),
+            "error": str(exc2),
         }
 
 
 def run_sparql_select(query: str) -> tuple[list[dict[str, str]], str]:
     """
-    Jalankan SPARQL SELECT ke Fuseki. Jika Fuseki offline, otomatis fallback ke rdflib lokal.
-    Returns: (rows, source_mode)
+    Jalankan SPARQL SELECT ke Fuseki. Jika Fuseki offline (atau di Vercel tanpa FUSEKI_URL),
+    otomatis jalankan di rdflib lokal.
     """
     full_query = query if "PREFIX :" in query else PREFIXES + "\n" + query
-    try:
-        resp = httpx.post(
-            SPARQL_ENDPOINT,
-            data={"query": full_query},
-            headers={"Accept": "application/sparql-results+json"},
-            timeout=10.0,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        rows: list[dict[str, str]] = []
-        for binding in data.get("results", {}).get("bindings", []):
-            rows.append({k: v.get("value", "") for k, v in binding.items()})
-        return rows, "fuseki"
-    except Exception:
-        g = _get_local_graph()
-        qres = g.query(full_query)
-        var_names = [str(v) for v in qres.vars]
-        rows = []
-        for r in qres:
-            row_dict = {}
-            for idx, vn in enumerate(var_names):
-                val = r[idx]
-                if val is not None:
-                    row_dict[vn] = str(val)
-            rows.append(row_dict)
-        return rows, "local_rdflib_fallback"
+    if not (IS_VERCEL and not FUSEKI_ENV_SET):
+        try:
+            resp = httpx.post(
+                SPARQL_ENDPOINT,
+                data={"query": full_query},
+                headers={"Accept": "application/sparql-results+json"},
+                timeout=10.0,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            rows: list[dict[str, str]] = []
+            for binding in data.get("results", {}).get("bindings", []):
+                rows.append({k: v.get("value", "") for k, v in binding.items()})
+            return rows, "fuseki"
+        except Exception:
+            pass
+
+    g = _get_local_graph()
+    qres = g.query(full_query)
+    var_names = [str(v) for v in qres.vars]
+    rows = []
+    for r in qres:
+        row_dict = {}
+        for idx, vn in enumerate(var_names):
+            val = r[idx]
+            if val is not None:
+                row_dict[vn] = str(val)
+        rows.append(row_dict)
+    return rows, "local_rdflib_fallback"
 
 
 def run_sparql_update(update_query: str) -> str:
     """Jalankan SPARQL UPDATE (INSERT DATA / DELETE WHERE) ke Fuseki, fallback ke rdflib."""
     full_update = update_query if "PREFIX :" in update_query else PREFIXES + "\n" + update_query
-    try:
-        resp = httpx.post(
-            UPDATE_ENDPOINT,
-            data={"update": full_update},
-            headers={"Content-Type": "application/x-www-form-urlencoded"},
-            timeout=10.0,
-        )
-        resp.raise_for_status()
-        return "fuseki"
-    except Exception:
-        g = _get_local_graph()
-        g.update(full_update)
-        return "local_rdflib_fallback"
+    if not (IS_VERCEL and not FUSEKI_ENV_SET):
+        try:
+            resp = httpx.post(
+                UPDATE_ENDPOINT,
+                data={"update": full_update},
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                timeout=10.0,
+            )
+            resp.raise_for_status()
+            return "fuseki"
+        except Exception:
+            pass
+
+    g = _get_local_graph()
+    g.update(full_update)
+    return "local_rdflib_fallback"
 
 
 # ==============================================================================
@@ -249,26 +272,25 @@ def fetch_all_signs() -> tuple[list[dict[str, Any]], str]:
 
 
 def fetch_all_risk_factors() -> tuple[list[dict[str, Any]], str]:
-    """Query tunggal yang cepat baik di Fuseki TDB2 polos maupun dengan reasoner."""
-    query = """
+    """Query tunggal yang cepat dan kompatibel penuh dengan Fuseki maupun rdflib."""
+    query = f"""
     SELECT ?rf ?rfClass
            (SAMPLE(?lbl) AS ?label)
            (SAMPLE(?clsLbl) AS ?classLabel)
            (SAMPLE(?catLbl) AS ?categoryLabel)
-    WHERE {
+    WHERE {{
       ?rf a ?rfClass .
       ?rfClass rdfs:subClassOf+ :RiskFactor .
-      FILTER(STRSTARTS(STR(?rf), CONCAT(STR(:), "RF_")))
-      OPTIONAL { ?rf rdfs:label ?lbl . }
-      OPTIONAL { ?rfClass rdfs:label ?clsLbl . }
-      OPTIONAL {
+      FILTER(STRSTARTS(STR(?rf), "{BASE_IRI}RF_"))
+      OPTIONAL {{ ?rf rdfs:label ?lbl . }}
+      OPTIONAL {{ ?rfClass rdfs:label ?clsLbl . }}
+      OPTIONAL {{
         ?rfClass rdfs:subClassOf* ?cat .
         ?cat rdfs:subClassOf :RiskFactor ;
              rdfs:label ?catLbl .
-      }
-    }
+      }}
+    }}
     GROUP BY ?rf ?rfClass
-    ORDER BY ?categoryLabel ?label
     """
     rows, mode = run_sparql_select(query)
     items = [
@@ -280,6 +302,7 @@ def fetch_all_risk_factors() -> tuple[list[dict[str, Any]], str]:
         }
         for r in rows
     ]
+    items.sort(key=lambda x: (x["category"], x["label"]))
     return items, mode
 
 
@@ -315,7 +338,6 @@ def fetch_all_conditions() -> tuple[list[dict[str, Any]], str]:
       }
     }
     GROUP BY ?cond
-    ORDER BY ?parentLabel ?label
     """
     rows, mode = run_sparql_select(query)
     items = [
@@ -331,6 +353,7 @@ def fetch_all_conditions() -> tuple[list[dict[str, Any]], str]:
         }
         for r in rows
     ]
+    items.sort(key=lambda x: (x["category"], x["label"]))
     return items, mode
 
 
@@ -469,7 +492,6 @@ def fetch_condition_detail(condition_id: str) -> tuple[dict[str, Any] | None, st
       OPTIONAL {{ ?target skos:definition ?tDef . }}
     }}
     GROUP BY ?relType ?target
-    ORDER BY ?relType ?label
     """
     d_rows, _ = run_sparql_select(ddx_q)
     ddx_list, comorb_list = [], []
@@ -723,7 +745,7 @@ def fetch_ontology_stats() -> tuple[dict[str, int], str]:
     q_conds = "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c rdfs:subClassOf+ :DisabilityCondition . FILTER(?c != :StrongSignProfileCondition) }"
     q_signs = "SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s :signCode ?code }"
     q_cases = "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c a :ChildCase }"
-    q_user_cases = 'SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c a :ChildCase . FILTER(STRSTARTS(STR(?c), CONCAT(STR(:), "Child_Web_"))) }'
+    q_user_cases = f'SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ ?c a :ChildCase . FILTER(STRSTARTS(STR(?c), "{BASE_IRI}Child_Web_")) }}'
     q_swrl = "SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r a <http://www.w3.org/2003/11/swrl#Imp> }"
 
     r_tr, mode = run_sparql_select(q_triples)
@@ -903,7 +925,7 @@ def _append_to_history_ttl(case_id: str, triples: list[str]) -> None:
 def fetch_case_history(only_user_cases: bool = False) -> tuple[list[dict[str, Any]], str]:
     """Ambil daftar riwayat ChildCase yang tersimpan di Fuseki/ontologi."""
     filter_user = (
-        'FILTER(STRSTARTS(STR(?child), CONCAT(STR(:), "Child_Web_")))'
+        f'FILTER(STRSTARTS(STR(?child), "{BASE_IRI}Child_Web_"))'
         if only_user_cases
         else ""
     )
@@ -948,7 +970,6 @@ def fetch_case_history(only_user_cases: bool = False) -> tuple[list[dict[str, An
       }}
     }}
     GROUP BY ?child
-    ORDER BY DESC(?recordedAt) ?child
     """
     rows, mode = run_sparql_select(query)
     items = []
@@ -972,6 +993,7 @@ def fetch_case_history(only_user_cases: bool = False) -> tuple[list[dict[str, An
             "inferred_classes": [x.strip() for x in r.get("inferredClasses", "").split(",") if x.strip()],
             "summary_note": r.get("summaryNote") or r.get("definition") or "",
         })
+    items.sort(key=lambda x: (x["recorded_at"] or "", x["case_id"]), reverse=True)
     return items, mode
 
 
