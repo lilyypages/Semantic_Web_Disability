@@ -1,0 +1,41 @@
+# ==============================================================================
+# Query 06: Evaluasi Triase Urgensi (4 Level) & Peringatan Keamanan Klinis
+# Mengambil seluruh gejala yang memiliki urgensi bawaan / red flag / batas milestone
+# berdasarkan daftar kode gejala input + usia anak (?ageMonths).
+# Cocok untuk: Triage cepat di Fuseki / FastAPI.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?code
+       (SAMPLE(?def) AS ?deskripsiGejala)
+       (SAMPLE(?rf) AS ?isRedFlag)
+       (SAMPLE(?urgLbl) AS ?levelUrgensi)
+       (SAMPLE(?mile) AS ?batasUsiaMilestoneBulan)
+       ?statusMilestone
+WHERE {
+  # Contoh input: anak usia 36 bulan dengan jalan jinjit (F8), kaku otot (F9), dan Gowers sign (F15)
+  VALUES ?code { "F8" "F9" "F15" "F1" }
+  BIND(36 AS ?ageMonths)
+
+  ?sign :signCode ?code .
+  OPTIONAL { ?sign skos:definition ?def . }
+  OPTIONAL { ?sign :isRedFlag ?rf . }
+  OPTIONAL {
+    ?sign :hasUrgency ?urg .
+    ?urg rdfs:label ?urgLbl .
+  }
+  OPTIONAL { ?sign :milestoneMaxAgeMonths ?mile . }
+
+  BIND(
+    IF(BOUND(?mile) && ?ageMonths >= ?mile,
+       CONCAT("MELAMPAUI MILESTONE (usia ", STR(?ageMonths), " bln >= batas ", STR(?mile), " bln)"),
+       IF(BOUND(?mile),
+          CONCAT("Masih dalam rentang pantau (batas ", STR(?mile), " bln)"),
+          "Gejala klinis umum (non-milestone)"))
+    AS ?statusMilestone
+  )
+}
+GROUP BY ?code ?statusMilestone
+ORDER BY DESC(?isRedFlag) ?levelUrgensi ?code

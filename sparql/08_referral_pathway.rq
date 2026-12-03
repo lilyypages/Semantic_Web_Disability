@@ -1,0 +1,33 @@
+# ==============================================================================
+# Query 08: Jalur Rujukan Profesional Berjenjang (Property Path refersTo+)
+# Menunjukkan alur rujukan dari Fasilitas Kesehatan Primer (Kader/Bidan/Dokter Anak)
+# hingga dokter spesialis dan terapis.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?asalLabel ?tujuanLangsungLabel ?tujuanLanjutanLabel
+WHERE {
+  VALUES ?asal { :NurseMidwifePosyanduCadre :Pediatrician }
+  ?asal rdfs:label ?asalLabel .
+
+  # Rujukan tingkat 1
+  ?asal rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :refersTo ;
+    owl:someValuesFrom ?tujuanLangsung
+  ] .
+  ?tujuanLangsung rdfs:label ?tujuanLangsungLabel .
+
+  # Rujukan tingkat 2 (opsional)
+  OPTIONAL {
+    ?tujuanLangsung rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :refersTo ;
+      owl:someValuesFrom ?tujuanLanjutan
+    ] .
+    ?tujuanLanjutan rdfs:label ?tujuanLanjutanLabel .
+  }
+}
+ORDER BY ?asalLabel ?tujuanLangsungLabel ?tujuanLanjutanLabel

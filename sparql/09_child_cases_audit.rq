@@ -1,0 +1,44 @@
+# ==============================================================================
+# Query 09: Audit Seluruh 19 Kasus Uji (Child_001 - Child_019) di Fuseki
+# Menampilkan profil lengkap pasien (usia, sex, onset, durasi, gestasi, gejala,
+# faktor risiko) beserta jenis kelas yang sudah ter-assert / ter-infer.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?child
+       (SAMPLE(?sexLbl) AS ?sex)
+       (SAMPLE(?age) AS ?ageMonths)
+       (SAMPLE(?onset) AS ?onsetMonths)
+       (SAMPLE(?dur) AS ?durationMonths)
+       (SAMPLE(?gest) AS ?gestWeeks)
+       (SAMPLE(?set) AS ?settings)
+       (GROUP_CONCAT(DISTINCT ?code; SEPARATOR=", ") AS ?observedSigns)
+       (GROUP_CONCAT(DISTINCT ?rfLbl; SEPARATOR=", ") AS ?riskFactors)
+       (GROUP_CONCAT(DISTINCT ?urgLbl; SEPARATOR=", ") AS ?inferredUrgency)
+       (SAMPLE(?def) AS ?deskripsiKasus)
+WHERE {
+  ?child a :ChildCase .
+  OPTIONAL { ?child skos:definition ?def . }
+  OPTIONAL { ?child :hasSex ?s . ?s rdfs:label ?sexLbl . }
+  OPTIONAL { ?child :patientAgeMonths ?age . }
+  OPTIONAL { ?child :onsetAgeMonths ?onset . }
+  OPTIONAL { ?child :symptomDurationMonths ?dur . }
+  OPTIONAL { ?child :gestationalAgeWeeks ?gest . }
+  OPTIONAL { ?child :observedSettingsCount ?set . }
+  OPTIONAL {
+    ?child :hasObservedSign ?sign .
+    ?sign :signCode ?code .
+  }
+  OPTIONAL {
+    ?child :childHasRiskFactor ?rf .
+    ?rf rdfs:label ?rfLbl .
+  }
+  OPTIONAL {
+    ?child :hasUrgency ?urg .
+    ?urg rdfs:label ?urgLbl .
+  }
+}
+GROUP BY ?child
+ORDER BY ?child

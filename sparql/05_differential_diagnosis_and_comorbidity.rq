@@ -1,0 +1,58 @@
+# ==============================================================================
+# Query 05: Diagnosis Banding (DDx) & Komorbiditas (Termasuk Role Chain Impact)
+# Membantu dokter & orang tua melihat kondisi mirip yang wajib disingkirkan
+# serta kondisi penyerta yang sering muncul bersamaan.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?cond ?jenisRelasi ?targetCond
+       (SAMPLE(?tLabel) AS ?namaKondisiTerkait)
+       (SAMPLE(?tDef) AS ?penjelasanSingkat)
+WHERE {
+  VALUES ?cond { :AutismSpectrumDisorder }
+  ?cond rdfs:subClassOf* ?ancestor .
+
+  {
+    # 1. Diagnosis Banding (hasDifferentialDiagnosis)
+    ?ancestor rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasDifferentialDiagnosis ;
+      owl:someValuesFrom ?targetCond
+    ] .
+    BIND("Diagnosis Banding (Perlu Disingkirkan Dokter)" AS ?jenisRelasi)
+  }
+  UNION
+  {
+    # 2. Komorbiditas langsung (hasComorbidity)
+    ?ancestor rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasComorbidity ;
+      owl:someValuesFrom ?targetCond
+    ] .
+    BIND("Komorbiditas (Sering Muncul Bersamaan)" AS ?jenisRelasi)
+  }
+  UNION
+  {
+    # 3. Komorbiditas turunan via property chain: hasDevelopmentalImpact o hasSecondaryCondition
+    ?ancestor rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasDevelopmentalImpact ;
+      owl:someValuesFrom ?impact
+    ] .
+    ?impact rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasSecondaryCondition ;
+      owl:someValuesFrom ?targetCond
+    ] .
+    BIND("Komorbiditas Sekunder (via Dampak Perkembangan)" AS ?jenisRelasi)
+  }
+
+  FILTER(?targetCond != ?cond)
+  OPTIONAL { ?targetCond rdfs:label ?tLabel . }
+  OPTIONAL { ?targetCond skos:definition ?tDef . }
+}
+GROUP BY ?cond ?jenisRelasi ?targetCond
+ORDER BY ?jenisRelasi ?namaKondisiTerkait

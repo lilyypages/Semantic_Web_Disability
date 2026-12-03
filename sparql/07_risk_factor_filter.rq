@@ -1,0 +1,49 @@
+# ==============================================================================
+# Query 07: Pemetaan Faktor Risiko Anak (Prematur, BBLR, Asfiksia, TORCH, dll.)
+# Menemukan seluruh kondisi disabilitas yang terkait dengan faktor risiko anak
+# beserta tingkat urgensi dan instrumen skrining dini yang disarankan.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?cond
+       (SAMPLE(?condLbl) AS ?kondisiBerisiko)
+       (SAMPLE(?urgLbl) AS ?urgensi)
+       (GROUP_CONCAT(DISTINCT ?rfLbl; SEPARATOR=", ") AS ?faktorRisikoCocok)
+       (GROUP_CONCAT(DISTINCT ?scrLbl; SEPARATOR=", ") AS ?skriningDiniDisarankan)
+       (SAMPLE(?gp) AS ?catatanPeriodeEmas)
+WHERE {
+  # Contoh riwayat faktor risiko anak: Prematur, Asfiksia lahir, Rubella
+  VALUES ?childRF { :Prematurity :HypoxicIschemicInjury :Rubella }
+
+  # Cocokkan baik langsung maupun via kelas induk faktor risiko (misal Rubella -> MaternalInfection)
+  ?childRF rdfs:subClassOf* ?rfClass .
+
+  ?cond rdfs:subClassOf* ?ancestor .
+  ?ancestor rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :hasRiskFactor ;
+    owl:someValuesFrom ?rfClass
+  ] .
+
+  # Filter hanya kondisi klinis (bukan kelas abstrak teratas)
+  ?cond rdfs:subClassOf+ :DisabilityCondition .
+  ?cond rdfs:label ?condLbl .
+  ?childRF rdfs:label ?rfLbl .
+
+  OPTIONAL {
+    ?cond rdfs:subClassOf* ?uAnc .
+    ?uAnc rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasUrgency ; owl:hasValue ?urg ] .
+    ?urg rdfs:label ?urgLbl .
+  }
+  OPTIONAL {
+    ?cond rdfs:subClassOf* ?sAnc .
+    ?sAnc rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :screenedBy ; owl:someValuesFrom ?scr ] .
+    ?scr rdfs:label ?scrLbl .
+  }
+  OPTIONAL { ?cond :goldenPeriodNote ?gp . }
+}
+GROUP BY ?cond
+ORDER BY DESC(COUNT(DISTINCT ?rfLbl)) ?kondisiBerisiko

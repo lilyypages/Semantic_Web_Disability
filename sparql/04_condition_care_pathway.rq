@@ -1,0 +1,55 @@
+# ==============================================================================
+# Query 04: Alur Penanganan Lengkap per Kondisi (Pewarisan rdfs:subClassOf*)
+# Mengambil: Skrining, Diagnosis, Profesional, Manajemen, Terapi, Pendidikan,
+# Alat Bantu, Dampak Domain Perkembangan, dan Tantangan.
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cond ?kategoriRelasi
+       (GROUP_CONCAT(DISTINCT ?itemLabel; SEPARATOR=" | ") AS ?daftarRekomendasi)
+WHERE {
+  VALUES ?cond { :AutismSpectrumDisorder }
+
+  # Pewarisan dari kelas induknya (misal SpasticCP mewarisi dari CerebralPalsy)
+  ?cond rdfs:subClassOf* ?ancestor .
+
+  {
+    VALUES (?prop ?kategoriRelasi) {
+      (:screenedBy          "1_Instrumen_Skrining")
+      (:diagnosedBy         "2_Instrumen_Diagnosis")
+      (:handledBy           "3_Dokter_dan_Profesional")
+      (:managedBy           "4_Manajemen_dan_Medis")
+      (:treatedBy           "5_Terapi")
+      (:hasEducationSupport "6_Dukungan_Pendidikan")
+      (:usesAssistiveTech   "7_Alat_Bantu")
+      (:hasRiskFactor       "8_Faktor_Risiko")
+      (:facesChallenge      "9_Tantangan")
+    }
+    ?ancestor rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty ?prop ;
+      owl:someValuesFrom ?item
+    ] .
+    ?item rdfs:label ?itemLabel .
+  }
+  UNION
+  {
+    # Dampak terhadap domain perkembangan (via hasDevelopmentalImpact -> affectsDomain)
+    ?ancestor rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasDevelopmentalImpact ;
+      owl:someValuesFrom ?impact
+    ] .
+    ?impact rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :affectsDomain ;
+      owl:someValuesFrom ?domain
+    ] .
+    ?domain rdfs:label ?itemLabel .
+    BIND("8b_Domain_Terdampak" AS ?kategoriRelasi)
+  }
+}
+GROUP BY ?cond ?kategoriRelasi
+ORDER BY ?kategoriRelasi

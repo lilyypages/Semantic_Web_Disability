@@ -1,0 +1,103 @@
+# ==============================================================================
+# Query 02: Diagnosis / Skrining Berbasis Rasio Kecocokan Gejala (>=10 Ciri)
+# Contoh uji: Anak dengan 7 ciri Tourette Syndrome (F28, F29, F30, K15, K16, P42, F3)
+# Ganti daftar VALUES ?inputCode sesuai gejala yang dipilih orang tua.
+# ==============================================================================
+PREFIX :        <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?cond
+       (SAMPLE(?lbl) AS ?namaKondisi)
+       (SAMPLE(?urgLbl) AS ?urgensiBawaan)
+       ?matchedCore
+       ?matchedSupp
+       ?totalMatched
+       ?totalSigns
+       ?matchPercent
+       ?weightedScore
+       ?tingkatKecocokan
+       (GROUP_CONCAT(DISTINCT ?matchedCode; SEPARATOR=", ") AS ?gejalaCocok)
+       (SAMPLE(?def) AS ?penjelasanSingkat)
+WHERE {
+  # --- Subquery 1: Hitung total ciri (Core + Supporting) tiap kondisi ---
+  {
+    SELECT ?cond (COUNT(DISTINCT ?allSign) AS ?totalSigns)
+    WHERE {
+      ?cond rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ?pAll ;
+        owl:hasValue ?allSign
+      ] .
+      FILTER(?pAll IN (:hasCoreSign, :hasSupportingSign))
+    }
+    GROUP BY ?cond
+  }
+
+  # --- Subquery 2: Hitung ciri Core & Supporting yang cocok dengan input ---
+  {
+    SELECT ?cond
+           (COUNT(DISTINCT ?coreHit) AS ?matchedCore)
+           (COUNT(DISTINCT ?suppHit) AS ?matchedSupp)
+    WHERE {
+      VALUES ?inputCode { "F28" "F29" "F30" "K15" "K16" "P42" "F3" }
+      ?sign :signCode ?inputCode .
+      {
+        ?cond rdfs:subClassOf [
+          a owl:Restriction ;
+          owl:onProperty :hasCoreSign ;
+          owl:hasValue ?sign
+        ] .
+        BIND(?sign AS ?coreHit)
+      }
+      UNION
+      {
+        ?cond rdfs:subClassOf [
+          a owl:Restriction ;
+          owl:onProperty :hasSupportingSign ;
+          owl:hasValue ?sign
+        ] .
+        BIND(?sign AS ?suppHit)
+      }
+    }
+    GROUP BY ?cond
+  }
+
+  # Ambil kode gejala yang cocok untuk ditampilkan sebagai bukti (evidence)
+  VALUES ?inputCode2 { "F28" "F29" "F30" "K15" "K16" "P42" "F3" }
+  ?sHit :signCode ?inputCode2 .
+  ?cond rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty ?pHit ;
+    owl:hasValue ?sHit
+  ] .
+  FILTER(?pHit IN (:hasCoreSign, :hasSupportingSign))
+  BIND(?inputCode2 AS ?matchedCode)
+
+  # Perhitungan rasio, skor berbobot (Core = 2, Supporting = 1), & kategori
+  BIND((?matchedCore + ?matchedSupp) AS ?totalMatched)
+  BIND(ROUND((xsd:decimal(?totalMatched) * 100.0) / xsd:decimal(?totalSigns)) AS ?matchPercent)
+  BIND(((?matchedCore * 2) + ?matchedSupp) AS ?weightedScore)
+  BIND(
+    IF(?matchPercent >= 55 && ?matchedCore >= 3, "Tinggi (Sangat Mungkin)",
+      IF(?matchPercent >= 30 || ?matchedCore >= 2, "Sedang (Kemungkinan)",
+        "Rendah (Perlu Pantauan)"))
+    AS ?tingkatKecocokan
+  )
+
+  OPTIONAL { ?cond rdfs:label ?lbl . }
+  OPTIONAL { ?cond skos:definition ?def . }
+  OPTIONAL {
+    ?cond rdfs:subClassOf [
+      a owl:Restriction ;
+      owl:onProperty :hasUrgency ;
+      owl:hasValue ?urg
+    ] .
+    ?urg rdfs:label ?urgLbl .
+  }
+}
+GROUP BY ?cond ?matchedCore ?matchedSupp ?totalMatched ?totalSigns ?matchPercent ?weightedScore ?tingkatKecocokan
+ORDER BY DESC(?weightedScore) DESC(?matchPercent)
+LIMIT 15

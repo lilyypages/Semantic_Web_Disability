@@ -1,0 +1,56 @@
+# ==============================================================================
+# Query 03: Profil Lengkap 1 Kondisi Disabilitas (Untuk Halaman Edukasi Orang Tua)
+# Ganti VALUES ?cond { :TouretteSyndrome } dengan kondisi mana pun.
+# ==============================================================================
+PREFIX :        <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#>
+
+SELECT ?cond
+       (SAMPLE(?lblEn) AS ?namaInggris)
+       (GROUP_CONCAT(DISTINCT ?altLbl; SEPARATOR=" | ") AS ?namaIndonesiaDanAlias)
+       (SAMPLE(?def) AS ?penjelasanOrangTua)
+       (SAMPLE(?urgLbl) AS ?tingkatUrgensi)
+       (SAMPLE(?ev) AS ?evidenceLevel)
+       (SAMPLE(?gp) AS ?goldenPeriodNote)
+       (GROUP_CONCAT(DISTINCT ?ragamLbl; SEPARATOR=", ") AS ?ragamUU8_2016)
+       (GROUP_CONCAT(DISTINCT ?xref; SEPARATOR=", ") AS ?kodeEksternal_DOID_HPO_ICF)
+       (GROUP_CONCAT(DISTINCT ?extLink; SEPARATOR=" | ") AS ?tautanOLS4)
+       (GROUP_CONCAT(DISTINCT ?coreTxt; SEPARATOR=" ; ") AS ?gejalaInti)
+       (GROUP_CONCAT(DISTINCT ?suppTxt; SEPARATOR=" ; ") AS ?gejalaPendukung)
+WHERE {
+  VALUES ?cond { :TouretteSyndrome }
+
+  OPTIONAL { ?cond rdfs:label ?lblEn . }
+  OPTIONAL { ?cond skos:altLabel ?altLbl . }
+  OPTIONAL { ?cond skos:definition ?def . }
+  OPTIONAL { ?cond :evidenceLevel ?ev . }
+  OPTIONAL { ?cond :goldenPeriodNote ?gp . }
+
+  OPTIONAL {
+    ?cond rdfs:subClassOf* ?supU .
+    ?supU rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasUrgency ; owl:hasValue ?urg ] .
+    ?urg rdfs:label ?urgLbl .
+  }
+  OPTIONAL {
+    ?cond rdfs:subClassOf* ?supL .
+    ?supL rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasLegalCategory ; owl:hasValue ?ragam ] .
+    ?ragam rdfs:label ?ragamLbl .
+  }
+  OPTIONAL { ?cond oboInOwl:hasDbXref ?xref . }
+  OPTIONAL { ?cond rdfs:seeAlso ?extLink . }
+
+  OPTIONAL {
+    ?cond rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCoreSign ; owl:hasValue ?cs ] .
+    ?cs :signCode ?cCode ; skos:definition ?cDef .
+    BIND(CONCAT(?cCode, ": ", ?cDef) AS ?coreTxt)
+  }
+  OPTIONAL {
+    ?cond rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasSupportingSign ; owl:hasValue ?ss ] .
+    ?ss :signCode ?sCode ; skos:definition ?sDef .
+    BIND(CONCAT(?sCode, ": ", ?sDef) AS ?suppTxt)
+  }
+}
+GROUP BY ?cond

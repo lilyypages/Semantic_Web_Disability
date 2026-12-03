@@ -1,0 +1,58 @@
+# ==============================================================================
+# Query 10: Negation-as-Failure (Closed-World Check dengan FILTER NOT EXISTS)
+# Bagian A: Cari kasus gangguan dengar (K1, K4, S1) yang TIDAK punya gejala mata (S2)
+#           (sesuai catatan SWRL bahwa negation-as-failure dilakukan via SPARQL!)
+# Bagian B (di bawah / komentar): Daftar gejala Tourette yang BELUM muncul pada Child_012
+# ==============================================================================
+PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# --- BAGIAN A: Kasus dugaan gangguan dengar TANPA gejala penglihatan (S2) ---
+SELECT ?child ?ageMonths
+       (GROUP_CONCAT(DISTINCT ?code; SEPARATOR=", ") AS ?gejalaTeramati)
+       (SAMPLE(?def) AS ?deskripsiKasus)
+WHERE {
+  ?child a :ChildCase ;
+         :hasObservedSign :Sign_K1 , :Sign_K4 , :Sign_S1 .
+
+  # Negation-as-failure: pastikan TIDAK memiliki Sign_S2
+  FILTER NOT EXISTS {
+    ?child :hasObservedSign :Sign_S2 .
+  }
+
+  OPTIONAL { ?child :patientAgeMonths ?ageMonths . }
+  OPTIONAL { ?child skos:definition ?def . }
+  OPTIONAL {
+    ?child :hasObservedSign ?s .
+    ?s :signCode ?code .
+  }
+}
+GROUP BY ?child ?ageMonths
+ORDER BY ?child
+
+# ==============================================================================
+# --- BAGIAN B (Opsional - jalankan terpisah untuk cek gejala yang BELUM muncul) ---
+# Menampilkan sisa gejala TouretteSyndrome yang BELUM teramati pada Child_012
+# (berguna untuk pertanyaan lanjutan / follow-up questions di Frontend!)
+#
+# PREFIX :     <http://www.semanticweb.org/ontologies/special-needs-disability#>
+# PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+# PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+#
+# SELECT ?tipeGejala ?code ?definisi
+# WHERE {
+#   :TouretteSyndrome rdfs:subClassOf [
+#     a owl:Restriction ;
+#     owl:onProperty ?prop ;
+#     owl:hasValue ?sign
+#   ] .
+#   FILTER(?prop IN (:hasCoreSign, :hasSupportingSign))
+#   BIND(IF(?prop = :hasCoreSign, "Core", "Supporting") AS ?tipeGejala)
+#   ?sign :signCode ?code ; skos:definition ?definisi .
+#   FILTER NOT EXISTS { :Child_012 :hasObservedSign ?sign . }
+# }
+# ORDER BY ?tipeGejala ?code
+# ==============================================================================

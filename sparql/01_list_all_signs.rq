@@ -1,0 +1,36 @@
+# ==============================================================================
+# Query 01: Daftar Seluruh 172 Ciri/Gejala (Sign) per Kategori
+# Cocok untuk: Mengisi kuesioner skrining di Frontend / FastAPI
+# ==============================================================================
+PREFIX :        <http://www.semanticweb.org/ontologies/special-needs-disability#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#>
+
+SELECT ?categoryLabel ?code ?sign
+       (SAMPLE(?def) AS ?definisi)
+       (SAMPLE(?rf) AS ?isRedFlag)
+       (SAMPLE(?mile) AS ?milestoneMaxAgeMonths)
+       (SAMPLE(?urgLbl) AS ?defaultUrgency)
+       (GROUP_CONCAT(DISTINCT ?hpo; SEPARATOR=", ") AS ?hpoCodes)
+WHERE {
+  ?sign a ?category ;
+        :signCode ?code .
+  ?category rdfs:subClassOf :Sign ;
+            rdfs:label ?categoryLabel .
+  FILTER(LANG(?categoryLabel) = "en" || LANG(?categoryLabel) = "")
+  OPTIONAL { ?sign skos:definition ?def . }
+  OPTIONAL { ?sign :isRedFlag ?rf . }
+  OPTIONAL { ?sign :milestoneMaxAgeMonths ?mile . }
+  OPTIONAL {
+    ?sign :hasUrgency ?urg .
+    ?urg rdfs:label ?urgLbl .
+  }
+  OPTIONAL {
+    ?sign oboInOwl:hasDbXref ?hpo .
+    FILTER(STRSTARTS(STR(?hpo), "HP:"))
+  }
+}
+GROUP BY ?categoryLabel ?code ?sign
+ORDER BY ?categoryLabel ?code
