@@ -41,7 +41,7 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 STATIC_DIR = PROJECT_ROOT / "static"
 
 app = FastAPI(
-    title="Kindred Care — ABK Semantic Web & Clinical Screening API",
+    title="LangkahDini — ABK Semantic Web & Clinical Screening API",
     description=(
         "REST API berbasis FastAPI + Apache Jena Fuseki (SPARQL 1.1) + Ontologi ABK v0.3 "
         "(172 ciri, 85 kondisi >=11 ciri, DOID/HPO/WHO-ICF, 45 aturan OWL DL, 30 aturan SWRL). "

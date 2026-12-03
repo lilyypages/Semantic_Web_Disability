@@ -1,4 +1,4 @@
-# Panduan Menjalankan & Deployment — Kindred Care (ABK Semantic Web)
+# Panduan Menjalankan & Deployment — LangkahDini (ABK Semantic Web)
 
 Arsitektur lengkap 5 tahap proyek ini:
 1. **Ontologi (Protégé):** `ontology/ABK_Ontology.owl` (`v0.3`, 172 ciri, 85 kondisi ≥11 ciri, 121 `skos:definition`, 98 link DOID/HPO/WHO-ICF)
@@ -78,7 +78,7 @@ Arsitektur gratis dengan **Apache Jena Fuseki aktif penuh (16 GB RAM)** + **Fron
 ### Bagian 1: Deploy Backend (Fuseki + FastAPI) ke Hugging Face Spaces (Gratis, 16 GB RAM)
 1. Buat akun di https://huggingface.co lalu klik **New Space**.
 2. Isi pengaturan Space:
-   - **Space name:** misal `kindred-abk-api`
+   - **Space name:** misal `langkahdini-abk-api`
    - **SDK:** pilih **Docker** (template: *Blank*)
    - **Hardware:** `CPU basic · 2 vCPU · 16 GB RAM (Free)`
    - **Visibility:** `Public`
@@ -87,13 +87,13 @@ Arsitektur gratis dengan **Apache Jena Fuseki aktif penuh (16 GB RAM)** + **Fron
    - **Penting:** Rename **`Dockerfile.hf` menjadi `Dockerfile`** di repo Hugging Face Space (karena HF Spaces membaca file bernama `Dockerfile`).
 4. Tunggu build selesai (~3 menit). `start_hf.sh` otomatis menyalakan **Fuseki di port 3030**, mengunggah **`ABK_Ontology.ttl`** ke dataset `/abk`, dan menyalakan **FastAPI di port 7860**.
 5. Uji endpoint backend Space kamu di browser:
-   - `https://<username>-kindred-abk-api.hf.space/api/health` → pastikan `"connected": true` & `"mode": "fuseki"`!
-   - `https://<username>-kindred-abk-api.hf.space/docs` → Swagger UI interaktif!
+   - `https://<username>-langkahdini-abk-api.hf.space/api/health` → pastikan `"connected": true` & `"mode": "fuseki"`!
+   - `https://<username>-langkahdini-abk-api.hf.space/docs` → Swagger UI interaktif!
 
 ### Bagian 2: Deploy Frontend ke Cloudflare Pages (Gratis, CDN Global)
 1. Buka `static/js/config.js` baris 4 dan ganti `DEFAULT_REMOTE_API_URL` dengan URL Hugging Face Space kamu:
    ```js
-   const DEFAULT_REMOTE_API_URL = "https://<username>-kindred-abk-api.hf.space";
+   const DEFAULT_REMOTE_API_URL = "https://<username>-langkahdini-abk-api.hf.space";
    ```
 2. Commit & push perubahan ke GitHub (`git push origin main`).
 3. Login ke https://dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git**.

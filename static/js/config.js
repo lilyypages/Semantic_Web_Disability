@@ -1,11 +1,11 @@
 /**
- * Konfigurasi API & helper bersama untuk Kindred Care (FastAPI + Fuseki).
+ * Konfigurasi API & helper bersama untuk LangkahDini (FastAPI + Fuseki).
  * Otomatis memakai origin saat ini jika dijalankan lewat FastAPI,
  * atau URL backend kustom (localStorage 'kindred_api_url') jika di-host di GitHub Pages.
  */
 (function () {
   // === GANTI URL INI setelah Hugging Face Space kamu live ===
-  // Contoh: "https://username-kindred-abk-api.hf.space"
+  // Contoh: "https://username-langkahdini-abk-api.hf.space"
   const DEFAULT_REMOTE_API_URL = "http://localhost:8000";
 
   const savedUrl = (localStorage.getItem("kindred_api_url") || "").replace(/\/+$/, "");

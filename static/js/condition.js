@@ -20,7 +20,7 @@
     const res = await apiGet(`/api/conditions/${encodeURIComponent(condId)}`);
     const c = res.condition;
 
-    document.title = `${c.label} — Kindred Care`;
+    document.title = `${c.label} — LangkahDini`;
     document.getElementById("bcName").textContent = c.label;
     document.getElementById("condTitle").textContent = c.label;
     document.getElementById("condAlias").textContent = (c.alt_labels || []).length

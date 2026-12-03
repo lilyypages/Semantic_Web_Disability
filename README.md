@@ -1,4 +1,4 @@
-# Kindred Care — Sistem Skrining & Edukasi Disabilitas Anak Berbasis Semantic Web
+# LangkahDini — Sistem Skrining & Edukasi Disabilitas Anak Berbasis Semantic Web
 
 > Pendamping pra-konsultasi dan basis pengetahuan disabilitas anak (ABK) berbasis **OWL 2 DL, SWRL Reasoning, Apache Jena Fuseki (SPARQL 1.1), dan FastAPI**. Dirancang untuk membantu orang tua memahami tanda tumbuh kembang anak, tingkat urgensi, diagnosis banding, dan langkah persiapan sebelum berkonsultasi dengan dokter profesional — **bukan pengganti diagnosis klinis**.
 
