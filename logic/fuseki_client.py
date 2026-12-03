@@ -29,15 +29,13 @@ HISTORY_TTL_PATH = (
     else PROJECT_ROOT / "ontology" / "cases_history.ttl"
 )
 
-PREFIXES = f"""
-PREFIX :        <{BASE_IRI}>
+PREFIXES = f"""PREFIX :        <{BASE_IRI}>
 PREFIX owl:     <http://www.w3.org/2002/07/owl#>
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
-PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#>
-"""
+PREFIX oboInOwl:<http://www.geneontology.org/formats/oboInOwl#>""".strip()
 
 _SAFE_LOCAL_RE = re.compile(r"^[A-Za-z0-9_]+$")
 _SAFE_CODE_RE = re.compile(r"^[A-Z][0-9]{1,3}$")
@@ -740,23 +738,27 @@ def fetch_referral_pathway(start_professional: str | None = None) -> tuple[list[
 
 
 def fetch_ontology_stats() -> tuple[dict[str, int], str]:
-    """Statistik ringkas isi basis pengetahuan di Fuseki untuk dashboard/demo."""
-    q_triples = "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }"
+    """Statistik ringkas isi basis pengetahuan di Fuseki/rdflib untuk dashboard/demo."""
     q_conds = "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c rdfs:subClassOf+ :DisabilityCondition . FILTER(?c != :StrongSignProfileCondition) }"
     q_signs = "SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s :signCode ?code }"
     q_cases = "SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE { ?c a :ChildCase }"
     q_user_cases = f'SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ ?c a :ChildCase . FILTER(STRSTARTS(STR(?c), "{BASE_IRI}Child_Web_")) }}'
     q_swrl = "SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r a <http://www.w3.org/2003/11/swrl#Imp> }"
 
-    r_tr, mode = run_sparql_select(q_triples)
-    r_co, _ = run_sparql_select(q_conds)
+    r_co, mode = run_sparql_select(q_conds)
     r_sg, _ = run_sparql_select(q_signs)
     r_ca, _ = run_sparql_select(q_cases)
     r_uc, _ = run_sparql_select(q_user_cases)
     r_sw, _ = run_sparql_select(q_swrl)
 
+    if mode == "local_rdflib_fallback":
+        total_triples = len(_get_local_graph())
+    else:
+        r_tr, _ = run_sparql_select("SELECT (COUNT(?s) AS ?n) WHERE { ?s ?p ?o }")
+        total_triples = int(r_tr[0]["n"]) if r_tr else 0
+
     return {
-        "total_triples": int(r_tr[0]["n"]) if r_tr else 0,
+        "total_triples": total_triples,
         "total_conditions": int(r_co[0]["n"]) if r_co else 0,
         "total_signs": int(r_sg[0]["n"]) if r_sg else 0,
         "total_child_cases": int(r_ca[0]["n"]) if r_ca else 0,
