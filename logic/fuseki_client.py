@@ -20,7 +20,12 @@ DATA_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/data"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 TTL_PATH = PROJECT_ROOT / "ontology" / "ABK_Ontology.ttl"
-HISTORY_TTL_PATH = PROJECT_ROOT / "ontology" / "cases_history.ttl"
+# Di Vercel Serverless filesystem repo bersifat read-only, jadi otomatis pakai /tmp
+HISTORY_TTL_PATH = (
+    Path("/tmp/cases_history.ttl")
+    if os.getenv("VERCEL")
+    else PROJECT_ROOT / "ontology" / "cases_history.ttl"
+)
 
 PREFIXES = f"""
 PREFIX :        <{BASE_IRI}>
@@ -863,23 +868,36 @@ def save_child_case_to_ontology(
 
 
 def _append_to_history_ttl(case_id: str, triples: list[str]) -> None:
-    """Simpan salinan Turtle lokal di ontology/cases_history.ttl sebagai arsip demo."""
-    if not HISTORY_TTL_PATH.exists():
-        header = (
-            f"@prefix : <{BASE_IRI}> .\n"
-            "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
-            "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
-            "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
-            "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n"
-            "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n"
-        )
-        HISTORY_TTL_PATH.write_text(header, encoding="utf-8")
+    """Simpan salinan Turtle lokal di cases_history.ttl (otomatis fallback ke /tmp jika read-only)."""
+    target = HISTORY_TTL_PATH
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            header = (
+                f"@prefix : <{BASE_IRI}> .\n"
+                "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+                "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
+                "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+                "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n"
+                "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n"
+            )
+            target.write_text(header, encoding="utf-8")
 
-    with HISTORY_TTL_PATH.open("a", encoding="utf-8") as f:
-        f.write(f"# --- {case_id} ---\n")
-        for t in triples:
-            f.write(t + "\n")
-        f.write("\n")
+        with target.open("a", encoding="utf-8") as f:
+            f.write(f"# --- {case_id} ---\n")
+            for t in triples:
+                f.write(t + "\n")
+            f.write("\n")
+    except OSError:
+        # Fallback aman untuk serverless read-only filesystem
+        tmp_target = Path("/tmp/cases_history.ttl")
+        if not tmp_target.exists():
+            tmp_target.write_text(f"@prefix : <{BASE_IRI}> .\n\n", encoding="utf-8")
+        with tmp_target.open("a", encoding="utf-8") as f:
+            f.write(f"# --- {case_id} ---\n")
+            for t in triples:
+                f.write(t + "\n")
+            f.write("\n")
 
 
 def fetch_case_history(only_user_cases: bool = False) -> tuple[list[dict[str, Any]], str]:
