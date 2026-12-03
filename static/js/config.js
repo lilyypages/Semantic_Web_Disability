@@ -1,0 +1,110 @@
+/**
+ * Konfigurasi API & helper bersama untuk Kindred Care (FastAPI + Fuseki).
+ * Otomatis memakai origin saat ini jika dijalankan lewat FastAPI,
+ * atau URL backend kustom (localStorage 'kindred_api_url') jika di-host di GitHub Pages.
+ */
+(function () {
+  const savedUrl = (localStorage.getItem("kindred_api_url") || "").replace(/\/+$/, "");
+  const isStaticHost =
+    window.location.protocol === "file:" ||
+    window.location.hostname.endsWith("github.io") ||
+    window.location.port === "5500" ||
+    window.location.port === "5501" ||
+    window.location.pathname.includes("/frontend/");
+
+  const API_BASE = savedUrl || (isStaticHost ? "http://localhost:8000" : "");
+
+  function apiUrl(path) {
+    return `${API_BASE}${path}`;
+  }
+
+  async function apiGet(path) {
+    const res = await fetch(apiUrl(path), { headers: { Accept: "application/json" } });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`HTTP ${res.status}: ${errText}`);
+    }
+    return res.json();
+  }
+
+  async function apiPost(path, body) {
+    const res = await fetch(apiUrl(path), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`HTTP ${res.status}: ${errText}`);
+    }
+    return res.json();
+  }
+
+  async function apiDelete(path) {
+    const res = await fetch(apiUrl(path), { method: "DELETE", headers: { Accept: "application/json" } });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`HTTP ${res.status}: ${errText}`);
+    }
+    return res.json();
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function urgencyClass(code) {
+    const c = String(code || "Routine").toLowerCase();
+    if (c.includes("emergency")) return "urg-emergency";
+    if (c.includes("urgent")) return "urg-urgent";
+    if (c.includes("monitor")) return "urg-monitor";
+    return "urg-routine";
+  }
+
+  function urgencyBadgeHtml(code, customLabel) {
+    const cls = urgencyClass(code);
+    const label = customLabel || code || "Routine";
+    return `<span class="urg-badge ${cls}">${escapeHtml(label)}</span>`;
+  }
+
+  function formatAgeMonths(months) {
+    if (months === null || months === undefined || Number.isNaN(Number(months))) return "—";
+    const m = Number(months);
+    if (m < 24) return `${m} bulan`;
+    const yrs = Math.floor(m / 12);
+    const rem = m % 12;
+    return rem ? `${yrs} th ${rem} bln (${m} bln)` : `${yrs} tahun (${m} bln)`;
+  }
+
+  function iconHtml(name, extraStyle) {
+    const st = extraStyle ? ` style="${extraStyle}"` : "";
+    return `<i data-lucide="${escapeHtml(name)}"${st}></i>`;
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", refreshIcons);
+
+  window.KindredAPI = {
+    API_BASE,
+    apiUrl,
+    apiGet,
+    apiPost,
+    apiDelete,
+    escapeHtml,
+    urgencyClass,
+    urgencyBadgeHtml,
+    formatAgeMonths,
+    iconHtml,
+    refreshIcons,
+  };
+})();

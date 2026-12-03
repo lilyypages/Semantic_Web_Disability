@@ -1,115 +1,157 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Exploration Summary — Kindred Care</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Langkah 3: Hasil Skrining &amp; Triase — Kindred Care</title>
+  <link rel="stylesheet" href="../static/styles.css">
 </head>
 
 <body>
-    <header class="topbar">
-        <div class="container nav">
-            <a class="brand" href="{{ url_for('index') }}">
-                <span class="brand-mark">K</span>
-                <span>kindred<small>CHILD DEVELOPMENT HUB</small></span>
-            </a>
-            <nav class="navlinks">
-                <a href="{{ url_for('index') }}">Home</a>
-                <a href="{{ url_for('library') }}">Knowledge Library</a>
-                <a class="active" href="{{ url_for('profile') }}">Explore your child</a>
-            </nav>
-            <a class="btn sm" href="{{ url_for('library') }}">Knowledge library ↗</a>
-        </div>
-    </header>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">K</span>
+        <span>kindred<small>PUSAT PENGETAHUAN TUMBUH KEMBANG</small></span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Beranda</a>
+        <a class="active" href="profile.html">Mulai Skrining</a>
+        <a href="library.html">Pustaka Kondisi</a>
+        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+      </nav>
+      <a class="btn sm outline" href="history.html">Lihat Riwayat ↗</a>
+    </div>
+  </header>
 
-    <section class="page-hero">
-        <div class="container">
-            <div class="breadcrumb">
-                <a href="{{ url_for('index') }}">Home</a> /
-                <a href="{{ url_for('profile') }}">Explore your child</a> /
-                Exploration summary
-            </div>
-            <div class="eyebrow">Guided exploration · Step 4</div>
-            <h1>Your exploration summary.</h1>
-            <p>A starting point for learning. This is not a diagnosis or a measure of likelihood.</p>
-        </div>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="profile.html">Skrining</a> / Langkah 3: Ringkasan Hasil</div>
+      <div class="eyebrow">Skrining Terpandu · Langkah 3 dari 3</div>
+      <h1 id="resultTitle">Ringkasan Skrining &amp; Triase Awal</h1>
+      <p id="resultSub">Titik awal edukatif sebelum berkonsultasi dengan dokter profesional.</p>
+    </div>
+  </section>
+
+  <main class="container page-content" id="resultsRoot">
+    <!-- Banner Riwayat Tersimpan ke Ontologi -->
+    <div id="savedBanner" style="display:none;background:var(--success-bg);border:1px solid #b7dec9;border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+      <div class="inline-icon-text" style="font-size:14px;color:var(--success)">
+        <i data-lucide="check-circle-2"></i>
+        <span><strong>Tersimpan permanen ke Ontologi</strong> sebagai <code id="savedCaseId"></code> (<span id="savedMode"></span> · <span id="savedTriples"></span> triples).</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm outline" id="printPdfBtn"><i data-lucide="printer"></i> Cetak / Simpan PDF</button>
+        <a class="btn sm outline" href="history.html"><i data-lucide="history"></i> Buka Riwayat</a>
+        <a class="btn sm" id="downloadTtlBtn" href="/api/export/ttl"><i data-lucide="download"></i> Unduh .ttl (Protégé)</a>
+      </div>
+    </div>
+
+    <!-- Banner Triase 4 Level -->
+    <section id="triageBanner" class="triage-banner urg-routine">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div id="triageBadge"></div>
+        <button type="button" class="btn sm outline no-print" id="printPdfBtnAlt"><i data-lucide="printer"></i> Cetak / PDF untuk Dokter</button>
+      </div>
+      <h2 id="triageTitle">Memuat hasil analisis...</h2>
+      <p id="triageMeta" style="margin:0;color:var(--ink-soft);font-size:14.5px"></p>
+      <div id="multidisciplinaryNote" class="inline-icon-text" style="display:none;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--blue-900)">
+        <i data-lucide="users"></i>
+        <span>Tinjauan Multidisiplin Disarankan (teramati ≥3 ciri lintas tanda — <code>MultiSignCase</code>).</span>
+      </div>
     </section>
 
-    <main class="container page-content">
+    <!-- Safety Rule-Out Alerts -->
+    <section id="safetyAlertsWrap" style="display:none">
+      <div class="eyebrow" style="margin-bottom:8px">Peringatan Keamanan Klinis (Rule-Out)</div>
+      <div id="safetyAlerts" class="alert-stack"></div>
+    </section>
 
-        <!-- RED FLAG ALERT -->
-        <div id="redFlagAlert"
-            style="display:none;background:#fce4e4;border:1px solid #f0c9c0;padding:18px;border-radius:10px;margin-bottom:20px">
-            ⚠️ <strong>Red flag terdeteksi.</strong> Segera konsultasikan ke dokter anak atau profesional terkait.
+    <!-- Inferensi Ontologi & Rekomendasi Awal -->
+    <section class="detail-grid" style="margin-bottom:30px">
+      <article class="detail-box">
+        <div class="eyebrow">Penalaran OWL DL &amp; SWRL</div>
+        <h3>Klasifikasi Terdeteksi</h3>
+        <div id="inferredClasses" class="chip-list"></div>
+        <div id="triggeredRulesWrap" style="margin-top:14px;display:none">
+          <small style="color:var(--muted);font-weight:600">Aturan SWRL Terpicu:</small>
+          <div id="triggeredRules" class="chip-list"></div>
         </div>
+      </article>
 
-        <!-- RESULT HERO -->
-        <div class="result-hero">
-            <span class="pill lav">Hasil analisis</span>
-            <h2>Topics to explore further</h2>
-            <p>Berdasarkan tanda yang Anda pilih, sistem menemukan topik terkait dari basis pengetahuan.</p>
-            <div style="margin-top:14px">
-                <strong>Skor urgensi:</strong> <span id="urgencyScore">–</span>/100
-            </div>
-        </div>
+      <article class="detail-box">
+        <div class="eyebrow">Langkah Pemeriksaan</div>
+        <h3>Dokter &amp; Asesmen Disarankan</h3>
+        <strong style="font-size:13px;color:var(--blue-900)">Profesional / Dokter:</strong>
+        <ul id="recProfessionals"></ul>
+        <strong style="font-size:13px;color:var(--blue-900);display:block;margin-top:12px">Instrumen Skrining / Evaluasi:</strong>
+        <ul id="recAssessments"></ul>
+      </article>
+    </section>
 
-        <!-- INFERRED CLASSES -->
-        <div style="margin-bottom:20px">
-            <h3 style="font-size:14px;margin-bottom:8px">Klasifikasi yang terdeteksi</h3>
-            <div id="inferredClasses" class="evidence"></div>
-        </div>
+    <!-- Kondisi Paling Cocok (>=10 Ciri) -->
+    <div class="results-head">
+      <div>
+        <div class="eyebrow">Pemeringkatan Berbasis ≥10 Ciri per Kondisi</div>
+        <h2>Kondisi Disabilitas Paling Relevan</h2>
+        <p>Diurutkan berdasarkan bobot ciri inti (×2), ciri pendukung (×1), serta faktor risiko anak.</p>
+      </div>
+    </div>
+    <div id="matchedConditions" class="candidate-list"></div>
 
-        <!-- RELATED CONDITIONS -->
-        <div class="results-head">
-            <div>
-                <h2>Related knowledge topics</h2>
-                <p>Setiap hasil menyertakan alasan kenapa muncul.</p>
-            </div>
-            <span class="tagline">Dari ontology reasoning</span>
-        </div>
-        <div id="relatedConditions" class="candidate-list"></div>
+    <!-- Diagnosis Banding & Pertanyaan Lanjutan (FILTER NOT EXISTS) -->
+    <section class="detail-grid" style="margin-top:28px">
+      <article class="detail-box" id="ddxBox">
+        <div class="eyebrow">Untuk Diskusi dengan Dokter</div>
+        <h3>Diagnosis Banding (Perlu Disingkirkan)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">
+          Kondisi lain yang gejalanya dapat menyerupai hasil teratas dan lazim dipertimbangkan dokter saat pemeriksaan.
+        </p>
+        <div id="ddxList"></div>
+      </article>
 
-        <!-- RECOMMENDATIONS -->
-        <div class="section-head" style="margin:34px 0 14px">
-            <div class="eyebrow">Continue learning</div>
-            <h2 style="font-size:22px">Rekomendasi</h2>
-            <p>Topik yang bisa didiskusikan dengan profesional.</p>
-        </div>
-        <div class="support-grid">
-            <article class="support">
-                <h4>Asesmen yang disarankan</h4>
-                <ul id="recAssessments" style="font-size:12.5px;color:var(--muted);padding-left:18px;margin:6px 0 0">
-                </ul>
-            </article>
-            <article class="support">
-                <h4>Profesional yang disarankan</h4>
-                <ul id="recProfessionals" style="font-size:12.5px;color:var(--muted);padding-left:18px;margin:6px 0 0">
-                </ul>
-            </article>
-            <article class="support">
-                <h4>Terapi yang disarankan</h4>
-                <ul id="recTherapies" style="font-size:12.5px;color:var(--muted);padding-left:18px;margin:6px 0 0"></ul>
-            </article>
-        </div>
+      <article class="detail-box" id="followupBox">
+        <div class="eyebrow">SPARQL Negation-as-Failure (FILTER NOT EXISTS)</div>
+        <h3>Ciri Lain yang Layak Diamati</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">
+          Ciri dari kondisi teratas yang belum Anda centang — perhatikan apakah gejala ini juga muncul di rumah/sekolah:
+        </p>
+        <ul id="followupList"></ul>
+      </article>
+    </section>
 
-        <div class="notice" style="margin-top:22px">
-            <strong>Penting:</strong> Website ini menyusun informasi edukatif. Tidak dapat mendiagnosis, menyingkirkan,
-            atau merekomendasikan terapi untuk anak tertentu.
-        </div>
+    <!-- Pengingat Persiapan ke Dokter (Murni Frontend UI, tidak di ontologi) -->
+    <section class="detail-box" style="margin-top:26px;background:var(--cream-soft)">
+      <div class="eyebrow">Pengingat untuk Orang Tua (Persiapan Konsultasi)</div>
+      <h3 style="margin-top:4px">Apa yang sebaiknya disiapkan sebelum bertemu dokter?</h3>
+      <ul>
+        <li><b>Bawa Buku KIA &amp; riwayat lahir:</b> berat lahir, usia kehamilan (minggu), riwayat kuning/NICU/infeksi kehamilan, dan grafik lingkar kepala.</li>
+        <li><b>Rekam video singkat (30–60 detik):</b> sangat membantu bila gejala tidak muncul di ruang praktik (misal cara anak jalan jinjit, gerakan tic, atau episode melamun/kejang).</li>
+        <li><b>Catat frekuensi &amp; pemicu:</b> kapan gejala paling sering muncul dan sudah berapa lama berlangsung.</li>
+        <li><b>Minta catatan singkat dari guru / pengasuh:</b> sangat penting untuk evaluasi fokus/ADHD, kesulitan membaca/menulis, atau komunikasi di sekolah.</li>
+      </ul>
+    </section>
 
-        <div class="form-actions">
-            <a class="btn outline" href="{{ url_for('basics') }}">← Ulangi analisis</a>
-            <a class="btn" href="{{ url_for('library') }}">Open knowledge library →</a>
-        </div>
-    </main>
+    <div class="notice" style="margin-top:20px" id="disclaimerBox">
+      <strong>Disclaimer Medis:</strong> Hasil ini merupakan skrining awal dan edukasi pra-konsultasi berbasis ontologi,
+      bukan diagnosis klinis resmi. Selalu konfirmasikan ke dokter spesialis anak atau profesional terkait.
+    </div>
 
-    <footer class="footer">
-        <div class="container">Kindred Care · Exploration summary</div>
-    </footer>
+    <div class="form-actions">
+      <a class="btn outline" href="basics.html">← Ubah Pilihan Gejala</a>
+      <button type="button" class="btn outline" id="newChildBtn"><i data-lucide="user-plus"></i> Mulai Skrining Anak Lain</button>
+      <a class="btn" href="library.html">Buka Pustaka Kondisi →</a>
+    </div>
+  </main>
 
-    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+  <footer class="footer">
+    <div class="container">Kindred Care · Ringkasan Skrining &amp; Triase Berbasis Ontologi ABK v0.3</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/results.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Riwayat Kasus di Ontologi — Kindred Care</title>
+  <link rel="stylesheet" href="../static/styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">K</span>
+        <span>kindred<small>PUSAT PENGETAHUAN TUMBUH KEMBANG</small></span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Beranda</a>
+        <a href="profile.html">Mulai Skrining</a>
+        <a href="library.html">Pustaka Kondisi</a>
+        <a class="nav-pill active" href="history.html">Riwayat Ontologi</a>
+      </nav>
+      <a class="btn sm" id="exportTtlTop" href="/api/export/ttl">Unduh .ttl (Protégé) ↓</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Riwayat Kasus di Ontologi</div>
+      <div class="eyebrow">Apache Jena Fuseki · Individual :ChildCase Permanen</div>
+      <h1>Riwayat Skrining Tersimpan di Ontologi</h1>
+      <p>
+        Setiap input nama anak, usia, faktor risiko, dan gejala dari form web otomatis ditambahkan sebagai
+        <code>NamedIndividual</code> baru di kelas <code>:ChildCase</code> melalui <code>SPARQL INSERT DATA</code>.
+        Anda dapat mengunduh file <code>.ttl</code> terbaru kapan saja untuk dibuka langsung di Protégé.
+      </p>
+    </div>
+  </section>
+
+  <main class="container page-content">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px">
+      <div class="sign-tabs" style="margin:0">
+        <button type="button" class="sign-tab active" id="tabAll">Semua Kasus (:ChildCase)</button>
+        <button type="button" class="sign-tab" id="tabUser">Hanya Input Web (Child_Web_*)</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="historySource" style="font-size:13px;color:var(--muted)"></span>
+        <a class="btn sm accent" href="profile.html">+ Tambah Skrining Baru</a>
+      </div>
+    </div>
+
+    <div id="historyList">
+      <div class="empty-state">Memuat riwayat <code>:ChildCase</code> dari Apache Jena Fuseki...</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Kindred Care · Audit &amp; Riwayat Kasus Ontologi (SPARQL INSERT DATA)</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/history.js"></script>
+</body>
+
+</html>

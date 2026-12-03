@@ -1,89 +1,184 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Child Profile — Kindred Care</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Langkah 1: Profil Anak — Kindred Care</title>
+  <link rel="stylesheet" href="../static/styles.css">
 </head>
 
 <body>
-    <header class="topbar">
-        <div class="container nav"><a class="brand" href="index.html"><span
-                    class="brand-mark">K</span><span>kindred<small>CHILD DEVELOPMENT HUB</small></span></a>
-            <nav class="navlinks"><a href="index.html">Home</a><a href="library.html">Knowledge Library</a><a
-                    class="active" href="profile.html">Explore your child</a></nav><a class="btn sm"
-                href="library.html">Knowledge library ↗</a>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">K</span>
+        <span>kindred<small>PUSAT PENGETAHUAN TUMBUH KEMBANG</small></span>
+      </a>
+      <nav class="navlinks">
+        <a href="index.html">Beranda</a>
+        <a class="active" href="profile.html">Mulai Skrining</a>
+        <a href="library.html">Pustaka Kondisi</a>
+        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+      </nav>
+      <a class="btn sm outline" href="library.html">Pustaka Kondisi ↗</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container wizard-shell">
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / Mulai Skrining / Langkah 1</div>
+      <div class="eyebrow">Langkah 1 dari 3 · Cerita Singkat Tentang Anak</div>
+      <h1>Isi data singkat anak Anda dulu ya.</h1>
+      <p>
+        Cukup isi bagian yang Ayah/Bunda tahu saja. Tampilan dibuat sederhana dan bertahap agar nyaman diisi siapa saja.
+      </p>
+    </div>
+  </section>
+
+  <main class="container page-content">
+    <div class="wizard-shell">
+      <div class="quiz-progress-box">
+        <div class="quiz-progress-top">
+          <span>Langkah 1 dari 3: Profil Singkat Anak</span>
+          <span>33%</span>
         </div>
-    </header>
-    <section class="page-hero">
-        <div class="container">
-            <div class="breadcrumb"><a href="index.html">Home</a> / <a href="profile.html">Explore your child</a> /
-                Child profile</div>
-            <div class="eyebrow">Guided exploration · Step 1</div>
-            <h1>Let's start with a little context.</h1>
-            <p>Share a few basic details so the exploration can be more relevant. You can use a nickname or initials
-                instead of your child's full name.</p>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" style="width:33%"></div>
         </div>
-    </section>
-    <main class="container page-content">
-        <div class="explore-layout">
-            <aside class="profile-card">
-                <h3>Your exploration journey</h3>
-                <div class="profile-line"><span>01 · Child profile</span><b style="color:var(--blue2)">Current</b></div>
-                <div class="profile-line"><span>02 · Basic questions</span><span>Next</span></div>
-                <div class="profile-line"><span>03 · Follow-up</span><span>Later</span></div>
-                <div class="profile-line"><span>04 · Explore results</span><span>Later</span></div>
-                <div class="notice">You can skip optional questions and choose “Not sure” whenever you do not know an
-                    answer.</div>
-            </aside>
-            <section class="form-card"><span class="pill">Child profile</span>
-                <h2>About the child</h2>
-                <p>These details help provide context for the questions. Only enter information you are comfortable
-                    sharing.</p>
-                <div class="form-grid">
-                    <div class="field"><label for="childname">Child's name or nickname</label><input id="childname"
-                            placeholder="e.g. Aira / A" autocomplete="off"><span class="hint">A nickname or initials are
-                            enough. Avoid entering a full legal name.</span></div>
-                    <div class="field"><label for="age">Age</label><select id="age">
-                            <option value="">Select age range</option>
-                            <option>0–12 months</option>
-                            <option>1–2 years</option>
-                            <option>3–5 years</option>
-                            <option>6–9 years</option>
-                            <option>10–12 years</option>
-                            <option>13–17 years</option>
-                        </select></div>
-                    <div class="field"><label for="gender">Sex (optional)</label><select id="gender">
-                            <option value="">Prefer not to say</option>
-                            <option>Female</option>
-                            <option>Male</option>
-                            <option>Prefer not to say</option>
-                        </select><span class="hint">Optional; only include if relevant to your exploration.</span></div>
-                    <div class="field"><label for="known">Has the child received a professional
-                            assessment?</label><select id="known">
-                            <option value="">Choose an answer</option>
-                            <option>Yes</option>
-                            <option>No</option>
-                            <option>Currently in the process</option>
-                            <option>Not sure</option>
-                        </select></div>
-                    <div class="field full"><label for="diagnosis">If yes, is there a condition or assessment result you
-                            would like to explore? (optional)</label><input id="diagnosis"
-                            placeholder="You can leave this blank"></div>
-                </div>
-                <div class="notice">Privacy note: this is a static design prototype. No information entered here is
-                    submitted or stored. In the final application, collection and retention of child-related information
-                    will need clear consent and privacy safeguards.</div>
-                <div class="form-actions"><a class="btn ghost" href="index.html">← Back to home</a><a class="btn"
-                        href="basics.html">Continue to basic questions →</a></div>
-            </section>
-        </div>
-    </main>
-    <footer class="footer">
-        <div class="container">Kindred Care · Guided exploration</div>
-    </footer>
+      </div>
+
+      <form id="profileForm">
+        <!-- KARTU 1: DATA WAJIB SEDERHANA -->
+        <section class="wizard-card">
+          <span class="pill">Bagian Utama · Wajib Diisi</span>
+          <h2>Siapa nama &amp; berapa usia anak saat ini?</h2>
+          <p>Boleh memakai nama panggilan atau inisial saja.</p>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="childName" style="font-size:15px">Nama Panggilan Anak *</label>
+              <input id="childName" required placeholder="Contoh: Budi, Aira, atau Adik R" autocomplete="off" style="padding:13px 14px;font-size:16px">
+            </div>
+
+            <div class="field full">
+              <label style="font-size:15px">Jenis Kelamin Anak *</label>
+              <input type="hidden" id="childSex" required>
+              <div class="big-choice-row" id="sexButtons">
+                <button type="button" class="big-choice-btn" data-sex="Male"><i data-lucide="user"></i> Laki-laki</button>
+                <button type="button" class="big-choice-btn" data-sex="Female"><i data-lucide="user-round"></i> Perempuan</button>
+              </div>
+              <span class="hint">Membantu menyaring kondisi tertentu yang khusus pada laki-laki atau perempuan.</span>
+            </div>
+
+            <div class="field">
+              <label for="ageYears" style="font-size:15px">Usia Saat Ini — Tahun *</label>
+              <input id="ageYears" type="number" min="0" max="20" value="3" required style="padding:12px 14px;font-size:16px">
+              <span class="hint">Isi 0 jika anak masih bayi (&lt;1 tahun).</span>
+            </div>
+
+            <div class="field">
+              <label for="ageExtraMonths" style="font-size:15px">Tambahan Bulan (0–11) *</label>
+              <input id="ageExtraMonths" type="number" min="0" max="11" value="0" required style="padding:12px 14px;font-size:16px">
+              <span class="hint" id="agePreview" style="font-weight:600;color:var(--blue-800)">Total usia: 36 bulan</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- KARTU 2: KONTEKS WAKTU & TEMPAT (TOMBOL BESAR MUDAH KLIK) -->
+        <section class="wizard-card">
+          <span class="pill">Konteks Pengamatan</span>
+          <h2>Sudah berapa lama &amp; di mana saja tandanya terlihat?</h2>
+          <p>Cukup pilih tombol yang paling mendekati kondisi anak.</p>
+
+          <div class="field" style="margin-bottom:20px">
+            <label style="font-size:15px">Sudah berapa lama Ayah/Bunda melihat tanda yang dikhawatirkan?</label>
+            <div class="big-choice-row" id="durationQuickBtns">
+              <button type="button" class="big-choice-btn" data-dur="2">Baru (&lt; 3 bulan)</button>
+              <button type="button" class="big-choice-btn" data-dur="6">3 – 6 bulan</button>
+              <button type="button" class="big-choice-btn active" data-dur="12">6 – 12 bulan</button>
+              <button type="button" class="big-choice-btn" data-dur="24">Lebih dari 1 tahun</button>
+            </div>
+            <input type="hidden" id="durationMonths" value="12">
+          </div>
+
+          <div class="field" style="margin-bottom:20px">
+            <label style="font-size:15px">Di mana saja tanda tersebut terlihat? (Boleh pilih lebih dari satu)</label>
+            <div class="big-choice-row" id="settingsQuickBtns">
+              <button type="button" class="big-choice-btn active" data-setting="home"><i data-lucide="home"></i> Di Rumah</button>
+              <button type="button" class="big-choice-btn" data-setting="school"><i data-lucide="school"></i> Di Sekolah / PAUD</button>
+              <button type="button" class="big-choice-btn" data-setting="peers"><i data-lucide="users"></i> Bersama Teman</button>
+              <button type="button" class="big-choice-btn" data-setting="public"><i data-lucide="map-pin"></i> Tempat Umum</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label style="font-size:15px">Apakah anak lahir prematur (kurang dari 37 minggu)?</label>
+            <div class="big-choice-row" id="prematureBtns">
+              <button type="button" class="big-choice-btn active" data-prem="no">Tidak (Cukup Bulan)</button>
+              <button type="button" class="big-choice-btn" data-prem="yes">Ya, Lahir Prematur</button>
+              <button type="button" class="big-choice-btn" data-prem="unsure">Tidak Yakin</button>
+            </div>
+            <div id="gestationalWrap" style="display:none;margin-top:12px;max-width:320px">
+              <label for="gestationalWeeks" style="font-size:13.5px">Lahir di usia kehamilan berapa minggu? (opsional)</label>
+              <input id="gestationalWeeks" type="number" min="22" max="44" placeholder="Contoh: 32 minggu" style="padding:10px 12px">
+            </div>
+          </div>
+
+          <!-- BAGIAN OPSIONAL DILIPAT BIAR TIDAK BIKIN BINGUNG -->
+          <details class="soft-accordion" id="optionalDetails">
+            <summary>Tambahan Opsional: Usia Awal Muncul (Onset) &amp; Riwayat Kehamilan/Medis</summary>
+
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label for="onsetYears">Gejala mulai terlihat sejak anak umur berapa? — Tahun</label>
+                <input id="onsetYears" type="number" min="0" max="20" placeholder="Contoh: 5 (kalau sejak umur 5 th)">
+              </div>
+              <div class="field">
+                <label for="onsetExtraMonths">Tambahan Bulan (0–11)</label>
+                <input id="onsetExtraMonths" type="number" min="0" max="11" placeholder="0">
+                <span class="hint">Sangat berguna bila anak sudah remaja (misal 15 th) tapi tandanya sudah ada sejak kecil (5 th).</span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>Centang jika ada riwayat kehamilan, kelahiran, atau medis berikut:</label>
+              <div id="riskFactorContainer" class="rf-grid">
+                <div style="color:var(--muted);font-size:13.5px">Memuat daftar faktor risiko...</div>
+              </div>
+            </div>
+          </details>
+
+          <div style="margin-top:18px">
+            <label class="rf-chip selected" style="background:var(--blue-050);border-color:var(--blue-200)">
+              <input type="checkbox" id="saveToOntology" checked>
+              <span>
+                <b>Simpan riwayat skrining ini ke Ontologi (Fuseki)</b><br>
+                <small style="color:var(--muted)">Agar hasil dapat dilihat kembali di menu Riwayat Ontologi atau ditunjukkan saat konsultasi.</small>
+              </span>
+            </label>
+          </div>
+
+          <div id="profileError" style="display:none;color:#b42318;font-size:14.5px;margin-top:14px;font-weight:700"></div>
+
+          <div class="quiz-nav-bar">
+            <a class="btn ghost" href="index.html">← Kembali ke Beranda</a>
+            <button type="submit" class="btn accent" style="padding:14px 28px;font-size:15.5px">
+              Lanjut ke Pertanyaan Gejala →
+            </button>
+          </div>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Kindred Care · Langkah 1: Profil Singkat Anak</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../static/js/config.js"></script>
+  <script src="../static/js/profile.js"></script>
 </body>
 
 </html>
