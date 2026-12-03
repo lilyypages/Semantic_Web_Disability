@@ -4,15 +4,21 @@
  * atau URL backend kustom (localStorage 'kindred_api_url') jika di-host di GitHub Pages.
  */
 (function () {
+  // === GANTI URL INI setelah Hugging Face Space kamu live ===
+  // Contoh: "https://username-kindred-abk-api.hf.space"
+  const DEFAULT_REMOTE_API_URL = "http://localhost:8000";
+
   const savedUrl = (localStorage.getItem("kindred_api_url") || "").replace(/\/+$/, "");
+  const host = window.location.hostname;
   const isStaticHost =
     window.location.protocol === "file:" ||
-    window.location.hostname.endsWith("github.io") ||
+    host.endsWith("pages.dev") ||
+    host.endsWith("github.io") ||
     window.location.port === "5500" ||
     window.location.port === "5501" ||
     window.location.pathname.includes("/frontend/");
 
-  const API_BASE = savedUrl || (isStaticHost ? "http://localhost:8000" : "");
+  const API_BASE = savedUrl || (isStaticHost ? DEFAULT_REMOTE_API_URL.replace(/\/+$/, "") : "");
 
   function apiUrl(path) {
     return `${API_BASE}${path}`;

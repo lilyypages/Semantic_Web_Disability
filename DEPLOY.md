@@ -67,3 +67,40 @@ Karena **GitHub Pages** hanya melayani file statis (HTML/CSS/JS) dan tidak menja
    - **Diagnosis Banding (`hasDifferentialDiagnosis`)** & **Follow-up (`FILTER NOT EXISTS`)**,
    - Klik salah satu kondisi untuk menunjukkan penjelasan orang tua + tautan **EBI OLS4 (DOID / HPO)** & **WHO ICF**.
 5. Buka **Riwayat Ontologi (`history.html`)** → tunjukkan bahwa nama `"Rafa"` sudah tercatat permanen sebagai `:Child_Web_...` di Fuseki, lalu klik **Unduh `.ttl` (Protégé)** dan buka di Protégé untuk membuktikan riwayat benar-benar masuk ke ontologi!
+
+
+---
+
+## Opsi D (Disarankan untuk Online Gratis Penuh): Cloudflare Pages + Hugging Face Spaces (Docker)
+
+Arsitektur gratis dengan **Apache Jena Fuseki aktif penuh (16 GB RAM)** + **Frontend cepat di Cloudflare Pages**:
+
+### Bagian 1: Deploy Backend (Fuseki + FastAPI) ke Hugging Face Spaces (Gratis, 16 GB RAM)
+1. Buat akun di https://huggingface.co lalu klik **New Space**.
+2. Isi pengaturan Space:
+   - **Space name:** misal `kindred-abk-api`
+   - **SDK:** pilih **Docker** (template: *Blank*)
+   - **Hardware:** `CPU basic · 2 vCPU · 16 GB RAM (Free)`
+   - **Visibility:** `Public`
+3. Upload/push file dari repo ini ke repo Hugging Face Space tersebut:
+   - `app.py`, `requirements.txt`, `start_hf.sh`, folder `logic/`, `ontology/ABK_Ontology.ttl`, `frontend/`, `static/`
+   - **Penting:** Rename **`Dockerfile.hf` menjadi `Dockerfile`** di repo Hugging Face Space (karena HF Spaces membaca file bernama `Dockerfile`).
+4. Tunggu build selesai (~3 menit). `start_hf.sh` otomatis menyalakan **Fuseki di port 3030**, mengunggah **`ABK_Ontology.ttl`** ke dataset `/abk`, dan menyalakan **FastAPI di port 7860**.
+5. Uji endpoint backend Space kamu di browser:
+   - `https://<username>-kindred-abk-api.hf.space/api/health` → pastikan `"connected": true` & `"mode": "fuseki"`!
+   - `https://<username>-kindred-abk-api.hf.space/docs` → Swagger UI interaktif!
+
+### Bagian 2: Deploy Frontend ke Cloudflare Pages (Gratis, CDN Global)
+1. Buka `static/js/config.js` baris 4 dan ganti `DEFAULT_REMOTE_API_URL` dengan URL Hugging Face Space kamu:
+   ```js
+   const DEFAULT_REMOTE_API_URL = "https://<username>-kindred-abk-api.hf.space";
+   ```
+2. Commit & push perubahan ke GitHub (`git push origin main`).
+3. Login ke https://dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git**.
+4. Pilih repositori GitHub proyek ini:
+   - **Framework preset:** `None`
+   - **Build command:** *(kosongkan)*
+   - **Build output directory:** `/` *(atau `.` — file `_redirects` otomatis mengarahkan `/` ke `/frontend/index.html`)*
+5. Klik **Save and Deploy** → selesai! Web publikmu langsung live di `https://<nama-proyek>.pages.dev` dan terhubung penuh ke **FastAPI + Apache Jena Fuseki** di Hugging Face Spaces!
+
+> **Tips Sebelum Demo:** HF Spaces gratis akan *sleep* jika tidak diakses ±48 jam. Buka URL `/api/health` 1 menit sebelum presentasi agar container sudah bangun dan respons instan.

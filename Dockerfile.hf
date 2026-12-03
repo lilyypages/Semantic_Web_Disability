@@ -1,0 +1,51 @@
+# ==============================================================================
+# Dockerfile untuk Hugging Face Spaces (Docker SDK, 16 GB RAM Gratis)
+# Menjalankan Apache Jena Fuseki (Java, port 3030) + FastAPI (Python, port 7860)
+# ==============================================================================
+FROM python:3.11-slim
+
+# 1. Install Java JRE (untuk Fuseki) dan curl/tar
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    default-jre-headless \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Download Apache Jena Fuseki dari archive permanen Apache
+ENV FUSEKI_VERSION=4.10.0
+ENV FUSEKI_HOME=/opt/fuseki
+RUN mkdir -p ${FUSEKI_HOME} && \
+    curl -fsSL "https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${FUSEKI_VERSION}.tar.gz" \
+    | tar -xz --strip-components=1 -C ${FUSEKI_HOME}
+
+# 3. Buat user non-root (wajib di Hugging Face Spaces: UID 1000)
+RUN useradd -m -u 1000 user
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY logic/ ./logic/
+COPY ontology/ABK_Ontology.ttl ./ontology/ABK_Ontology.ttl
+COPY frontend/ ./frontend/
+COPY static/ ./static/
+COPY start_hf.sh .
+
+RUN sed -i 's/\r$//' /app/start_hf.sh && \
+    chmod +x /app/start_hf.sh && \
+    mkdir -p /data/tdb2 /data/run && \
+    chown -R 1000:1000 /app /data ${FUSEKI_HOME}
+
+USER user
+
+ENV HOME=/home/user
+ENV FUSEKI_BASE=/data/run
+ENV FUSEKI_URL=http://127.0.0.1:3030
+ENV FUSEKI_DATASET=abk
+ENV CORS_ORIGINS=*
+
+EXPOSE 7860
+
+CMD ["/app/start_hf.sh"]
