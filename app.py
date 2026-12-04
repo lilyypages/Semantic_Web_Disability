@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
@@ -62,6 +62,34 @@ app.add_middleware(
 
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+_CACHEABLE_API_PREFIXES = (
+    "/api/conditions",
+    "/api/signs",
+    "/api/risk-factors",
+    "/api/referrals",
+)
+
+
+@app.middleware("http")
+async def add_cache_control_headers(request: Request, call_next):
+    """Aktifkan caching CDN/browser untuk aset statis & endpoint basis pengetahuan read-only."""
+    response = await call_next(request)
+    if request.method != "GET" or response.status_code != 200:
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    path = request.url.path
+    if path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400"
+    elif path.startswith(_CACHEABLE_API_PREFIXES):
+        response.headers["Cache-Control"] = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+    elif path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    else:
+        response.headers["Cache-Control"] = "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400"
+    return response
 
 
 # ==============================================================================

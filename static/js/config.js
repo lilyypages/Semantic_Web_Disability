@@ -24,13 +24,33 @@
     return `${API_BASE}${path}`;
   }
 
-  async function apiGet(path) {
-    const res = await fetch(apiUrl(path), { headers: { Accept: "application/json" } });
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`HTTP ${res.status}: ${errText}`);
+  async function apiGet(path, retries = 2) {
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(apiUrl(path), { headers: { Accept: "application/json" } });
+        if (res.ok) {
+          return await res.json();
+        }
+        const errText = await res.text();
+        const isTransient = res.status === 502 || res.status === 503 || res.status === 504 || res.status === 429;
+        lastErr = new Error(`HTTP ${res.status}: ${errText}`);
+        if (!isTransient || attempt === retries) {
+          throw lastErr;
+        }
+      } catch (err) {
+        lastErr = err;
+        const isHttpError = err && typeof err.message === "string" && err.message.startsWith("HTTP ");
+        if (isHttpError && !/^HTTP (502|503|504|429):/.test(err.message)) {
+          throw err;
+        }
+        if (attempt === retries) {
+          throw lastErr;
+        }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
     }
-    return res.json();
+    throw lastErr;
   }
 
   async function apiPost(path, body) {
