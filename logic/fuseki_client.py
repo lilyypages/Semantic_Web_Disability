@@ -81,6 +81,35 @@ def strip_base_iri(uri: str | None) -> str:
     return uri
 
 
+_rdflib_patched = False
+
+
+def _patch_rdflib_distinct_unbound() -> None:
+    """
+    Tambalan kompatibilitas rdflib vs Fuseki/Jena.
+
+    Pada agregat DISTINCT (COUNT/GROUP_CONCAT DISTINCT ?x) rdflib melempar
+    NotBoundError bila ?x tidak terikat (hasil OPTIONAL kosong), sedangkan standar
+    SPARQL & Fuseki hanya mengabaikan baris tersebut. Patch ini menyamakan perilakunya.
+    """
+    global _rdflib_patched
+    if _rdflib_patched:
+        return
+    from rdflib.plugins.sparql import aggregates
+    from rdflib.plugins.sparql.sparql import NotBoundError
+
+    original_use_row = aggregates.Accumulator.use_row
+
+    def safe_use_row(self, row):
+        try:
+            return original_use_row(self, row)
+        except NotBoundError:
+            return False
+
+    aggregates.Accumulator.use_row = safe_use_row
+    _rdflib_patched = True
+
+
 def _get_local_graph():
     """Muat graf lokal rdflib sebagai fallback bila Fuseki tidak sedang aktif."""
     global _local_graph
@@ -93,6 +122,7 @@ def _get_local_graph():
             "Apache Jena Fuseki tidak dapat dihubungi dan paket 'rdflib' belum terpasang."
         ) from exc
 
+    _patch_rdflib_distinct_unbound()
     g = Graph()
     if TTL_PATH.exists():
         g.parse(str(TTL_PATH), format="turtle")
