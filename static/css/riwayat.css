@@ -1,0 +1,12 @@
+﻿/* ==========================================================================
+   CSS Khusus Halaman Riwayat Ontologi (history.html)
+   ========================================================================== */
+
+/* History Cards & Table */
+.history-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+}
+.history-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.history-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:10px}
+

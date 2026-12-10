@@ -1,11 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Langkah 1: Profil Anak — LangkahDini</title>
+  <title>Langkah 1: Profil Anak â€” LangkahDini</title>
   <link rel="stylesheet" href="../static/styles.css">
+  <link rel="stylesheet" href="../static/css/skrining.css">
 </head>
 
 <body>
@@ -21,14 +22,14 @@
         <a href="library.html">Pustaka Kondisi</a>
         <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
       </nav>
-      <a class="btn sm outline" href="library.html">Pustaka Kondisi ↗</a>
+      <a class="btn sm outline" href="library.html">Pustaka Kondisi â†—</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container wizard-shell">
       <div class="breadcrumb"><a href="index.html">Beranda</a> / Mulai Skrining / Langkah 1</div>
-      <div class="eyebrow">Langkah 1 dari 3 · Cerita Singkat Tentang Anak</div>
+      <div class="eyebrow">Langkah 1 dari 3 Â· Cerita Singkat Tentang Anak</div>
       <h1>Isi data singkat anak Anda dulu ya.</h1>
       <p>
         Cukup isi bagian yang Ayah/Bunda tahu saja. Tampilan dibuat sederhana dan bertahap agar nyaman diisi siapa saja.
@@ -51,7 +52,7 @@
       <form id="profileForm">
         <!-- KARTU 1: DATA WAJIB SEDERHANA -->
         <section class="wizard-card">
-          <span class="pill">Bagian Utama · Wajib Diisi</span>
+          <span class="pill">Bagian Utama Â· Wajib Diisi</span>
           <h2>Siapa nama &amp; berapa usia anak saat ini?</h2>
           <p>Boleh memakai nama panggilan atau inisial saja.</p>
 
@@ -72,13 +73,13 @@
             </div>
 
             <div class="field">
-              <label for="ageYears" style="font-size:15px">Usia Saat Ini — Tahun *</label>
+              <label for="ageYears" style="font-size:15px">Usia Saat Ini â€” Tahun *</label>
               <input id="ageYears" type="number" min="0" max="20" value="3" required style="padding:12px 14px;font-size:16px">
               <span class="hint">Isi 0 jika anak masih bayi (&lt;1 tahun).</span>
             </div>
 
             <div class="field">
-              <label for="ageExtraMonths" style="font-size:15px">Tambahan Bulan (0–11) *</label>
+              <label for="ageExtraMonths" style="font-size:15px">Tambahan Bulan (0â€“11) *</label>
               <input id="ageExtraMonths" type="number" min="0" max="11" value="0" required style="padding:12px 14px;font-size:16px">
               <span class="hint" id="agePreview" style="font-weight:600;color:var(--blue-800)">Total usia: 36 bulan</span>
             </div>
@@ -95,8 +96,8 @@
             <label style="font-size:15px">Sudah berapa lama Ayah/Bunda melihat tanda yang dikhawatirkan?</label>
             <div class="big-choice-row" id="durationQuickBtns">
               <button type="button" class="big-choice-btn" data-dur="2">Baru (&lt; 3 bulan)</button>
-              <button type="button" class="big-choice-btn" data-dur="6">3 – 6 bulan</button>
-              <button type="button" class="big-choice-btn active" data-dur="12">6 – 12 bulan</button>
+              <button type="button" class="big-choice-btn" data-dur="6">3 â€“ 6 bulan</button>
+              <button type="button" class="big-choice-btn active" data-dur="12">6 â€“ 12 bulan</button>
               <button type="button" class="big-choice-btn" data-dur="24">Lebih dari 1 tahun</button>
             </div>
             <input type="hidden" id="durationMonths" value="12">
@@ -131,11 +132,11 @@
 
             <div class="form-grid" style="margin-bottom:14px">
               <div class="field">
-                <label for="onsetYears">Gejala mulai terlihat sejak anak umur berapa? — Tahun</label>
+                <label for="onsetYears">Gejala mulai terlihat sejak anak umur berapa? â€” Tahun</label>
                 <input id="onsetYears" type="number" min="0" max="20" placeholder="Contoh: 5 (kalau sejak umur 5 th)">
               </div>
               <div class="field">
-                <label for="onsetExtraMonths">Tambahan Bulan (0–11)</label>
+                <label for="onsetExtraMonths">Tambahan Bulan (0â€“11)</label>
                 <input id="onsetExtraMonths" type="number" min="0" max="11" placeholder="0">
                 <span class="hint">Sangat berguna bila anak sudah remaja (misal 15 th) tapi tandanya sudah ada sejak kecil (5 th).</span>
               </div>
@@ -162,9 +163,9 @@
           <div id="profileError" style="display:none;color:#b42318;font-size:14.5px;margin-top:14px;font-weight:700"></div>
 
           <div class="quiz-nav-bar">
-            <a class="btn ghost" href="index.html">← Kembali ke Beranda</a>
+            <a class="btn ghost" href="index.html">â† Kembali ke Beranda</a>
             <button type="submit" class="btn accent" style="padding:14px 28px;font-size:15.5px">
-              Lanjut ke Pertanyaan Gejala →
+              Lanjut ke Pertanyaan Gejala â†’
             </button>
           </div>
         </section>
@@ -173,7 +174,7 @@
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini · Langkah 1: Profil Singkat Anak</div>
+    <div class="container">LangkahDini Â· Langkah 1: Profil Singkat Anak</div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>

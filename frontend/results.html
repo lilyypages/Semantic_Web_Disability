@@ -1,11 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Langkah 3: Hasil Skrining &amp; Triase — LangkahDini</title>
+  <title>Langkah 3: Hasil Skrining &amp; Triase â€” LangkahDini</title>
   <link rel="stylesheet" href="../static/styles.css">
+  <link rel="stylesheet" href="../static/css/skrining.css">
 </head>
 
 <body>
@@ -21,14 +22,14 @@
         <a href="library.html">Pustaka Kondisi</a>
         <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
       </nav>
-      <a class="btn sm outline" href="history.html">Lihat Riwayat ↗</a>
+      <a class="btn sm outline" href="history.html">Lihat Riwayat â†—</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="profile.html">Skrining</a> / Langkah 3: Ringkasan Hasil</div>
-      <div class="eyebrow">Skrining Terpandu · Langkah 3 dari 3</div>
+      <div class="eyebrow">Skrining Terpandu Â· Langkah 3 dari 3</div>
       <h1 id="resultTitle">Ringkasan Skrining &amp; Triase Awal</h1>
       <p id="resultSub">Titik awal edukatif sebelum berkonsultasi dengan dokter profesional.</p>
     </div>
@@ -39,12 +40,12 @@
     <div id="savedBanner" style="display:none;background:var(--success-bg);border:1px solid #b7dec9;border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
       <div class="inline-icon-text" style="font-size:14px;color:var(--success)">
         <i data-lucide="check-circle-2"></i>
-        <span><strong>Tersimpan permanen ke Ontologi</strong> sebagai <code id="savedCaseId"></code> (<span id="savedMode"></span> · <span id="savedTriples"></span> triples).</span>
+        <span><strong>Tersimpan permanen ke Ontologi</strong> sebagai <code id="savedCaseId"></code> (<span id="savedMode"></span> Â· <span id="savedTriples"></span> triples).</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn sm outline" id="printPdfBtn"><i data-lucide="printer"></i> Cetak / Simpan PDF</button>
         <a class="btn sm outline" href="history.html"><i data-lucide="history"></i> Buka Riwayat</a>
-        <a class="btn sm" id="downloadTtlBtn" href="/api/export/ttl"><i data-lucide="download"></i> Unduh .ttl (Protégé)</a>
+        <a class="btn sm" id="downloadTtlBtn" href="/api/export/ttl"><i data-lucide="download"></i> Unduh .ttl (ProtÃ©gÃ©)</a>
       </div>
     </div>
 
@@ -58,7 +59,7 @@
       <p id="triageMeta" style="margin:0;color:var(--ink-soft);font-size:14.5px"></p>
       <div id="multidisciplinaryNote" class="inline-icon-text" style="display:none;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--blue-900)">
         <i data-lucide="users"></i>
-        <span>Tinjauan Multidisiplin Disarankan (teramati ≥3 ciri lintas tanda — <code>MultiSignCase</code>).</span>
+        <span>Tinjauan Multidisiplin Disarankan (teramati â‰¥3 ciri lintas tanda â€” <code>MultiSignCase</code>).</span>
       </div>
     </section>
 
@@ -93,9 +94,9 @@
     <!-- Kondisi Paling Cocok (>=10 Ciri) -->
     <div class="results-head">
       <div>
-        <div class="eyebrow">Pemeringkatan Berbasis ≥10 Ciri per Kondisi</div>
+        <div class="eyebrow">Pemeringkatan Berbasis â‰¥10 Ciri per Kondisi</div>
         <h2>Kondisi Disabilitas Paling Relevan</h2>
-        <p>Diurutkan berdasarkan bobot ciri inti (×2), ciri pendukung (×1), serta faktor risiko anak.</p>
+        <p>Diurutkan berdasarkan bobot ciri inti (Ã—2), ciri pendukung (Ã—1), serta faktor risiko anak.</p>
       </div>
     </div>
     <div id="matchedConditions" class="candidate-list"></div>
@@ -115,7 +116,7 @@
         <div class="eyebrow">SPARQL Negation-as-Failure (FILTER NOT EXISTS)</div>
         <h3>Ciri Lain yang Layak Diamati</h3>
         <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">
-          Ciri dari kondisi teratas yang belum Anda centang — perhatikan apakah gejala ini juga muncul di rumah/sekolah:
+          Ciri dari kondisi teratas yang belum Anda centang â€” perhatikan apakah gejala ini juga muncul di rumah/sekolah:
         </p>
         <ul id="followupList"></ul>
       </article>
@@ -127,7 +128,7 @@
       <h3 style="margin-top:4px">Apa yang sebaiknya disiapkan sebelum bertemu dokter?</h3>
       <ul>
         <li><b>Bawa Buku KIA &amp; riwayat lahir:</b> berat lahir, usia kehamilan (minggu), riwayat kuning/NICU/infeksi kehamilan, dan grafik lingkar kepala.</li>
-        <li><b>Rekam video singkat (30–60 detik):</b> sangat membantu bila gejala tidak muncul di ruang praktik (misal cara anak jalan jinjit, gerakan tic, atau episode melamun/kejang).</li>
+        <li><b>Rekam video singkat (30â€“60 detik):</b> sangat membantu bila gejala tidak muncul di ruang praktik (misal cara anak jalan jinjit, gerakan tic, atau episode melamun/kejang).</li>
         <li><b>Catat frekuensi &amp; pemicu:</b> kapan gejala paling sering muncul dan sudah berapa lama berlangsung.</li>
         <li><b>Minta catatan singkat dari guru / pengasuh:</b> sangat penting untuk evaluasi fokus/ADHD, kesulitan membaca/menulis, atau komunikasi di sekolah.</li>
       </ul>
@@ -139,14 +140,14 @@
     </div>
 
     <div class="form-actions">
-      <a class="btn outline" href="basics.html">← Ubah Pilihan Gejala</a>
+      <a class="btn outline" href="basics.html">â† Ubah Pilihan Gejala</a>
       <button type="button" class="btn outline" id="newChildBtn"><i data-lucide="user-plus"></i> Mulai Skrining Anak Lain</button>
-      <a class="btn" href="library.html">Buka Pustaka Kondisi →</a>
+      <a class="btn" href="library.html">Buka Pustaka Kondisi â†’</a>
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini · Ringkasan Skrining &amp; Triase Berbasis Ontologi ABK v0.3</div>
+    <div class="container">LangkahDini Â· Ringkasan Skrining &amp; Triase Berbasis Ontologi ABK v0.3</div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>

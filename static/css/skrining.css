@@ -1,0 +1,390 @@
+﻿/* ==========================================================================
+   CSS Khusus Halaman Mulai Skrining (profile, basics, questions, results)
+   ========================================================================== */
+
+/* ---------- Explore / forms ---------- */
+.explore-layout{display:grid;grid-template-columns:260px 1fr;gap:32px}
+.profile-card{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:22px;height:max-content;
+}
+.profile-card h3{font-size:13px;margin:0 0 14px;font-family:'Source Sans 3',system-ui,sans-serif;font-weight:600;color:var(--blue-900)}
+.profile-line{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:12.5px;padding:10px 0;border-top:1px solid var(--line-soft);
+}
+.profile-line span{color:var(--muted)}
+
+.form-card{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:34px;
+}
+.form-card h2{font-size:24px;margin:8px 0 8px}
+.form-card>p{font-size:14px;color:var(--muted);margin:0 0 24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13.5px;font-weight:600;color:var(--blue-900)}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:12px 14px;background:var(--surface);color:var(--ink);
+  outline:none;font-size:15px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--blue-600);box-shadow:0 0 0 4px var(--blue-100);
+}
+.hint{font-size:12px;color:var(--muted)}
+
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px;font-size:13px;color:var(--ink-soft);
+  transition:border-color .15s,background .15s;
+  cursor:pointer;
+}
+.choice:has(input:checked){border-color:var(--clay-500);background:var(--clay-050)}
+.choice input{accent-color:var(--clay-500);margin-top:3px}
+.choice strong{display:block;color:var(--blue-900);font-size:13.5px;font-weight:600}
+.choice small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+
+.form-actions{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:28px;padding-top:22px;border-top:1px solid var(--line-soft);
+}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-bottom:9px}
+.progress{height:7px;border-radius:10px;background:var(--blue-100);overflow:hidden}
+.progress span{height:100%;display:block;background:var(--clay-500);border-radius:10px}
+
+.question{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:24px;margin-top:16px;
+}
+.question h3{font-size:16px;margin:0 0 8px;font-family:'Source Sans 3',system-ui,sans-serif;font-weight:600;color:var(--blue-900)}
+.question>p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+
+.inline-options{display:flex;gap:10px;flex-wrap:wrap}
+.inline-options label{
+  border:1px solid var(--line);padding:10px 15px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--ink-soft);background:var(--surface);cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.inline-options label:has(input:checked){border-color:var(--clay-500);background:var(--clay-050);color:var(--clay-700);font-weight:600}
+.inline-options input{accent-color:var(--clay-500);margin-right:7px}
+
+.notice{
+  background:var(--clay-050);border:1px solid var(--clay-100);
+  border-radius:var(--radius-sm);padding:16px 18px;
+  color:var(--clay-700);font-size:13px;margin-top:20px;line-height:1.65;
+}
+
+/* ---------- Results ---------- */
+.result-hero{
+  background:var(--blue-800);border:1px solid var(--blue-800);
+  border-radius:var(--radius);padding:30px;margin-bottom:24px;color:#fff;
+}
+.result-hero h2{font-size:24px;margin:8px 0;color:#fff}
+.result-hero p{font-size:13.5px;color:#d6e2ec;margin:0;line-height:1.65}
+.result-hero .eyebrow{color:#f4b8a4}
+
+.candidate-list{display:grid;gap:16px}
+.candidate-card{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:24px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.candidate-card:hover{border-color:var(--line);box-shadow:var(--shadow)}
+.candidate-top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.candidate-card h3{font-size:18px;margin:10px 0 4px}
+.candidate-card p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.6}
+
+.evidence{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.evidence span{
+  font-size:11px;background:var(--success-bg);color:var(--success);
+  padding:5px 10px;border-radius:6px;font-weight:500;
+}
+.candidate-card details{
+  border-top:1px solid var(--line-soft);padding-top:14px;
+  font-size:12.5px;color:var(--ink-soft);
+}
+.candidate-card summary{cursor:pointer;color:var(--clay-600);font-weight:600}
+.candidate-card summary:hover{color:var(--clay-700)}
+
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.support{
+  background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:20px;
+}
+.support h4{font-size:13.5px;margin:0 0 6px;font-family:'Source Sans 3',system-ui,sans-serif;font-weight:600;color:var(--blue-900)}
+.support p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.tagline{font-size:12.5px;color:var(--muted)}
+
+
+/* Progress bar di profile-card (basics.html, questions.html) */
+.profile-card .progress{margin-bottom:6px}
+.profile-card .progress + .profile-line{border-top:0}
+
+/* Warning text di results.html yang pakai .notice di dalam main */
+main > .notice{margin-top:22px}
+
+/* Inline styles di candidate-card details p â€” biar konsisten */
+.candidate-card details p{margin:9px 0 0;line-height:1.65}
+
+/* Link "Explore knowledge page â†’" di candidate-card */
+.candidate-card .text-link{display:inline-block;margin-top:12px}
+
+
+
+/* Safety Alert Cards */
+.alert-stack{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.safety-card{
+  border-radius:var(--radius);padding:16px 20px;border-left:4px solid var(--clay-500);
+  background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.safety-card.sev-emergency{background:#fef3f2;border-left-color:#b42318;border-color:#fecdca;border-left-width:4px}
+.safety-card.sev-urgent{background:#fff8f1;border-left-color:#d97706;border-color:#fed7aa;border-left-width:4px}
+.safety-card.sev-info{background:var(--blue-050);border-left-color:var(--blue-700);border-color:var(--blue-200);border-left-width:4px}
+.safety-card.sev-warning{background:#fefce8;border-left-color:#ca8a04;border-color:#fef08a;border-left-width:4px}
+.safety-card h4{font-family:'Source Sans 3',sans-serif;font-size:15.5px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.safety-card p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+/* 172-Sign Picker (Tabs, Search, Grid) */
+.sign-toolbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.sign-search{
+  flex:1;min-width:240px;padding:11px 14px;border-radius:var(--radius-sm);
+  border:1px solid var(--line);background:#fff;font-size:14.5px;
+}
+.sign-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sign-tab{
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-soft);font-size:13px;font-weight:600;
+  transition:all .15s;
+}
+.sign-tab:hover{border-color:var(--blue-600);color:var(--blue-900)}
+.sign-tab.active{background:var(--blue-800);color:#fff;border-color:var(--blue-800)}
+.sign-tab.tab-red{border-color:#fecdca;color:#b42318;background:#fff5f5}
+.sign-tab.tab-red.active{background:#b42318;color:#fff;border-color:#b42318}
+
+.sign-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:12px;
+}
+.sign-item{
+  display:flex;gap:11px;align-items:flex-start;padding:13px 14px;
+  border-radius:var(--radius-sm);border:1.5px solid var(--line);
+  background:var(--surface);cursor:pointer;transition:all .14s;
+}
+.sign-item:hover{border-color:var(--blue-600);background:var(--blue-050)}
+.sign-item.selected{
+  border-color:var(--blue-800);background:var(--blue-050);
+  box-shadow:0 0 0 2px rgba(42,77,105,.12);
+}
+.sign-item.is-redflag{border-left:4px solid #d92d20}
+.sign-item input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--blue-800);flex:none}
+.sign-item-body{flex:1;min-width:0}
+.sign-item-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.sign-code{
+  font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;
+  background:var(--cream-soft);color:var(--blue-900);border:1px solid var(--line);
+}
+.mini-tag{
+  font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;
+  background:var(--clay-050);color:var(--clay-700);
+}
+.mini-tag.red{background:#fef3f2;color:#b42318}
+.mini-tag.blue{background:var(--blue-100);color:var(--blue-900)}
+.sign-def{font-size:13.5px;line-height:1.45;color:var(--ink)}
+
+/* Risk Factor Checkboxes */
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.rf-chip{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;
+  font-size:13px;cursor:pointer;transition:all .14s;
+}
+.rf-chip:hover{border-color:var(--blue-600)}
+.rf-chip.selected{background:var(--clay-050);border-color:var(--clay-500)}
+.rf-chip input{margin-top:2px;accent-color:var(--clay-600)}
+
+/* Sticky Selection Bar */
+.sticky-bar{
+  position:sticky;bottom:14px;z-index:15;margin-top:24px;
+  background:var(--blue-950);color:#fff;border-radius:var(--radius);
+  padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  box-shadow:var(--shadow-lg);
+}
+.sticky-bar small{color:var(--blue-200);display:block;font-size:12.5px}
+
+/* Match Score Progress Bar & Condition Cards */
+.score-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.score-bar-track{flex:1;height:10px;border-radius:999px;background:var(--cream-soft);overflow:hidden;border:1px solid var(--line)}
+.score-bar-fill{height:100%;border-radius:999px;background:var(--blue-800);transition:width .4s ease}
+.score-bar-fill.high{background:var(--clay-500)}
+.score-bar-fill.med{background:var(--blue-700)}
+.score-bar-fill.low{background:var(--muted)}
+
+.chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
+  border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--cream-soft);color:var(--blue-900);border:1px solid var(--line);
+}
+.chip.accent{background:var(--clay-050);color:var(--clay-700);border-color:var(--clay-100)}
+.chip.blue{background:var(--blue-050);color:var(--blue-900);border-color:var(--blue-200)}
+.chip.green{background:var(--success-bg);color:var(--success);border-color:#b7dec9}
+
+
+/* ==========================================================================
+   MBTI-Style Paged Screening & Parent-Friendly Large Tap UI (Non-Tech Friendly)
+   ========================================================================== */
+
+.wizard-shell{
+  max-width:860px;margin:0 auto;
+}
+.wizard-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:30px 32px;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.wizard-card h2{font-size:24px;margin:6px 0 8px}
+.wizard-card > p{color:var(--ink-soft);margin:0 0 22px;font-size:15.5px}
+
+/* Progress Header (MBTI style) */
+.quiz-progress-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 22px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+}
+.quiz-progress-top{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:10px;font-size:14px;font-weight:600;color:var(--blue-900);
+}
+.quiz-progress-track{
+  width:100%;height:12px;border-radius:999px;background:var(--cream-soft);
+  overflow:hidden;border:1px solid var(--line);
+}
+.quiz-progress-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--blue-700),var(--clay-500));
+  transition:width .35s ease;
+}
+
+/* Big Choice Buttons (Sex, Duration, Prematurity, Settings) */
+.big-choice-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.big-choice-btn{
+  flex:1;min-width:130px;min-height:50px;padding:12px 16px;
+  border-radius:var(--radius-sm);border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-size:15px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .15s;
+}
+.big-choice-btn:hover{border-color:var(--blue-600);background:var(--blue-050)}
+.big-choice-btn.active{
+  background:var(--blue-800);color:#fff;border-color:var(--blue-800);
+  box-shadow:0 3px 10px rgba(42,77,105,.18);
+}
+
+/* Concern Area Gate Cards (Step 2A) */
+.concern-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:14px;margin:20px 0;
+}
+.concern-card{
+  display:flex;flex-direction:column;gap:6px;text-align:left;
+  padding:20px;border-radius:var(--radius);border:2px solid var(--line);
+  background:var(--surface);cursor:pointer;transition:all .16s;
+}
+.concern-card:hover{border-color:var(--blue-600);transform:translateY(-1px);box-shadow:var(--shadow)}
+.concern-card.selected{
+  border-color:var(--clay-500);background:var(--clay-050);
+  box-shadow:0 0 0 3px rgba(224,122,95,.16);
+}
+.concern-icon{
+  width:46px;height:46px;border-radius:11px;background:var(--blue-050);
+  color:var(--blue-800);display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:4px;
+}
+.concern-card.selected .concern-icon{background:var(--clay-500);color:#fff}
+.concern-title{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;color:var(--blue-950)}
+.concern-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.concern-count{font-size:12px;font-weight:700;color:var(--blue-700);margin-top:4px}
+
+/* MBTI-Style Statement Rows (Step 2B: 8 questions per page) */
+.quiz-list{display:flex;flex-direction:column;gap:14px}
+.quiz-row{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;transition:border-color .15s,background .15s;
+}
+.quiz-row.ans-yes{border-color:var(--success);background:#f5fbf7}
+.quiz-row.ans-maybe{border-color:#d97706;background:#fffbeb}
+.quiz-row.ans-no{border-color:var(--line);background:#fafaf9;opacity:.92}
+.quiz-row.is-redflag-row{border-left:5px solid #d92d20}
+
+.quiz-q-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.quiz-q-text{
+  font-size:16.5px;line-height:1.55;font-weight:500;color:var(--blue-950);
+  margin:0 0 14px;
+}
+
+/* 3 Big Segmented Answer Buttons: Ya / Kadang / Tidak */
+.tri-group{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.tri-btn{
+  min-height:48px;padding:10px 12px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+  font-size:14.5px;font-weight:600;transition:all .14s;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.tri-btn:hover{border-color:var(--blue-600);color:var(--blue-950)}
+.tri-btn.yes.active{
+  background:var(--success);color:#fff;border-color:var(--success);
+  box-shadow:0 3px 10px rgba(45,106,79,.22);
+}
+.tri-btn.maybe.active{
+  background:#d97706;color:#fff;border-color:#d97706;
+  box-shadow:0 3px 10px rgba(217,119,6,.22);
+}
+.tri-btn.no.active{
+  background:var(--blue-800);color:#fff;border-color:var(--blue-800);
+}
+
+/* Collapsible Optional Accordion */
+details.soft-accordion{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--cream);padding:14px 18px;margin-top:18px;
+}
+details.soft-accordion summary{
+  cursor:pointer;font-weight:600;color:var(--blue-900);font-size:15px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;
+}
+details.soft-accordion summary::after{content:"ï¼‹";font-size:18px;color:var(--clay-600)}
+details.soft-accordion[open] summary::after{content:"âˆ’"}
+details.soft-accordion[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+
+/* Paged Navigation Footer */
+.quiz-nav-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+}
+
+@media (max-width:600px){
+  .wizard-card{padding:20px 18px}
+  .tri-group{grid-template-columns:1fr}
+  .quiz-q-text{font-size:15.5px}
+}
+
+
+
+/* Print / Save PDF mode for Doctor Consultation */
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.footer,.form-actions,.quiz-nav-bar,#savedBanner .btn,.no-print{display:none !important}
+  .page-hero{padding:12px 0;border-bottom:1px solid #ccc;background:#fff}
+  .triage-banner,.detail-box,.safety-card,.golden-box{
+    box-shadow:none !important;break-inside:avoid;page-break-inside:avoid;
+  }
+  .container{width:100%;max-width:100%}
+}
