@@ -1,47 +1,47 @@
-/* Child Knowledge Hub — warm clinical editorial style
-   Palette: slate blue + clay terracotta + warm cream
+/* LangkahDini — airy clinical-tech style (terinspirasi Symptomate)
+   Palette: crisp white + ice-blue + medical blue + clinical teal
    Typography: Source Sans 3 (headings & body, no italic)
 */
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root{
-  /* Slate blue (primary, calm — not corporate navy) */
-  --blue-950:#1d3247;
-  --blue-900:#243f59;
-  --blue-800:#2a4d69;   /* primary */
-  --blue-700:#365e7d;
-  --blue-600:#4a7291;
-  --blue-200:#c7d6e2;
-  --blue-100:#e3ecf2;
-  --blue-050:#f1f6f9;
+  /* Medical blue (primary, bersih & modern) */
+  --blue-950:#0f2537;
+  --blue-900:#16324f;
+  --blue-800:#0b6efd;   /* primary */
+  --blue-700:#0958d9;
+  --blue-600:#3b82f6;
+  --blue-200:#bfdbfe;
+  --blue-100:#dbeafe;
+  --blue-050:#eff6ff;
 
-  /* Clay / terracotta (accent — warm, human) */
-  --clay-700:#b85a41;
-  --clay-600:#c96448;
-  --clay-500:#e07a5f;   /* accent */
-  --clay-100:#f7e4dc;
-  --clay-050:#fbf1ec;
+  /* Clinical teal (accent — tenang & ramah) */
+  --clay-700:#0d7a71;
+  --clay-600:#0f9488;
+  --clay-500:#14b8a6;   /* accent */
+  --clay-100:#ccfbf1;
+  --clay-050:#f0fdfa;
 
-  /* Warm neutrals */
-  --cream:#faf7f2;
-  --cream-soft:#f4f0e9;
-  --ink:#2b2b2b;
-  --ink-soft:#4a4a4a;
-  --muted:#6f6f6f;
-  --line:#e6dfd5;
-  --line-soft:#efe9e0;
+  /* Airy neutrals */
+  --cream:#f7faff;
+  --cream-soft:#eef4fc;
+  --ink:#1a2b49;
+  --ink-soft:#475569;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-soft:#edf2f7;
   --surface:#ffffff;
 
   /* Semantic */
-  --success:#2d6a4f;
-  --success-bg:#e7f2ec;
+  --success:#0f766e;
+  --success-bg:#e6f7f5;
 
-  --shadow-sm:0 1px 3px rgba(29,50,71,.05);
-  --shadow:0 4px 14px rgba(29,50,71,.06);
-  --shadow-lg:0 12px 32px rgba(29,50,71,.09);
-  --radius-sm:8px;
-  --radius:12px;
-  --radius-lg:18px;
+  --shadow-sm:0 2px 6px rgba(15,37,55,.04);
+  --shadow:0 8px 24px rgba(15,37,55,.06);
+  --shadow-lg:0 16px 40px rgba(15,37,55,.08);
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:20px;
 }
 
 *{box-sizing:border-box}
@@ -55,7 +55,7 @@ em,i{font-style:normal}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.container{width:min(1140px,calc(100% - 48px));margin:0 auto}
+.container{width:min(1180px,calc(100% - 56px));margin:0 auto}
 
 /* ---------- Header ---------- */
 .topbar{
