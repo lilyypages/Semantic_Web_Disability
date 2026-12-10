@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Detail Kondisi â€” LangkahDini</title>
+  <title>Detail Kondisi &mdash; LangkahDini</title>
   <link rel="stylesheet" href="../static/styles.css">
   <link rel="stylesheet" href="../static/css/pustaka.css">
 </head>
@@ -13,36 +13,49 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">LD</span>
         <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span>
       </a>
       <nav class="navlinks">
-        <a href="index.html">Beranda</a>
-        <a href="profile.html">Mulai Skrining</a>
-        <a class="active" href="library.html">Pustaka Kondisi</a>
-        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+        <a class="active" href="index.html">
+          <i data-lucide="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="clipboard-check"></i>
+          <span>Skrining</span>
+        </a>
+        <a href="library.html">
+          <i data-lucide="book-open"></i>
+          <span>Pustaka</span>
+        </a>
+        <a href="history.html">
+          <i data-lucide="history"></i>
+          <span>Riwayat</span>
+        </a>
       </nav>
-      <a class="btn sm outline" href="library.html">â† Semua Kondisi</a>
+      <a class="btn sm outline pill-btn" href="library.html">&larr; Semua Kondisi</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="library.html">Pustaka Kondisi</a> / <span id="bcName">Detail</span></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px" id="heroBadges"></div>
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="library.html">Pustaka Kondisi</a> / <span
+          id="bcName">Detail</span></div>
+      <div class="hero-badges-row" id="heroBadges"></div>
       <h1 id="condTitle">Memuat detail kondisi...</h1>
-      <p id="condAlias" style="color:var(--muted);font-size:14.5px;margin-top:4px"></p>
-      <p id="condDefinition" style="margin-top:14px;font-size:16.5px;color:var(--ink)"></p>
+      <p id="condAlias" class="cond-alias"></p>
+      <p id="condDefinition" class="cond-definition"></p>
       <div id="goldenWrap"></div>
     </div>
   </section>
 
   <main class="container page-content" id="conditionBody">
-    <div class="empty-state">Mengambil profil lengkap kondisi dari Apache Jena Fuseki...</div>
+    <div class="empty-state">Memuat profil lengkap kondisi...</div>
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini Â· Profil Kondisi Berbasis Ontologi ABK v0.3 (DOID Â· HPO Â· WHO ICF)</div>
+    <div class="container">LangkahDini &middot; Profil Kondisi Tumbuh Kembang Anak (Ontologi ABK v0.3 &middot; DOID
+      &middot; HPO &middot; WHO ICF)</div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>

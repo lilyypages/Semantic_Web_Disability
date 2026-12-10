@@ -1,12 +1,201 @@
 ﻿/* ==========================================================================
-   CSS Khusus Halaman Riwayat Ontologi (history.html)
+   CSS Khusus Halaman Riwayat Skrining (history.html)
+   Selaras dengan Gaya Calm Clinical Editorial
    ========================================================================== */
 
-/* History Cards & Table */
-.history-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+/* ---------- Hero Section (Biru Kabut Lembut) ---------- */
+.page-hero {
+  background: #eef4fa;
+  border-bottom: 1px solid #e2eaf4;
+  padding: 48px 0 44px;
 }
-.history-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-.history-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:10px}
 
+.page-hero h1 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  color: #0f2544;
+  letter-spacing: -0.6px;
+  margin: 10px 0 12px;
+  max-width: 720px;
+}
+
+.page-hero > .container > p {
+  font-size: 16px;
+  color: #3b4f6b;
+  line-height: 1.72;
+  max-width: 680px;
+  margin: 0;
+}
+
+.page-hero code {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1d4ed8;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 13.5px;
+}
+
+.page-content {
+  padding: 44px 0 84px;
+}
+
+/* ---------- Toolbar Filter & Aksi ---------- */
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sign-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.sign-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #3b4f6b;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sign-tab:hover {
+  border-color: #2563eb;
+  color: #0f2544;
+}
+
+.sign-tab.active {
+  background: #0f2544;
+  color: #ffffff;
+  border-color: #0f2544;
+}
+
+.history-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.history-source-lbl {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ---------- Kartu Riwayat Kasus ---------- */
+.history-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(15, 37, 68, 0.03);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.history-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(15, 37, 68, 0.06);
+}
+
+.history-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.history-head h3 {
+  font-size: 18.5px;
+  color: #0f2544;
+  margin: 0;
+}
+
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* ---------- Chips & Badges Pendukung ---------- */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #faf8f4;
+  color: #0f2544;
+  border: 1px solid #e5dfd5;
+}
+
+.chip.blue {
+  background: #eef4fa;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.chip.green {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+.empty-state {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  padding: 36px 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14.5px;
+}
+
+/* ---------- Responsif HP ---------- */
+@media (max-width: 600px) {
+  .page-hero {
+    padding: 32px 0 28px;
+  }
+
+  .page-content {
+    padding: 28px 0 64px;
+  }
+
+  .history-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-toolbar-right {
+    justify-content: space-between;
+  }
+
+  .history-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+}

@@ -2,62 +2,84 @@
 <html lang="id">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pustaka Kondisi Disabilitas â€” LangkahDini</title>
-  <link rel="stylesheet" href="../static/styles.css">
-  <link rel="stylesheet" href="../static/css/pustaka.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pustaka Kondisi Tumbuh Kembang &mdash; LangkahDini</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+  <link rel="stylesheet" href="../static/css/pustaka.css" />
 </head>
 
 <body>
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">LD</span>
         <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span>
       </a>
       <nav class="navlinks">
-        <a href="index.html">Beranda</a>
-        <a href="profile.html">Mulai Skrining</a>
-        <a class="active" href="library.html">Pustaka Kondisi</a>
-        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+        <a class="active" href="index.html">
+          <i data-lucide="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="clipboard-check"></i>
+          <span>Skrining</span>
+        </a>
+        <a href="library.html">
+          <i data-lucide="book-open"></i>
+          <span>Pustaka</span>
+        </a>
+        <a href="history.html">
+          <i data-lucide="history"></i>
+          <span>Riwayat</span>
+        </a>
       </nav>
-      <a class="btn sm" href="profile.html">Mulai Skrining â†’</a>
+      <a class="btn sm pill-btn" href="profile.html">Mulai Skrining &rarr;</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Beranda</a> / Pustaka Kondisi Disabilitas</div>
-      <div class="eyebrow">Pustaka Pengetahuan Â· 120 Kondisi Berbasis Ontologi</div>
-      <h1>Pahami berbagai kondisi disabilitas &amp; tumbuh kembang.</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> / Pustaka Kondisi
+      </div>
+      <div class="eyebrow">
+        Pustaka Pengetahuan &middot; 120 Kondisi Tumbuh Kembang
+      </div>
+      <h1>Kenali berbagai kondisi disabilitas &amp; tumbuh kembang.</h1>
       <p>
-        Setiap kondisi dilengkapi penjelasan ramah orang tua, â‰¥10 ciri klinis, alur pemeriksaan, dokter spesialis,
-        terapi, dukungan pendidikan, diagnosis banding, dan kode standar internasional (DOID, HPO, WHO ICF).
+        Pelajari penjelasan sederhana, ciri utama yang sering tampak, alur
+        pemeriksaan dokter, dukungan terapi, serta referensi standar medis
+        (DOID, HPO, dan WHO ICF) untuk setiap kondisi.
       </p>
-      <div class="searchbar" style="display:flex;gap:10px;max-width:620px;margin-top:18px">
+      <div class="searchbar">
         <input type="search" id="libSearch" class="sign-search"
-          placeholder="Cari nama kondisi (misal: Tourette, Autisme, ADHD, Disleksia, Clubfoot, Down Syndrome)...">
+          placeholder="Cari nama kondisi (misal: Autisme, ADHD, Disleksia, Tourette, Down Syndrome)..." />
       </div>
     </div>
   </section>
 
   <main class="container page-content">
     <div class="sign-tabs" id="catTabs"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <span id="libCount" style="font-size:14px;color:var(--muted)">Memuat kondisi dari Fuseki...</span>
-      <label style="font-size:13.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;cursor:pointer">
-        <input type="checkbox" id="onlyWithSigns" checked> Hanya tampilkan kondisi dengan profil â‰¥10 ciri (85 kondisi klinis)
+    <div class="lib-toolbar-meta">
+      <span id="libCount">Memuat daftar kondisi...</span>
+      <label class="lib-filter-check">
+        <input type="checkbox" id="onlyWithSigns" checked />
+        <span>Tampilkan kondisi dengan profil lengkap (&ge;10 ciri)</span>
       </label>
     </div>
 
     <div id="conditionGrid" class="condition-grid">
-      <div class="empty-state" style="grid-column:1/-1">Memuat daftar kondisi dari Apache Jena Fuseki...</div>
+      <div class="empty-state" style="grid-column: 1/-1">
+        Memuat daftar kondisi dari basis pengetahuan...
+      </div>
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini Â· Pustaka Pengetahuan ABK (Terhubung Apache Jena Fuseki)</div>
+    <div class="container">
+      LangkahDini &middot; Pustaka Kondisi Tumbuh Kembang Anak (Ontologi ABK
+      v0.3 &middot; DOID &middot; HPO &middot; WHO ICF)
+    </div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>

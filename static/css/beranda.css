@@ -1,75 +1,567 @@
-﻿/* ==========================================================================
-   CSS Khusus Halaman Beranda (index.html)
+/* ==========================================================================
+   CSS Beranda (index.html) — Desktop Lega & Mobile-First Ergonomis
    ========================================================================== */
 
-/* ---------- Hero ---------- */
-.hero{
-  padding:80px 0 76px;
-  background:var(--cream);
-  border-bottom:1px solid var(--line-soft);
-}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero h1{
-  font-size:clamp(36px,4.4vw,50px);
-  line-height:1.15;letter-spacing:-.6px;
-  margin:16px 0 22px;max-width:620px;
-}
-.hero h1 .accent-word, .hero h1 em{font-style:normal;color:var(--clay-600)}
-.hero p{font-size:17px;color:var(--ink-soft);max-width:560px;margin:0 0 30px;line-height:1.7}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
+@import url('../styles.css');
 
-/* Hero visual â€” soft editorial card */
-.hero-visual{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius-lg);
-  padding:32px;
-  box-shadow:var(--shadow-lg);
-  position:relative;
-}
-.hero-visual::before{
-  content:"";position:absolute;top:-1px;left:32px;right:32px;height:3px;
-  background:var(--clay-500);border-radius:0 0 3px 3px;
-}
-.visual-panel{display:flex;flex-direction:column}
-.visual-icon{
-  width:52px;height:52px;border-radius:12px;
-  background:var(--clay-050);color:var(--clay-600);
-  display:grid;place-items:center;font-size:24px;margin-bottom:18px;
-}
-.visual-panel h3{font-size:21px;margin:0 0 6px}
-.visual-panel > p{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.6}
-.visual-row{
-  display:flex;align-items:center;gap:12px;
-  padding:14px 0;border-top:1px solid var(--line-soft);
-  font-size:14px;color:var(--ink-soft);
-}
-.visual-row .dot{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--clay-500);flex:none;
+.container {
+  width: min(1100px, calc(100% - 80px));
 }
 
-
-/* Hero visual orb â€” HTML masih ada <div class="visual-orb">, jangan bikin layout rusak */
-.visual-orb{display:none}
-
-/* Override inline dot colors di index.html (ungu & hijau) supaya konsisten clay */
-.visual-row .dot{background:var(--clay-500) !important}
-.visual-row:nth-child(2) .dot{background:var(--clay-600) !important}
-.visual-row:nth-child(3) .dot{background:var(--blue-700) !important}
-
-
-/* Live Stats Strip */
-.stats-strip{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:16px;margin-top:36px;
+.pill-btn {
+  border-radius: 999px !important;
+  padding: 14px 28px !important;
 }
-.stat-box{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 20px;box-shadow:var(--shadow-sm);
-}
-.stat-box .stat-num{
-  font:700 30px/1.1 'Source Sans 3',sans-serif;color:var(--blue-900);display:block;
-}
-.stat-box .stat-lbl{font-size:12.5px;color:var(--muted);margin-top:4px;display:block}
 
+.topbar .pill-btn {
+  padding: 9px 20px !important;
+}
+
+/* ---------- 1. HERO (Biru Kabut Lembut) ---------- */
+.hero-clean {
+  background: #eef4fa;
+  padding: 88px 0 96px;
+}
+
+.hero-clean-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.hero-kicker.light {
+  color: #93c5fd;
+}
+
+.hero-copy h1 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 700;
+  color: #0f2544;
+  line-height: 1.15;
+  letter-spacing: -0.9px;
+  margin: 0 0 22px;
+}
+
+.hero-copy p {
+  font-size: 17px;
+  color: #3b4f6b;
+  line-height: 1.78;
+  margin: 0 0 36px;
+  max-width: 490px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.link-secondary {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f2544;
+  text-decoration: none;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+
+.link-secondary:hover {
+  border-color: #0f2544;
+}
+
+.hero-media {
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  box-shadow: 0 20px 44px rgba(15, 37, 68, 0.1);
+  background: #dce7f5;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* ---------- 2. STRIP KEPERCAYAAN (Krem Hangat) ---------- */
+.trust-band {
+  background: #fbf7f0;
+  border-top: 1px solid #efe7da;
+  border-bottom: 1px solid #efe7da;
+  padding: 24px 0;
+}
+
+.trust-band-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #3b4f6b;
+}
+
+.trust-item svg {
+  width: 18px;
+  height: 18px;
+  color: #16a34a;
+  flex: none;
+}
+
+.trust-item strong {
+  color: #0f2544;
+}
+
+/* ---------- 3. MENGENALI PERKEMBANGAN ANAK (Putih Bersih) ---------- */
+.section-white {
+  background: #ffffff;
+  padding: 120px 0;
+}
+
+.head-centered {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 68px;
+}
+
+.head-centered h2 {
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: #0f2544;
+  margin: 0 0 16px;
+}
+
+.head-centered p {
+  font-size: 16.5px;
+  color: #475569;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.focus-card {
+  display: block;
+  padding-top: 24px;
+  border-top: 1.5px solid #e2e8f0;
+}
+
+.focus-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eef4fa;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+.focus-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.focus-card h3 {
+  font-size: 18px;
+  color: #0f2544;
+  margin: 0 0 14px;
+}
+
+/* Daftar Poin Bersih */
+.bullet-clean {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.bullet-clean li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.bullet-clean li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.bullet-clean.light {
+  gap: 13px;
+}
+
+.bullet-clean.light li {
+  font-size: 15px;
+  color: #e2e8f0;
+  line-height: 1.65;
+}
+
+.bullet-clean.light li::before {
+  top: 9px;
+  background: #60a5fa;
+}
+
+.bullet-clean.light strong {
+  color: #ffffff;
+}
+
+/* ---------- 4. CARA KERJA (Krem Lembut) ---------- */
+.section-cream {
+  background: #faf8f4;
+  border-top: 1px solid #efeae1;
+  border-bottom: 1px solid #efeae1;
+  padding: 120px 0;
+}
+
+.head-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+
+.head-split h2 {
+  font-size: clamp(26px, 3.3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: #0f2544;
+  margin: 0;
+}
+
+.head-split p {
+  font-size: 16.5px;
+  color: #475569;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  padding-top: 44px;
+  border-top: 1px solid #e5dfd5;
+}
+
+.step-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #dfd7ca;
+  color: #0f2544;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.step-col h3 {
+  font-size: 19px;
+  color: #0f2544;
+  margin: 0 0 14px;
+}
+
+/* ---------- 5. APA YANG DIDAPATKAN (Navy Gelap) ---------- */
+.section-navy {
+  background: #0f2544;
+  color: #ffffff;
+  padding: 120px 0;
+}
+
+.head-split.light h2 {
+  color: #ffffff;
+}
+
+.head-split.light p {
+  color: #cbd5e1;
+}
+
+.navy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.navy-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 36px 32px;
+}
+
+.navy-num {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #93c5fd;
+  margin-bottom: 16px;
+}
+
+.navy-card h3 {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0 0 18px;
+  line-height: 1.35;
+}
+
+/* ---------- 6. SECTION PENUTUP (CTA Bawah) ---------- */
+.section-cta-bottom {
+  background: #eef4fa;
+  padding: 108px 0;
+  text-align: center;
+}
+
+.cta-bottom-box {
+  max-width: 600px;
+}
+
+.cta-bottom-box h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: #0f2544;
+  margin: 0 0 16px;
+}
+
+.cta-bottom-box p {
+  font-size: 16.5px;
+  color: #3b4f6b;
+  line-height: 1.72;
+  margin: 0 0 32px;
+}
+
+.cta-bottom-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   RESPONSIF TABLET & HP
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .hero-clean-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero-media {
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 840px) {
+
+  .head-split,
+  .steps-row,
+  .navy-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .head-split {
+    margin-bottom: 36px;
+  }
+
+  .steps-row {
+    padding-top: 28px;
+  }
+
+  .section-white,
+  .section-cream,
+  .section-navy,
+  .section-cta-bottom {
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  /* Navbar atas lebih ringkas di HP */
+  .topbar .nav {
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .topbar .navlinks {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar .navlinks a {
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+
+  .topbar .pill-btn {
+    padding: 8px 14px !important;
+    font-size: 13px;
+  }
+
+  /* Hero nyaman dibaca & tombol mudah disentuh jempol */
+  .hero-clean {
+    padding: 40px 0 48px;
+  }
+
+  .hero-copy h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero-copy p {
+    font-size: 15.5px;
+    line-height: 1.68;
+    margin-bottom: 26px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .hero-cta-group .btn {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .link-secondary {
+    text-align: center;
+    align-self: center;
+  }
+
+  .hero-media {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+
+  /* Strip kepercayaan turun ke bawah dengan rapi */
+  .trust-band {
+    padding: 18px 0;
+  }
+
+  .trust-band-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .trust-item {
+    font-size: 13.5px;
+  }
+
+  /* Section 3: 4 Kategori menjadi 1 kolom bersih */
+  .head-centered {
+    text-align: left;
+    margin-bottom: 36px;
+  }
+
+  .head-centered p,
+  .head-split p {
+    font-size: 15.5px;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .focus-card {
+    padding-top: 20px;
+  }
+
+  /* Section 4: Cara Kerja dengan garis pemisah antar langkah */
+  .step-col {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5dfd5;
+  }
+
+  .step-col:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  /* Section 5: Kartu Navy padding pas di layar kecil */
+  .navy-card {
+    padding: 26px 22px;
+    border-radius: 16px;
+  }
+
+  .navy-card h3 {
+    font-size: 18.5px;
+  }
+
+  /* Section 6: Tombol penutup full-width di HP */
+  .section-cta-bottom {
+    text-align: left;
+  }
+
+  .cta-bottom-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-bottom-actions .btn {
+    text-align: center;
+    justify-content: center;
+  }
+}

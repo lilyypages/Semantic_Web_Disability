@@ -118,7 +118,49 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", refreshIcons);
+  // Sinkronisasi garis bawah aktif & ikon bottom-nav HP di semua halaman
+  function syncActiveNavbar() {
+    const rawPage = window.location.pathname.split("/").pop() || "index.html";
+    const page = rawPage.endsWith(".html") ? rawPage : `${rawPage}.html`;
+
+    const navMap = {
+      "index.html": "index.html",
+      "profile.html": "profile.html",
+      "basics.html": "profile.html",
+      "questions.html": "profile.html",
+      "results.html": "profile.html",
+      "library.html": "library.html",
+      "condition.html": "library.html",
+      "history.html": "history.html",
+    };
+
+    const navIcons = {
+      "index.html": "home",
+      "profile.html": "clipboard-check",
+      "library.html": "book-open",
+      "history.html": "history",
+    };
+
+    const targetHref = navMap[page] || page;
+
+    document.querySelectorAll(".topbar .navlinks a").forEach((link) => {
+      const href = (link.getAttribute("href") || "").split("/").pop();
+      const normalizedHref = href.endsWith(".html") ? href : `${href}.html`;
+
+      link.classList.toggle("active", normalizedHref === targetHref);
+
+      // Pastikan tiap menu punya ikon untuk tampilan bottom-bar di HP
+      if (!link.querySelector("svg, i") && navIcons[normalizedHref]) {
+        const labelText = link.textContent.trim();
+        link.innerHTML = `<i data-lucide="${navIcons[normalizedHref]}"></i><span>${escapeHtml(labelText)}</span>`;
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    syncActiveNavbar();
+    refreshIcons();
+  });
 
   window.KindredAPI = {
     API_BASE,

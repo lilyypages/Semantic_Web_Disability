@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Langkah 2: Pertanyaan Gejala Bertahap â€” LangkahDini</title>
+  <title>Langkah 2: Pengamatan Ciri &amp; Perilaku &mdash; LangkahDini</title>
   <link rel="stylesheet" href="../static/styles.css">
   <link rel="stylesheet" href="../static/css/skrining.css">
 </head>
@@ -13,24 +13,36 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">LD</span>
         <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span>
       </a>
       <nav class="navlinks">
-        <a href="index.html">Beranda</a>
-        <a class="active" href="profile.html">Mulai Skrining</a>
-        <a href="library.html">Pustaka Kondisi</a>
-        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+        <a class="active" href="index.html">
+          <i data-lucide="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="clipboard-check"></i>
+          <span>Skrining</span>
+        </a>
+        <a href="library.html">
+          <i data-lucide="book-open"></i>
+          <span>Pustaka</span>
+        </a>
+        <a href="history.html">
+          <i data-lucide="history"></i>
+          <span>Riwayat</span>
+        </a>
       </nav>
-      <a class="btn sm outline" href="profile.html">â† Ubah Profil</a>
+      <a class="btn sm pill-btn is-hidden" href="profile.html">Mulai Skrining &rarr;</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container wizard-shell">
-      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="profile.html">Langkah 1: Profil</a> / Langkah 2: Pertanyaan Bertahap</div>
-      <div class="eyebrow">Langkah 2 dari 3 Â· Kuesioner Bertahap Ramah Orang Tua</div>
-      <h1 id="stepHeading">Apa yang paling Ayah/Bunda khawatirkan saat ini?</h1>
+      <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="profile.html">Langkah 1: Profil</a> / Langkah
+        2: Pengamatan</div>
+      <div class="eyebrow">Langkah 2 dari 3 &middot; Pengamatan Keseharian Anak</div>
+      <h1 id="stepHeading">Area perkembangan mana yang ingin diamati?</h1>
       <p id="childContextLine">Memuat data anak...</p>
     </div>
   </section>
@@ -38,34 +50,31 @@
   <main class="container page-content">
     <div class="wizard-shell">
 
-      <!-- ===============================================================
-           TAHAP 2A: GERBANG PILIH BIDANG KEKHAWATIRAN (SUPAYA TIDAK 172 SEKALIGUS)
-           =============================================================== -->
+      <!-- TAHAP 2A: GERBANG PILIH BIDANG PENGAMATAN -->
       <section id="gateView" class="wizard-card">
-        <span class="pill">Pilih 1 atau Lebih Bidang</span>
-        <h2>Pilih area yang terasa berbeda pada anak</h2>
+        <span class="pill">Pilih 1 atau Lebih Kategori</span>
+        <h2>Pilih area yang tampak berbeda pada anak</h2>
         <p>
-          Agar Ayah/Bunda tidak kelelahan membaca 172 gejala sekaligus, kami hanya akan menampilkan pertanyaan
-          yang relevan terlebih dahulu, dibagi perlahan <b>8 pertanyaan per halaman</b>.
+          Pertanyaan akan ditampilkan secara bertahap (<b>8 pernyataan per halaman</b>) sesuai kategori yang dipilih
+          agar lebih ringan dan fokus.
         </p>
 
         <div id="concernGrid" class="concern-grid">
           <div class="empty-state" style="grid-column:1/-1">Memuat kategori pertanyaan dari basis pengetahuan...</div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px">
-          <button type="button" class="btn outline" id="selectAllAreasBtn">
-            <i data-lucide="layers"></i> Saya bingung â€” tampilkan semua secara bertahap
+        <div
+          style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px">
+          <button type="button" class="btn outline pill-btn" id="selectAllAreasBtn">
+            <i data-lucide="layers"></i> Tampilkan semua kategori secara bertahap
           </button>
-          <button type="button" class="btn accent" id="startQuizBtn" style="padding:14px 28px;font-size:15.5px" disabled>
-            Mulai Jawab Pertanyaan â†’
+          <button type="button" class="btn pill-btn" id="startQuizBtn" disabled>
+            Mulai Jawab Pertanyaan &rarr;
           </button>
         </div>
       </section>
 
-      <!-- ===============================================================
-           TAHAP 2B: KUESIONER BERTAHAP GAYA MBTI (8 PERTANYAAN / HALAMAN)
-           =============================================================== -->
+      <!-- TAHAP 2B: KUESIONER BERTAHAP (8 PERTANYAAN / HALAMAN) -->
       <section id="quizView" style="display:none">
         <div class="quiz-progress-box">
           <div class="quiz-progress-top">
@@ -75,40 +84,43 @@
           <div class="quiz-progress-track">
             <div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)">
-            <span id="quizSectionSubtitle">Jawab <b>Ya, Jelas</b>, <b>Kadang / Ragu</b>, atau <b>Tidak</b> (yang tidak dipilih otomatis dianggap Tidak).</span>
+          <div
+            style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#64748b">
+            <span id="quizSectionSubtitle">Pilih <b>Ya, Jelas</b>, <b>Kadang / Ragu</b>, atau <b>Tidak</b> (yang tidak
+              dipilih otomatis dianggap Tidak).</span>
             <div style="display:flex;gap:12px;align-items:center">
-              <span id="quizAnswerSummary" style="font-weight:700;color:var(--blue-900)">0 Ya Â· 0 Kadang</span>
+              <span id="quizAnswerSummary" style="font-weight:700;color:#0f2544">0 Ya &middot; 0 Kadang</span>
               <button type="button" class="btn sm ghost" id="resetAnswersBtn" style="padding:4px 10px;font-size:12.5px">
-                <i data-lucide="rotate-ccw"></i> Reset Jawaban
+                <i data-lucide="rotate-ccw"></i> Ulangi Jawaban
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Pencarian cepat opsional untuk orang tua/dokter yang ingin lompat ke gejala tertentu -->
-        <details class="soft-accordion" style="margin:0 0 18px;background:var(--surface)">
-          <summary><span class="inline-icon-text"><i data-lucide="search"></i> Cari gejala tertentu secara langsung (opsional, dari seluruh 172 gejala)</span></summary>
+        <!-- Pencarian cepat opsional -->
+        <details class="soft-accordion" style="margin:0 0 18px;background:#ffffff">
+          <summary><span class="inline-icon-text"><i data-lucide="search"></i> Cari ciri tertentu secara langsung
+              (opsional, dari 172 ciri)</span></summary>
           <input type="search" id="quickSearchInput" class="sign-search" style="width:100%"
-            placeholder="Ketik kata kunci, misal: jinjit, tic, gagap, kejang, baca, tugas, kontak mata...">
+            placeholder="Ketik kata kunci, misal: jinjit, tic, gagap, kejang, baca, fokus, kontak mata...">
           <div id="quickSearchResults" class="quiz-list" style="margin-top:12px"></div>
         </details>
 
         <!-- Daftar 8 Pertanyaan Halaman Aktif -->
         <div id="quizQuestionList" class="quiz-list"></div>
 
-        <!-- Navigasi Halaman MBTI -->
+        <!-- Navigasi Halaman -->
         <div class="quiz-nav-bar">
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn outline" id="prevPageBtn">â† Sebelumnya</button>
-            <button type="button" class="btn ghost" id="backToGateBtn">Ubah Bidang</button>
+            <button type="button" class="btn outline" id="prevPageBtn">&larr; Sebelumnya</button>
+            <button type="button" class="btn ghost" id="backToGateBtn">Ubah Kategori</button>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn outline" id="finishEarlyBtn" style="display:none">
               Selesai &amp; Lihat Hasil Sekarang
             </button>
-            <button type="button" class="btn accent" id="nextPageBtn" style="padding:13px 26px;font-size:15px">
-              Lanjut â†’
+            <button type="button" class="btn pill-btn" id="nextPageBtn" style="padding:13px 26px;font-size:15px">
+              Lanjut &rarr;
             </button>
           </div>
         </div>
@@ -118,7 +130,7 @@
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini Â· Langkah 2: Kuesioner Bertahap Ramah Orang Tua (Ya / Kadang / Tidak)</div>
+    <div class="container">LangkahDini &middot; Langkah 2: Pengamatan Ciri &amp; Perilaku Anak</div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>

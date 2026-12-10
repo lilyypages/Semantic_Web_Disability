@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LangkahDini â€” Skrining & Edukasi Tumbuh Kembang Anak (ABK)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LangkahDini — Panduan Awal Tumbuh Kembang Anak</title>
   <link rel="stylesheet" href="../static/styles.css">
   <link rel="stylesheet" href="../static/css/beranda.css">
 </head>
@@ -13,125 +13,256 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">LD</span>
         <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span>
       </a>
       <nav class="navlinks">
-        <a class="active" href="index.html">Beranda</a>
-        <a href="profile.html">Mulai Skrining</a>
-        <a href="library.html">Pustaka Kondisi</a>
-        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+        <a class="active" href="index.html">
+          <i data-lucide="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="clipboard-check"></i>
+          <span>Skrining</span>
+        </a>
+        <a href="library.html">
+          <i data-lucide="book-open"></i>
+          <span>Pustaka</span>
+        </a>
+        <a href="history.html">
+          <i data-lucide="history"></i>
+          <span>Riwayat</span>
+        </a>
       </nav>
-      <a class="btn sm" href="profile.html">Cek Kondisi Anak â†’</a>
+      <a class="btn sm pill-btn" href="profile.html">Mulai Skrining &rarr;</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Pendamping Pra-Konsultasi Orang Tua Â· Berbasis Semantic Web</div>
-          <h1>Setiap anak memiliki <span class="accent-word">cara bertumbuh</span> yang unik.</h1>
+    <!-- 1. HERO: Langsung jelaskan fungsi utama web dalam 2 kalimat -->
+    <section class="hero-clean">
+      <div class="container hero-clean-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">PENDAMPING TUMBUH KEMBANG ANAK</span>
+          <h1>Memahami tumbuh kembang anak dimulai dari sini.</h1>
           <p>
-            Bingung melihat tanda tumbuh kembang anak yang terasa berbeda? Gunakan skrining awal berbasis
-            ontologi medis (DOID, HPO, & WHO ICF) ini untuk memahami kemungkinan kondisi, tingkat urgensi,
-            dan langkah persiapan sebelum berkonsultasi dengan dokter profesional.
+            Kenali perkembangan si kecil melalui pengamatan sederhana tentang kesehariannya. Dapatkan gambaran awal
+            mengenai kondisi yang mungkin berkaitan serta ringkasan untuk membantu persiapan konsultasi dengan dokter.
           </p>
-          <div class="actions">
-            <a class="btn" href="profile.html">Mulai Skrining Anak â†’</a>
-            <a class="btn outline" href="library.html">Jelajahi Pustaka Kondisi</a>
-            <a class="btn ghost" href="history.html">Lihat Riwayat Ontologi</a>
-          </div>
-          <p class="tagline" style="margin-top:16px">
-            <strong>Disclaimer Medis:</strong> Layanan ini bersifat edukatif &amp; persiapan pra-konsultasi â€”
-            <strong>bukan pengganti diagnosis klinis dokter.</strong>
-          </p>
-        </div>
-
-        <div class="hero-visual">
-          <div class="visual-panel">
-            <div class="visual-icon"><i data-lucide="compass"></i></div>
-            <h3>Mulai dari apa yang Anda amati</h3>
-            <p>Anda tidak harus tahu istilah medisnya. Cukup isi usia, riwayat, dan pilih ciri yang tampak pada anak.</p>
-            <div class="visual-row"><span class="dot"></span> <b>Langkah 1:</b> Profil anak (nama, usia, onset, gestasi, faktor risiko)</div>
-            <div class="visual-row"><span class="dot" style="background:var(--clay-500)"></span> <b>Langkah 2:</b> Pilih ciri teramati dari 172 gejala terstruktur</div>
-            <div class="visual-row"><span class="dot" style="background:var(--success)"></span> <b>Langkah 3:</b> Hasil kecocokan, triase 4 level, diagnosis banding &amp; rujukan</div>
+          <div class="hero-cta-group">
+            <a class="btn pill-btn" href="profile.html">Mulai Skrining Sekarang &rarr;</a>
+            <a class="link-secondary" href="library.html">Jelajahi Pustaka Kondisi</a>
           </div>
         </div>
-      </div>
 
-      <div class="container">
-        <div class="stats-strip" id="kbStats">
-          <div class="stat-box"><span class="stat-num" id="stConditions">120</span><span class="stat-lbl">Kondisi Disabilitas &amp; Penjelasan</span></div>
-          <div class="stat-box"><span class="stat-num" id="stSigns">172</span><span class="stat-lbl">Ciri &amp; Gejala Terstruktur (HPO)</span></div>
-          <div class="stat-box"><span class="stat-num" id="stSwrl">30</span><span class="stat-lbl">Aturan Klinis SWRL + 45 OWL DL</span></div>
-          <div class="stat-box"><span class="stat-num" id="stCases">19</span><span class="stat-lbl">Kasus Tercatat di Ontologi</span></div>
-          <div class="stat-box"><span class="stat-num" id="stTriples">â€”</span><span class="stat-lbl" id="stSource">Menghubungkan Fuseki...</span></div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85"
+            alt="Anak bermain dan belajar didampingi orang tua">
         </div>
       </div>
     </section>
 
-    <section class="container page-content">
-      <div class="section-head">
-        <div class="eyebrow">Mengapa Berbasis Ontologi Medis?</div>
-        <h2>Dirancang mendekati alur penalaran klinis dokter</h2>
-        <p>
-          Setiap kondisi disabilitas memiliki minimal 11â€“15 ciri inti &amp; pendukung, dilengkapi aturan keamanan
-          diagnosis banding serta tautan standar internasional (DOID, HPO, WHO ICF).
-        </p>
+    <!-- 2. STRIP KEPERCAYAAN: 3 informasi paling penting yang wajib tahu di awal -->
+    <section class="trust-band">
+      <div class="container trust-band-grid">
+        <div class="trust-item">
+          <i data-lucide="check-circle-2"></i>
+          <span>Mencakup <strong><span id="stConditions">120</span> kondisi</strong> &amp; <strong><span
+                id="stSigns">172</span> ciri tumbuh kembang</strong></span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="check-circle-2"></i>
+          <span>Mengacu pada <strong>standar dan referensi medis internasional</strong></span>
+        </div>
+        <div class="trust-item">
+          <i data-lucide="check-circle-2"></i>
+          <span><strong>Informasi awal</strong> &mdash; bukan pengganti diagnosis dokter</span>
+        </div>
       </div>
-      <div class="detail-grid">
-        <article class="detail-box">
-          <span class="urg-badge urg-urgent">Triase 4 Level</span>
-          <h3 style="margin-top:10px">Emergency Â· Urgent Â· Routine Â· Monitor</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">
-            Membedakan mana gejala yang darurat hari ini (misal kejang), perlu segera ke spesialis (jalan jinjit persisten,
-            regresi, bayi prematur/TORCH), atau cukup evaluasi terjadwal dan pemantauan berkala.
+    </section>
+
+    <!-- 3. KAPAN PERLU MENCOBA: Contoh nyata yang sering dilihat orang tua -->
+    <section class="section-white">
+      <div class="container">
+        <div class="head-centered">
+          <span class="hero-kicker">MENGENALI PERKEMBANGAN ANAK</span>
+          <h2>Setiap tahap perkembangan memiliki hal yang perlu diperhatikan.</h2>
+          <p>
+            Perkembangan anak dapat diamati melalui berbagai aktivitas sehari-hari. Beberapa hal berikut bisa menjadi
+            awal untuk memahami kebutuhan tumbuh kembang si kecil.
           </p>
-        </article>
-        <article class="detail-box">
-          <span class="urg-badge urg-routine">Keamanan Diagnosis Banding</span>
-          <h3 style="margin-top:10px">Aturan Rule-Out Klinis</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">
-            Otomatis mengingatkan pemeriksaan penting sebelum label kondisiâ€”seperti cek BERA pada dugaan ASD/bahasa,
-            cek EEG bila sulit fokus disertai melamun kosong (epilepsi absans), dan waspada DMD pada jalan jinjit + Gowers sign.
+        </div>
+
+        <div class="focus-grid">
+          <div class="focus-card">
+            <div class="focus-icon"><i data-lucide="message-circle"></i></div>
+            <h3>Bicara &amp; Interaksi</h3>
+            <ul class="bullet-clean">
+              <li>Jarang menoleh saat dipanggil</li>
+              <li>Jarang melakukan kontak mata saat berinteraksi</li>
+              <li>Belum mulai mengucapkan kata sesuai tahap usianya</li>
+            </ul>
+          </div>
+
+          <div class="focus-card">
+            <div class="focus-icon"><i data-lucide="footprints"></i></div>
+            <h3>Gerak &amp; Fisik</h3>
+            <ul class="bullet-clean">
+              <li>Belum bisa duduk, merangkak, atau berjalan sesuai tahap usianya</li>
+              <li>Sering berjalan dengan ujung kaki</li>
+              <li>Gerakan tubuh terlihat kaku atau terlalu lemas</li>
+            </ul>
+          </div>
+
+          <div class="focus-card">
+            <div class="focus-icon"><i data-lucide="sparkles"></i></div>
+            <h3>Fokus &amp; Perilaku</h3>
+            <ul class="bullet-clean">
+              <li>Kesulitan mempertahankan perhatian</li>
+              <li>Sering terlihat melamun atau tiba-tiba tidak merespons</li>
+              <li>Terlihat sensitif terhadap suara atau sentuhan tertentu</li>
+            </ul>
+          </div>
+
+          <div class="focus-card">
+            <div class="focus-icon"><i data-lucide="heart-handshake"></i></div>
+            <h3>Riwayat Kelahiran</h3>
+            <ul class="bullet-clean">
+              <li>Lahir prematur atau berat lahir rendah</li>
+              <li>Memiliki riwayat infeksi selama kehamilan</li>
+              <li>Pernah mengalami kejang</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARA KERJA: Singkat, padat, 1 baris per poin -->
+    <section class="section-cream">
+      <div class="container">
+        <div class="head-split">
+          <div>
+            <span class="hero-kicker">CARA KERJA</span>
+            <h2>Tiga langkah sederhana untuk memulai.</h2>
+          </div>
+          <p>
+            Isi informasi, pilih hal-hal yang sesuai dengan pengamatan, lalu lihat ringkasan hasil skrining.
           </p>
-        </article>
-        <article class="detail-box">
-          <span class="urg-badge urg-monitor">Riwayat Ontologi Permanen</span>
-          <h3 style="margin-top:10px">Terhubung Apache Jena Fuseki</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">
-            Setiap skrining yang disimpan otomatis tercatat sebagai individual baru pada kelas <code>:ChildCase</code>
-            di Fuseki dan dapat diekspor ke file <code>.ttl</code> untuk dibuka langsung di ProtÃ©gÃ©.
+        </div>
+
+        <div class="steps-row">
+          <div class="step-col">
+            <span class="step-circle">01</span>
+            <h3>Lengkapi Informasi Anak</h3>
+            <ul class="bullet-clean">
+              <li>Masukkan usia anak saat ini</li>
+              <li>Informasikan kapan perubahan mulai terlihat</li>
+              <li>Lengkapi riwayat kelahiran dan informasi pendukung lainnya</li>
+            </ul>
+          </div>
+          <div class="step-col">
+            <span class="step-circle">02</span>
+            <h3>Pilih Ciri yang Teramati</h3>
+            <ul class="bullet-clean">
+              <li>Jawab pertanyaan berdasarkan keseharian anak</li>
+              <li>Pilih perilaku yang sesuai dengan hasil pengamatan</li>
+              <li>Tersedia beberapa kategori perkembangan untuk memudahkan pengisian</li>
+            </ul>
+          </div>
+          <div class="step-col">
+            <span class="step-circle">03</span>
+            <h3>Lihat Hasil Skrining</h3>
+            <ul class="bullet-clean">
+              <li>Lihat gambaran kondisi yang mungkin berkaitan</li>
+              <li>Dapatkan informasi mengenai prioritas tindak lanjut</li>
+              <li>Simpan ringkasan sebagai bahan konsultasi dengan dokter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. HASIL YANG DIDAPAT -->
+    <section class="section-navy">
+      <div class="container">
+        <div class="head-split light">
+          <div>
+            <span class="hero-kicker light">HASIL SKRINING</span>
+            <h2>Gambaran awal untuk menentukan langkah berikutnya.</h2>
+          </div>
+          <p>
+            Setiap pengamatan dirangkum menjadi catatan terstruktur agar mudah dipahami dan siap dibawa saat konsultasi
+            dengan dokter.
           </p>
-        </article>
+        </div>
+
+        <div class="navy-grid">
+          <div class="navy-card">
+            <span class="navy-num">01 &middot; GAMBARAN KONDISI</span>
+            <h3>Kemungkinan kondisi yang relevan</h3>
+            <ul class="bullet-clean light">
+              <li>Daftar kondisi dengan ciri paling sesuai</li>
+              <li>Penjelasan singkat mengenai setiap kondisi terkait</li>
+              <li>Acuan awal area perkembangan yang perlu diperhatikan</li>
+            </ul>
+          </div>
+
+          <div class="navy-card">
+            <span class="navy-num">02 &middot; TINDAK LANJUT</span>
+            <h3>Prioritas dan saran pemeriksaan</h3>
+            <ul class="bullet-clean light">
+              <li>Penanda tingkat urgensi pemeriksaan ke dokter</li>
+              <li>Rekomendasi pemeriksaan pendukung untuk didiskusikan</li>
+              <li>Poin-poin penting sebagai bekal konsultasi</li>
+            </ul>
+          </div>
+
+          <div class="navy-card">
+            <span class="navy-num">03 &middot; CATATAN KONSULTASI</span>
+            <h3>Seluruh temuan dalam satu ringkasan</h3>
+            <ul class="bullet-clean light">
+              <li>Daftar lengkap ciri yang dipilih selama skrining</li>
+              <li>Pemetaan otomatis ke standar medis HPO, DOID, dan WHO ICF</li>
+              <li>Riwayat skrining yang dapat dibuka kembali dan diekspor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION PENUTUP -->
+    <section class="section-cta-bottom">
+      <div class="container cta-bottom-box">
+        <span class="hero-kicker">MULAI LANGKAH PERTAMA</span>
+        <h2>Memahami lebih awal, mendampingi dengan lebih baik.</h2>
+        <p>
+          Setiap anak memiliki proses perkembangan yang berbeda. Mulai dari pengamatan sederhana untuk mendapatkan
+          informasi awal dan mempersiapkan langkah pendampingan selanjutnya.
+        </p>
+        <div class="cta-bottom-actions">
+          <a class="btn pill-btn" href="profile.html">Mulai Skrining Sekarang &rarr;</a>
+          <a class="btn outline pill-btn" href="history.html">Lihat Riwayat Skrining</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      LangkahDini Â· Proyek Akhir Knowledge Base Reasoning (Ontologi ABK v0.3 Â· DOID Â· HPO Â· WHO ICF Â· Fuseki Â· FastAPI)
+      LangkahDini &middot; Panduan Awal Tumbuh Kembang Anak (Ontologi ABK v0.3 &middot; DOID &middot; HPO &middot; WHO
+      ICF)
     </div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="../static/js/config.js"></script>
   <script>
+    if (window.lucide) lucide.createIcons();
     (async function () {
       try {
         const res = await window.KindredAPI.apiGet("/api/stats");
         const s = res.stats || {};
         if (s.total_conditions) document.getElementById("stConditions").textContent = s.total_conditions;
         if (s.total_signs) document.getElementById("stSigns").textContent = s.total_signs;
-        if (s.total_swrl_rules) document.getElementById("stSwrl").textContent = s.total_swrl_rules;
-        if (s.total_child_cases) document.getElementById("stCases").textContent = s.total_child_cases;
-        document.getElementById("stTriples").textContent = (s.total_triples || 0).toLocaleString("id-ID");
-        document.getElementById("stSource").textContent =
-          res.source === "fuseki" ? "RDF Triples (Apache Jena Fuseki Aktif)" : "RDF Triples (Mode Lokal Fallback)";
-      } catch (err) {
-        document.getElementById("stSource").textContent = "Backend belum terhubung";
-      }
+      } catch (err) { }
     })();
   </script>
 </body>

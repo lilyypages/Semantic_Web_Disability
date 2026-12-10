@@ -2,37 +2,50 @@
 <html lang="id">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Langkah 1: Profil Anak â€” LangkahDini</title>
-  <link rel="stylesheet" href="../static/styles.css">
-  <link rel="stylesheet" href="../static/css/skrining.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Langkah 1: Profil Anak &mdash; LangkahDini</title>
+  <link rel="stylesheet" href="../static/styles.css" />
+  <link rel="stylesheet" href="../static/css/skrining.css" />
 </head>
 
 <body>
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">LD</span>
-        <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span>
-      </a>
+        <span>LangkahDini<small>DETEKSI &amp; EDUKASI TUMBUH KEMBANG</small></span></a>
       <nav class="navlinks">
-        <a href="index.html">Beranda</a>
-        <a class="active" href="profile.html">Mulai Skrining</a>
-        <a href="library.html">Pustaka Kondisi</a>
-        <a class="nav-pill" href="history.html">Riwayat Ontologi</a>
+        <a href="index.html">
+          <i data-lucide="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a class="active" href="profile.html">
+          <i data-lucide="clipboard-check"></i>
+          <span>Skrining</span>
+        </a>
+        <a href="library.html">
+          <i data-lucide="book-open"></i>
+          <span>Pustaka</span>
+        </a>
+        <a href="history.html">
+          <i data-lucide="history"></i>
+          <span>Riwayat</span>
+        </a>
       </nav>
-      <a class="btn sm outline" href="library.html">Pustaka Kondisi â†—</a>
+      <a class="btn sm outline pill-btn" href="library.html">Lihat Pustaka &nearr;</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container wizard-shell">
-      <div class="breadcrumb"><a href="index.html">Beranda</a> / Mulai Skrining / Langkah 1</div>
-      <div class="eyebrow">Langkah 1 dari 3 Â· Cerita Singkat Tentang Anak</div>
-      <h1>Isi data singkat anak Anda dulu ya.</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a> / Mulai Skrining / Langkah 1
+      </div>
+      <div class="eyebrow">Langkah 1 dari 3 &middot; Data Singkat Anak</div>
+      <h1>Lengkapi informasi singkat anak.</h1>
       <p>
-        Cukup isi bagian yang Ayah/Bunda tahu saja. Tampilan dibuat sederhana dan bertahap agar nyaman diisi siapa saja.
+        Cukup isi bagian yang diketahui saja. Pengisian dibuat bertahap agar
+        mudah dan nyaman digunakan.
       </p>
     </div>
   </section>
@@ -45,127 +58,176 @@
           <span>33%</span>
         </div>
         <div class="quiz-progress-track">
-          <div class="quiz-progress-fill" style="width:33%"></div>
+          <div class="quiz-progress-fill" style="width: 33%"></div>
         </div>
       </div>
 
       <form id="profileForm">
         <!-- KARTU 1: DATA WAJIB SEDERHANA -->
         <section class="wizard-card">
-          <span class="pill">Bagian Utama Â· Wajib Diisi</span>
-          <h2>Siapa nama &amp; berapa usia anak saat ini?</h2>
+          <span class="pill">Bagian Utama &middot; Wajib Diisi</span>
+          <h2>Nama panggilan &amp; usia anak saat ini</h2>
           <p>Boleh memakai nama panggilan atau inisial saja.</p>
 
           <div class="form-grid">
             <div class="field full">
-              <label for="childName" style="font-size:15px">Nama Panggilan Anak *</label>
-              <input id="childName" required placeholder="Contoh: Budi, Aira, atau Adik R" autocomplete="off" style="padding:13px 14px;font-size:16px">
+              <label for="childName" style="font-size: 15px">Nama Panggilan Anak *</label>
+              <input id="childName" required placeholder="Contoh: Budi, Aira, atau Adik R" autocomplete="off"
+                style="padding: 13px 14px; font-size: 16px" />
             </div>
 
             <div class="field full">
-              <label style="font-size:15px">Jenis Kelamin Anak *</label>
-              <input type="hidden" id="childSex" required>
+              <label style="font-size: 15px">Jenis Kelamin Anak *</label>
+              <input type="hidden" id="childSex" required />
               <div class="big-choice-row" id="sexButtons">
-                <button type="button" class="big-choice-btn" data-sex="Male"><i data-lucide="user"></i> Laki-laki</button>
-                <button type="button" class="big-choice-btn" data-sex="Female"><i data-lucide="user-round"></i> Perempuan</button>
+                <button type="button" class="big-choice-btn" data-sex="Male">
+                  <i data-lucide="user"></i> Laki-laki
+                </button>
+                <button type="button" class="big-choice-btn" data-sex="Female">
+                  <i data-lucide="user-round"></i> Perempuan
+                </button>
               </div>
-              <span class="hint">Membantu menyaring kondisi tertentu yang khusus pada laki-laki atau perempuan.</span>
+              <span class="hint">Membantu menyaring kondisi tertentu yang berkaitan dengan
+                jenis kelamin.</span>
             </div>
 
             <div class="field">
-              <label for="ageYears" style="font-size:15px">Usia Saat Ini â€” Tahun *</label>
-              <input id="ageYears" type="number" min="0" max="20" value="3" required style="padding:12px 14px;font-size:16px">
-              <span class="hint">Isi 0 jika anak masih bayi (&lt;1 tahun).</span>
+              <label for="ageYears" style="font-size: 15px">Usia Saat Ini &mdash; Tahun *</label>
+              <input id="ageYears" type="number" min="0" max="20" value="3" required
+                style="padding: 12px 14px; font-size: 16px" />
+              <span class="hint">Isi 0 jika anak masih bayi (&lt; 1 tahun).</span>
             </div>
 
             <div class="field">
-              <label for="ageExtraMonths" style="font-size:15px">Tambahan Bulan (0â€“11) *</label>
-              <input id="ageExtraMonths" type="number" min="0" max="11" value="0" required style="padding:12px 14px;font-size:16px">
-              <span class="hint" id="agePreview" style="font-weight:600;color:var(--blue-800)">Total usia: 36 bulan</span>
+              <label for="ageExtraMonths" style="font-size: 15px">Tambahan Bulan (0&ndash;11) *</label>
+              <input id="ageExtraMonths" type="number" min="0" max="11" value="0" required
+                style="padding: 12px 14px; font-size: 16px" />
+              <span class="hint" id="agePreview" style="font-weight: 600; color: #1d4ed8">Total usia: 36 bulan</span>
             </div>
           </div>
         </section>
 
-        <!-- KARTU 2: KONTEKS WAKTU & TEMPAT (TOMBOL BESAR MUDAH KLIK) -->
+        <!-- KARTU 2: KONTEKS WAKTU & TEMPAT -->
         <section class="wizard-card">
           <span class="pill">Konteks Pengamatan</span>
-          <h2>Sudah berapa lama &amp; di mana saja tandanya terlihat?</h2>
-          <p>Cukup pilih tombol yang paling mendekati kondisi anak.</p>
+          <h2>Durasi &amp; lingkungan tanda terlihat</h2>
+          <p>Pilih tombol yang paling mendekati kondisi keseharian anak.</p>
 
-          <div class="field" style="margin-bottom:20px">
-            <label style="font-size:15px">Sudah berapa lama Ayah/Bunda melihat tanda yang dikhawatirkan?</label>
+          <div class="field" style="margin-bottom: 20px">
+            <label style="font-size: 15px">Sudah berapa lama tanda yang diperhatikan mulai
+              terlihat?</label>
             <div class="big-choice-row" id="durationQuickBtns">
-              <button type="button" class="big-choice-btn" data-dur="2">Baru (&lt; 3 bulan)</button>
-              <button type="button" class="big-choice-btn" data-dur="6">3 â€“ 6 bulan</button>
-              <button type="button" class="big-choice-btn active" data-dur="12">6 â€“ 12 bulan</button>
-              <button type="button" class="big-choice-btn" data-dur="24">Lebih dari 1 tahun</button>
+              <button type="button" class="big-choice-btn" data-dur="2">
+                Baru (&lt; 3 bulan)
+              </button>
+              <button type="button" class="big-choice-btn" data-dur="6">
+                3 &ndash; 6 bulan
+              </button>
+              <button type="button" class="big-choice-btn active" data-dur="12">
+                6 &ndash; 12 bulan
+              </button>
+              <button type="button" class="big-choice-btn" data-dur="24">
+                Lebih dari 1 tahun
+              </button>
             </div>
-            <input type="hidden" id="durationMonths" value="12">
+            <input type="hidden" id="durationMonths" value="12" />
           </div>
 
-          <div class="field" style="margin-bottom:20px">
-            <label style="font-size:15px">Di mana saja tanda tersebut terlihat? (Boleh pilih lebih dari satu)</label>
+          <div class="field" style="margin-bottom: 20px">
+            <label style="font-size: 15px">Di mana saja tanda tersebut terlihat? (Boleh pilih lebih dari
+              satu)</label>
             <div class="big-choice-row" id="settingsQuickBtns">
-              <button type="button" class="big-choice-btn active" data-setting="home"><i data-lucide="home"></i> Di Rumah</button>
-              <button type="button" class="big-choice-btn" data-setting="school"><i data-lucide="school"></i> Di Sekolah / PAUD</button>
-              <button type="button" class="big-choice-btn" data-setting="peers"><i data-lucide="users"></i> Bersama Teman</button>
-              <button type="button" class="big-choice-btn" data-setting="public"><i data-lucide="map-pin"></i> Tempat Umum</button>
+              <button type="button" class="big-choice-btn active" data-setting="home">
+                <i data-lucide="home"></i> Di Rumah
+              </button>
+              <button type="button" class="big-choice-btn" data-setting="school">
+                <i data-lucide="school"></i> Di Sekolah / PAUD
+              </button>
+              <button type="button" class="big-choice-btn" data-setting="peers">
+                <i data-lucide="users"></i> Bersama Teman
+              </button>
+              <button type="button" class="big-choice-btn" data-setting="public">
+                <i data-lucide="map-pin"></i> Tempat Umum
+              </button>
             </div>
           </div>
 
           <div class="field">
-            <label style="font-size:15px">Apakah anak lahir prematur (kurang dari 37 minggu)?</label>
+            <label style="font-size: 15px">Apakah anak lahir prematur (kurang dari 37 minggu)?</label>
             <div class="big-choice-row" id="prematureBtns">
-              <button type="button" class="big-choice-btn active" data-prem="no">Tidak (Cukup Bulan)</button>
-              <button type="button" class="big-choice-btn" data-prem="yes">Ya, Lahir Prematur</button>
-              <button type="button" class="big-choice-btn" data-prem="unsure">Tidak Yakin</button>
+              <button type="button" class="big-choice-btn active" data-prem="no">
+                Tidak (Cukup Bulan)
+              </button>
+              <button type="button" class="big-choice-btn" data-prem="yes">
+                Ya, Lahir Prematur
+              </button>
+              <button type="button" class="big-choice-btn" data-prem="unsure">
+                Tidak Yakin
+              </button>
             </div>
-            <div id="gestationalWrap" style="display:none;margin-top:12px;max-width:320px">
-              <label for="gestationalWeeks" style="font-size:13.5px">Lahir di usia kehamilan berapa minggu? (opsional)</label>
-              <input id="gestationalWeeks" type="number" min="22" max="44" placeholder="Contoh: 32 minggu" style="padding:10px 12px">
+            <div id="gestationalWrap" style="display: none; margin-top: 12px; max-width: 320px">
+              <label for="gestationalWeeks" style="font-size: 13.5px">Lahir di usia kehamilan berapa minggu?
+                (opsional)</label>
+              <input id="gestationalWeeks" type="number" min="22" max="44" placeholder="Contoh: 32 minggu"
+                style="padding: 10px 12px" />
             </div>
           </div>
 
-          <!-- BAGIAN OPSIONAL DILIPAT BIAR TIDAK BIKIN BINGUNG -->
+          <!-- BAGIAN OPSIONAL -->
           <details class="soft-accordion" id="optionalDetails">
-            <summary>Tambahan Opsional: Usia Awal Muncul (Onset) &amp; Riwayat Kehamilan/Medis</summary>
+            <summary>
+              Tambahan Opsional: Usia Awal Muncul (Onset) &amp; Riwayat
+              Kehamilan/Medis
+            </summary>
 
-            <div class="form-grid" style="margin-bottom:14px">
+            <div class="form-grid" style="margin-bottom: 14px">
               <div class="field">
-                <label for="onsetYears">Gejala mulai terlihat sejak anak umur berapa? â€” Tahun</label>
-                <input id="onsetYears" type="number" min="0" max="20" placeholder="Contoh: 5 (kalau sejak umur 5 th)">
+                <label for="onsetYears">Tanda mulai terlihat sejak anak umur berapa? &mdash;
+                  Tahun</label>
+                <input id="onsetYears" type="number" min="0" max="20" placeholder="Contoh: 5 (jika sejak umur 5 th)" />
               </div>
               <div class="field">
-                <label for="onsetExtraMonths">Tambahan Bulan (0â€“11)</label>
-                <input id="onsetExtraMonths" type="number" min="0" max="11" placeholder="0">
-                <span class="hint">Sangat berguna bila anak sudah remaja (misal 15 th) tapi tandanya sudah ada sejak kecil (5 th).</span>
+                <label for="onsetExtraMonths">Tambahan Bulan (0&ndash;11)</label>
+                <input id="onsetExtraMonths" type="number" min="0" max="11" placeholder="0" />
+                <span class="hint">Membantu bila anak sudah remaja (misal 15 th) namun
+                  tandanya sudah ada sejak kecil (5 th).</span>
               </div>
             </div>
 
             <div class="field full">
-              <label>Centang jika ada riwayat kehamilan, kelahiran, atau medis berikut:</label>
+              <label>Centang jika terdapat riwayat kehamilan, kelahiran, atau
+                medis berikut:</label>
               <div id="riskFactorContainer" class="rf-grid">
-                <div style="color:var(--muted);font-size:13.5px">Memuat daftar faktor risiko...</div>
+                <div style="color: #64748b; font-size: 13.5px">
+                  Memuat daftar faktor risiko...
+                </div>
               </div>
             </div>
           </details>
 
-          <div style="margin-top:18px">
-            <label class="rf-chip selected" style="background:var(--blue-050);border-color:var(--blue-200)">
-              <input type="checkbox" id="saveToOntology" checked>
+          <div style="margin-top: 18px">
+            <label class="rf-chip selected" style="background: #eef4fa; border-color: #bfdbfe">
+              <input type="checkbox" id="saveToOntology" checked />
               <span>
-                <b>Simpan riwayat skrining ini ke Ontologi (Fuseki)</b><br>
-                <small style="color:var(--muted)">Agar hasil dapat dilihat kembali di menu Riwayat Ontologi atau ditunjukkan saat konsultasi.</small>
+                <b>Simpan riwayat skrining ini ke basis data</b><br />
+                <small style="color: #475569">Agar hasil dapat dilihat kembali di menu Riwayat Skrining
+                  atau ditunjukkan saat konsultasi.</small>
               </span>
             </label>
           </div>
 
-          <div id="profileError" style="display:none;color:#b42318;font-size:14.5px;margin-top:14px;font-weight:700"></div>
+          <div id="profileError" style="
+                display: none;
+                color: #dc2626;
+                font-size: 14.5px;
+                margin-top: 14px;
+                font-weight: 700;
+              "></div>
 
           <div class="quiz-nav-bar">
-            <a class="btn ghost" href="index.html">â† Kembali ke Beranda</a>
-            <button type="submit" class="btn accent" style="padding:14px 28px;font-size:15.5px">
-              Lanjut ke Pertanyaan Gejala â†’
+            <a class="btn ghost" href="index.html">&larr; Kembali ke Beranda</a>
+            <button type="submit" class="btn pill-btn" style="padding: 14px 28px; font-size: 15.5px">
+              Lanjut ke Pertanyaan Gejala &rarr;
             </button>
           </div>
         </section>
@@ -174,7 +236,9 @@
   </main>
 
   <footer class="footer">
-    <div class="container">LangkahDini Â· Langkah 1: Profil Singkat Anak</div>
+    <div class="container">
+      LangkahDini &middot; Langkah 1: Profil Singkat Anak
+    </div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest"></script>
