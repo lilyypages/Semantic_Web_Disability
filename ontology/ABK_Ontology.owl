@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://www.semanticweb.org/ontologies/special-needs-disability" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" ontologyIRI="http://www.semanticweb.org/ontologies/special-needs-disability">
   <Prefix name="" IRI="http://www.semanticweb.org/ontologies/special-needs-disability#" />
   <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#" />
@@ -40842,4 +40842,376 @@
     <IRI>#caseSummaryNote</IRI>
     <Literal xml:lang="id">ringkasan hasil skrining kasus</Literal>
   </AnnotationAssertion>
+  <SubClassOf>
+    <Class IRI="#MusculoskeletalDisorder" />
+    <Class IRI="#OrthopedicMobilityImpairment" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#PrenatalEnvironmentalToxin" />
+    <Class IRI="#TeratogenExposure" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#MaternalChronicDisease" />
+    <Class IRI="#MaternalHealthFactor" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#IVH" />
+    <Class IRI="#Prematurity" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#PVL" />
+    <Class IRI="#Prematurity" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#ROP" />
+    <Class IRI="#Prematurity" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#UmbilicalCordComplication" />
+    <Class IRI="#HypoxicIschemicInjury" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#ShoulderDystocia" />
+    <Class IRI="#BirthTrauma" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#InstrumentalDelivery" />
+    <Class IRI="#BirthTrauma" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#NeonatalSepsis" />
+    <Class IRI="#NeonatalInfection" />
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#MeconiumAspiration" />
+    <Class IRI="#NeonatalInfection" />
+  </SubClassOf>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <Literal xml:lang="en">Musculoskeletal Disorder</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <Literal xml:lang="id">Gangguan sistem otot dan tulang (kategori dari sheet Utama xlsx).</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#PrenatalEnvironmentalToxin</IRI>
+    <Literal xml:lang="en">Prenatal Environmental Toxin Exposure</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#PrenatalEnvironmentalToxin</IRI>
+    <Literal xml:lang="id">Paparan toksin lingkungan saat hamil.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#PrenatalEnvironmentalToxin</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#MaternalChronicDisease</IRI>
+    <Literal xml:lang="en">Maternal Chronic Disease</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#MaternalChronicDisease</IRI>
+    <Literal xml:lang="id">Penyakit kronis ibu hamil.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#MaternalChronicDisease</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#IVH</IRI>
+    <Literal xml:lang="en">Intraventricular Hemorrhage (IVH)</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#IVH</IRI>
+    <Literal xml:lang="id">Perdarahan intraventrikular pada bayi prematur; berisiko CP.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#IVH</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#PVL</IRI>
+    <Literal xml:lang="en">Periventricular Leukomalacia (PVL)</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#PVL</IRI>
+    <Literal xml:lang="id">Kerusakan substansia alba periventrikular pada bayi prematur; berisiko CP.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#PVL</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#ROP</IRI>
+    <Literal xml:lang="en">Retinopathy of Prematurity (ROP)</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#ROP</IRI>
+    <Literal xml:lang="id">Kelainan pembuluh darah retina bayi prematur; dapat menyebabkan low vision atau buta.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#ROP</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#UmbilicalCordComplication</IRI>
+    <Literal xml:lang="en">Umbilical Cord Complication</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#UmbilicalCordComplication</IRI>
+    <Literal xml:lang="id">Komplikasi tali pusat yang dapat menyebabkan hipoksia janin.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#UmbilicalCordComplication</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#ShoulderDystocia</IRI>
+    <Literal xml:lang="en">Shoulder Dystocia</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#ShoulderDystocia</IRI>
+    <Literal xml:lang="id">Bahu bayi tersangkut saat persalinan; dapat menyebabkan cedera pleksus brakialis.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#ShoulderDystocia</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#InstrumentalDelivery</IRI>
+    <Literal xml:lang="en">Instrumental Delivery (vacuum/forceps)</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#InstrumentalDelivery</IRI>
+    <Literal xml:lang="id">Persalinan dengan alat bantu; risiko trauma lahir.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#InstrumentalDelivery</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#NeonatalSepsis</IRI>
+    <Literal xml:lang="en">Neonatal Sepsis</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#NeonatalSepsis</IRI>
+    <Literal xml:lang="id">Infeksi darah pada bayi baru lahir.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#NeonatalSepsis</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="rdfs:label" />
+    <IRI>#MeconiumAspiration</IRI>
+    <Literal xml:lang="en">Meconium Aspiration</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="skos:definition" />
+    <IRI>#MeconiumAspiration</IRI>
+    <Literal xml:lang="id">Aspirasi mekonium saat lahir yang dapat menyebabkan hipoksia.</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#entryStatus" />
+    <IRI>#MeconiumAspiration</IRI>
+    <Literal>Baru</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#IVH</IRI>
+    <IRI>#Ref_R5</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#IVH</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#IVH</IRI>
+    <Literal>R5; R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#InstrumentalDelivery</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#InstrumentalDelivery</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#MaternalChronicDisease</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#MaternalChronicDisease</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#MeconiumAspiration</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#MeconiumAspiration</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <IRI>#Ref_R2</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <IRI>#Ref_R16</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#MusculoskeletalDisorder</IRI>
+    <Literal>R2; R16</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#NeonatalSepsis</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#NeonatalSepsis</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#PVL</IRI>
+    <IRI>#Ref_R5</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#PVL</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#PVL</IRI>
+    <Literal>R5; R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#PrenatalEnvironmentalToxin</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#PrenatalEnvironmentalToxin</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#ROP</IRI>
+    <IRI>#Ref_R5</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#ROP</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#ROP</IRI>
+    <Literal>R5; R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#ShoulderDystocia</IRI>
+    <IRI>#Ref_R6</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#ShoulderDystocia</IRI>
+    <Literal>R6</Literal>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty IRI="#citedByRef" />
+    <IRI>#UmbilicalCordComplication</IRI>
+    <IRI>#Ref_R32</IRI>
+  </AnnotationAssertion>
+  <AnnotationAssertion>
+    <AnnotationProperty abbreviatedIRI="dcterms:source" />
+    <IRI>#UmbilicalCordComplication</IRI>
+    <Literal>R32</Literal>
+  </AnnotationAssertion>
+  <Declaration>
+    <Class IRI="#MusculoskeletalDisorder" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#PrenatalEnvironmentalToxin" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#MaternalChronicDisease" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#IVH" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#PVL" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#ROP" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#UmbilicalCordComplication" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#ShoulderDystocia" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#InstrumentalDelivery" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#NeonatalSepsis" />
+  </Declaration>
+  <Declaration>
+    <Class IRI="#MeconiumAspiration" />
+  </Declaration>
 </Ontology>

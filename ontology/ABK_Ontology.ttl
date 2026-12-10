@@ -7650,3 +7650,49 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 [ a swrl:Imp ; rdfs:label "SWRL_R28_Treatable_PKU" ; rdfs:comment "Keamanan klinis: tanda metabolik PKU (F42) memicu SuspectedTreatableMetabolicCase, urgensi Urgent, dan skrining metabolik segera."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F42 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedTreatableMetabolicCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_NewbornScreening ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R29_GestationalAge_AutoPrematurity" ; rdfs:comment "Usia kehamilan saat lahir <37 minggu secara otomatis menurunkan faktor risiko prematuritas (RF_Prematurity) pada ChildCase."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :gestationalAgeWeeks ; swrl:argument1 :var_c ; swrl:argument2 :var_w ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_w "37"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :childHasRiskFactor ; swrl:argument1 :var_c ; swrl:argument2 :RF_Prematurity ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R30_Validate_OnsetNotAfterAge" ; rdfs:comment "Validasi integritas data temporal: jika usia awal muncul gejala (onsetAgeMonths) lebih besar dari usia saat ini (patientAgeMonths), tandai sebagai InvalidTemporalInputCase."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :onsetAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_o ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :var_o :var_a ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :InvalidTemporalInputCase ; swrl:argument1 :var_c ] ) ] .
+
+# === MERGED MEDICAL CLASSES FROM V2 ===
+:MusculoskeletalDisorder a owl:Class .
+:PrenatalEnvironmentalToxin a owl:Class .
+:MaternalChronicDisease a owl:Class .
+:IVH a owl:Class .
+:PVL a owl:Class .
+:ROP a owl:Class .
+:UmbilicalCordComplication a owl:Class .
+:ShoulderDystocia a owl:Class .
+:InstrumentalDelivery a owl:Class .
+:NeonatalSepsis a owl:Class .
+:MeconiumAspiration a owl:Class .
+:MusculoskeletalDisorder rdfs:subClassOf :OrthopedicMobilityImpairment .
+:PrenatalEnvironmentalToxin rdfs:subClassOf :TeratogenExposure .
+:MaternalChronicDisease rdfs:subClassOf :MaternalHealthFactor .
+:IVH rdfs:subClassOf :Prematurity .
+:PVL rdfs:subClassOf :Prematurity .
+:ROP rdfs:subClassOf :Prematurity .
+:UmbilicalCordComplication rdfs:subClassOf :HypoxicIschemicInjury .
+:ShoulderDystocia rdfs:subClassOf :BirthTrauma .
+:InstrumentalDelivery rdfs:subClassOf :BirthTrauma .
+:NeonatalSepsis rdfs:subClassOf :NeonatalInfection .
+:MeconiumAspiration rdfs:subClassOf :NeonatalInfection .
+:MusculoskeletalDisorder rdfs:label "Musculoskeletal Disorder"@en .
+:MusculoskeletalDisorder skos:definition "Gangguan sistem otot dan tulang (kategori dari sheet Utama xlsx)."@id .
+:PrenatalEnvironmentalToxin rdfs:label "Prenatal Environmental Toxin Exposure"@en .
+:PrenatalEnvironmentalToxin skos:definition "Paparan toksin lingkungan saat hamil."@id .
+:MaternalChronicDisease rdfs:label "Maternal Chronic Disease"@en .
+:MaternalChronicDisease skos:definition "Penyakit kronis ibu hamil."@id .
+:IVH rdfs:label "Intraventricular Hemorrhage (IVH)"@en .
+:IVH skos:definition "Perdarahan intraventrikular pada bayi prematur; berisiko CP."@id .
+:PVL rdfs:label "Periventricular Leukomalacia (PVL)"@en .
+:PVL skos:definition "Kerusakan substansia alba periventrikular pada bayi prematur; berisiko CP."@id .
+:ROP rdfs:label "Retinopathy of Prematurity (ROP)"@en .
+:ROP skos:definition "Kelainan pembuluh darah retina bayi prematur; dapat menyebabkan low vision atau buta."@id .
+:UmbilicalCordComplication rdfs:label "Umbilical Cord Complication"@en .
+:UmbilicalCordComplication skos:definition "Komplikasi tali pusat yang dapat menyebabkan hipoksia janin."@id .
+:ShoulderDystocia rdfs:label "Shoulder Dystocia"@en .
+:ShoulderDystocia skos:definition "Bahu bayi tersangkut saat persalinan; dapat menyebabkan cedera pleksus brakialis."@id .
+:InstrumentalDelivery rdfs:label "Instrumental Delivery (vacuum/forceps)"@en .
+:InstrumentalDelivery skos:definition "Persalinan dengan alat bantu; risiko trauma lahir."@id .
+:NeonatalSepsis rdfs:label "Neonatal Sepsis"@en .
+:NeonatalSepsis skos:definition "Infeksi darah pada bayi baru lahir."@id .
+:MeconiumAspiration rdfs:label "Meconium Aspiration"@en .
+:MeconiumAspiration skos:definition "Aspirasi mekonium saat lahir yang dapat menyebabkan hipoksia."@id .
