@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
 
 <head>
@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Detail Kondisi &mdash; LangkahDini</title>
   <link rel="stylesheet" href="../static/styles.css">
-  <link rel="stylesheet" href="../static/css/pustaka.css">
+  <link rel="stylesheet" href="../static/css/pustaka.css?v=2">
 </head>
 
 <body>
@@ -41,11 +41,16 @@
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Beranda</a> / <a href="library.html">Pustaka Kondisi</a> / <span
           id="bcName">Detail</span></div>
-      <div class="hero-badges-row" id="heroBadges"></div>
-      <h1 id="condTitle">Memuat detail kondisi...</h1>
-      <p id="condAlias" class="cond-alias"></p>
-      <p id="condDefinition" class="cond-definition"></p>
-      <div id="goldenWrap"></div>
+      <div class="cond-hero-grid">
+        <div class="cond-hero-main">
+          <div class="hero-badges-row" id="heroBadges"></div>
+          <h1 id="condTitle">Memuat detail kondisi...</h1>
+          <p id="condAlias" class="cond-alias"></p>
+          <p id="condDefinition" class="cond-definition"></p>
+          <div id="goldenWrap"></div>
+        </div>
+        <aside id="condMediaWrap" class="cond-media-wrap" style="display:none"></aside>
+      </div>
     </div>
   </section>
 
@@ -60,7 +65,7 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="../static/js/config.js"></script>
-  <script src="../static/js/condition.js"></script>
+  <script src="../static/js/condition.js?v=6"></script>
 </body>
 
 </html>
