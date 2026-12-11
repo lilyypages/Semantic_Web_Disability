@@ -43,6 +43,8 @@
       );
     }
 
+    list = list.slice().sort((a, b) => a.label.localeCompare(b.label, "id"));
+
     countEl.textContent = `Menampilkan ${list.length} kondisi`;
 
     if (!list.length) {
