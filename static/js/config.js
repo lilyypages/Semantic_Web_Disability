@@ -157,9 +157,24 @@
     });
   }
 
+  function initVercelAnalytics() {
+    if (
+      window.location.protocol !== "file:" &&
+      host !== "localhost" &&
+      host !== "127.0.0.1" &&
+      !document.querySelector('script[src="/_vercel/insights/script.js"]')
+    ) {
+      const s = document.createElement("script");
+      s.defer = true;
+      s.src = "/_vercel/insights/script.js";
+      document.head.appendChild(s);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     syncActiveNavbar();
     refreshIcons();
+    initVercelAnalytics();
   });
 
   window.KindredAPI = {
