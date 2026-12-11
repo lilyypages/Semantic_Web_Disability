@@ -565,3 +565,68 @@
     justify-content: center;
   }
 }
+/* ---------- 7. Tentang Ontologi, Sumber & Keterangan Akademik ---------- */
+.section-about-refs {
+  padding: 72px 0 80px;
+  background: var(--surface);
+  border-top: 1px solid var(--line-soft);
+}
+.about-onto-box {
+  max-width: 780px;
+  margin-bottom: 40px;
+}
+.about-onto-box h2 {
+  font-size: 28px;
+  margin: 8px 0 14px;
+}
+.about-onto-box p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.refs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.ref-col {
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.ref-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--blue-800);
+  margin-bottom: 8px;
+}
+.ref-col h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+.academic-credit-box {
+  background: var(--blue-050);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+}
+.academic-credit-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.academic-credit-box .credit-sign {
+  margin-top: 8px;
+  color: var(--blue-900);
+}
+@media (max-width: 900px) {
+  .refs-grid {
+    grid-template-columns: 1fr;
+  }
+}
