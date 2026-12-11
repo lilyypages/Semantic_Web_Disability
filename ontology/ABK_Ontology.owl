@@ -6689,7 +6689,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#KMCK</IRI>
-    <Literal xml:lang="id">S fix verif</Literal>
+    <Literal xml:lang="id">Instrumen skrining atau asesmen klinis terstandar untuk evaluasi tumbuh kembang anak.</Literal>
   </AnnotationAssertion>
   <SubClassOf>
     <Class IRI="#ASQ3" />
@@ -7143,7 +7143,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#TOWRE2</IRI>
-    <Literal xml:lang="id">Item asli tertulis 'Test of Silent Word Reading Efficiency'; nama yang benar Test of Word Reading Efficiency.</Literal>
+    <Literal xml:lang="id">Tes terstandar untuk mengukur kelancaran dan ketepatan membaca kata pada anak.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -9570,7 +9570,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#OralMotorFeedingTherapy</IRI>
-    <Literal xml:lang="id">Pengganti Orofacial Myofunctional Therapy dari file asli (terkait kesulitan menelan/mengunyah).</Literal>
+    <Literal xml:lang="id">Terapi untuk melatih kekuatan dan koordinasi otot mulut dalam mengunyah, menelan, serta mengontrol air liur.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -10082,7 +10082,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#VestibularRehabilitation</IRI>
-    <Literal xml:lang="id">Dipetakan untuk disfungsi vestibular (TBI, sebagian SNHL), bukan Central HL seperti pada file asli.</Literal>
+    <Literal xml:lang="id">Terapi rehabilitasi untuk membantu memperbaiki gangguan keseimbangan dan pusing akibat masalah sistem vestibular.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -10341,7 +10341,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#HabitReversalTraining</IRI>
-    <Literal xml:lang="id">Komponen CBIT.</Literal>
+    <Literal xml:lang="id">Teknik terapi perilaku untuk membantu anak mengenali dorongan tic dan menggantinya dengan gerakan yang lebih terkendali.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#evidenceLevel" />
@@ -12441,7 +12441,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#ScreenTinting</IRI>
-    <Literal xml:lang="id">Bukti ilmiah terbatas.</Literal>
+    <Literal xml:lang="id">Alat bantu pendukung yang dapat dicoba sesuai kenyamanan anak di bawah pendampingan terapis (bukti ilmiah masih terbatas).</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#needsVerification" />
@@ -12541,7 +12541,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#WeightedBlanket</IRI>
-    <Literal xml:lang="id">Bukti ilmiah terbatas.</Literal>
+    <Literal xml:lang="id">Alat bantu pendukung yang dapat dicoba sesuai kenyamanan anak di bawah pendampingan terapis (bukti ilmiah masih terbatas).</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -13826,7 +13826,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K1</IRI>
-    <Literal xml:lang="id">Bicara terlambat / tidak keluar suara sama sekali</Literal>
+    <Literal xml:lang="id">Bicara terlambat atau tidak keluar suara sama sekali</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -13850,7 +13850,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K2</IRI>
-    <Literal xml:lang="id">Artikulasi tidak jelas / kata rumpang / gagap / suara serak</Literal>
+    <Literal xml:lang="id">Artikulasi tidak jelas atau kata rumpang atau gagap atau suara serak</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -13874,7 +13874,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K3</IRI>
-    <Literal xml:lang="id">Bahasa tubuh dan mimik kaku / kontak mata minim</Literal>
+    <Literal xml:lang="id">Bahasa tubuh dan mimik kaku atau kontak mata minim</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -13922,7 +13922,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K5</IRI>
-    <Literal xml:lang="id">Echolalia / suara tak terkontrol (deheman, teriakan)</Literal>
+    <Literal xml:lang="id">Echolalia atau suara tak terkontrol (deheman, teriakan)</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -13946,7 +13946,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K6</IRI>
-    <Literal xml:lang="id">Regresi: kehilangan kemampuan yang sudah dikuasai (RED FLAG, rujuk segera)</Literal>
+    <Literal xml:lang="id">Kemunduran atau hilangnya kemampuan yang sebelumnya sudah dikuasai anak</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -13975,7 +13975,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_S1</IRI>
-    <Literal xml:lang="id">Tidak merespons suara / tidak menoleh jika dipanggil / merespons suara tertentu saja</Literal>
+    <Literal xml:lang="id">Tidak merespons suara atau tidak menoleh jika dipanggil atau merespons suara tertentu saja</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14143,7 +14143,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F4</IRI>
-    <Literal xml:lang="id">Kejang / kelojotan / hilang kesadaran sesaat / mata mendelik</Literal>
+    <Literal xml:lang="id">Kejang atau kelojotan atau hilang kesadaran sesaat atau mata mendelik</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14167,7 +14167,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F5</IRI>
-    <Literal xml:lang="id">Sulit menelan / mengunyah / kontrol air liur lemah</Literal>
+    <Literal xml:lang="id">Sulit menelan atau mengunyah atau kontrol air liur lemah</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14220,7 +14220,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_B1</IRI>
-    <Literal xml:lang="id">Sulit membaca / mengeja / menukar huruf mirip (b/d, p/q)</Literal>
+    <Literal xml:lang="id">Sulit membaca atau mengeja atau menukar huruf mirip (b/d, p/q)</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14244,7 +14244,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_B2</IRI>
-    <Literal xml:lang="id">Tulisan sangat buruk / sulit memegang pensil / memindahkan ide ke tulisan</Literal>
+    <Literal xml:lang="id">Tulisan sangat buruk atau sulit memegang pensil atau memindahkan ide ke tulisan</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14268,7 +14268,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_B3</IRI>
-    <Literal xml:lang="id">Sulit memahami angka / matematika / konsep waktu dan uang</Literal>
+    <Literal xml:lang="id">Sulit memahami angka atau matematika atau konsep waktu dan uang</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14292,7 +14292,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_B4</IRI>
-    <Literal xml:lang="id">Keterlambatan kecerdasan umum / sulit memecahkan masalah sederhana sesuai usia</Literal>
+    <Literal xml:lang="id">Keterlambatan kecerdasan umum atau sulit memecahkan masalah sederhana sesuai usia</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14316,7 +14316,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_B5</IRI>
-    <Literal xml:lang="id">Mudah teralih / sulit fokus / sering lupa dan kehilangan barang</Literal>
+    <Literal xml:lang="id">Mudah teralih atau sulit fokus atau sering lupa dan kehilangan barang</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14364,7 +14364,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_P2</IRI>
-    <Literal xml:lang="id">Sangat terikat rutinitas / marah jika ada perubahan kecil</Literal>
+    <Literal xml:lang="id">Sangat terikat rutinitas atau marah jika ada perubahan kecil</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14388,7 +14388,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_P3</IRI>
-    <Literal xml:lang="id">Menolak perintah ekstrem / bermusuhan dengan orang dewasa / membangkang</Literal>
+    <Literal xml:lang="id">Menolak perintah ekstrem atau bermusuhan dengan orang dewasa atau membangkang</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14484,7 +14484,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_P7</IRI>
-    <Literal xml:lang="id">Penarikan diri sosial drastis / halusinasi (pada ASD: hanya penarikan sosial)</Literal>
+    <Literal xml:lang="id">Penarikan diri sosial drastis atau halusinasi (pada ASD: hanya penarikan sosial)</Literal>
   </AnnotationAssertion>
   <DataPropertyAssertion>
     <DataProperty IRI="#signCode" />
@@ -14532,7 +14532,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_P9</IRI>
-    <Literal xml:lang="id">Murung / mudah marah berkepanjangan, hilang minat</Literal>
+    <Literal xml:lang="id">Murung atau mudah marah berkepanjangan, hilang minat</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -22328,7 +22328,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_K18</IRI>
-    <Literal xml:lang="id">Minim gestur komunikatif (tidak menunjuk untuk berbagi minat / joint attention rendah, tidak melambai)</Literal>
+    <Literal xml:lang="id">Minim gestur komunikatif (tidak menunjuk untuk berbagi minat atau joint attention rendah, tidak melambai)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -23535,7 +23535,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F10</IRI>
-    <Literal xml:lang="id">Tonus otot sangat lemas (hipotonia / floppy baby) sejak bayi</Literal>
+    <Literal xml:lang="id">Tonus otot sangat lemas (hipotonia atau floppy baby) sejak bayi</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -23841,7 +23841,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F19</IRI>
-    <Literal xml:lang="id">Deformitas telapak kaki melengkung ke dalam dan ke bawah sejak lahir (clubfoot / CTEV)</Literal>
+    <Literal xml:lang="id">Deformitas telapak kaki melengkung ke dalam dan ke bawah sejak lahir (clubfoot atau CTEV)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -23880,7 +23880,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F20</IRI>
-    <Literal xml:lang="id">Kelengkungan tulang belakang tidak simetris (bahu/pinggul miring, tulang belikat menonjol / skoliosis)</Literal>
+    <Literal xml:lang="id">Kelengkungan tulang belakang tidak simetris (bahu/pinggul miring, tulang belikat menonjol atau skoliosis)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -23972,7 +23972,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F23</IRI>
-    <Literal xml:lang="id">Celah nyata pada bibir dan/atau langit-langit mulut sejak lahir (sumbing / labiopalatoschisis)</Literal>
+    <Literal xml:lang="id">Celah nyata pada bibir dan/atau langit-langit mulut sejak lahir (sumbing atau labiopalatoschisis)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -24239,7 +24239,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F31</IRI>
-    <Literal xml:lang="id">Gerakan stereotipik tangan berulang (hand flapping, memutar jari, atau meremas tangan di garis tengah / hand wringing)</Literal>
+    <Literal xml:lang="id">Gerakan stereotipik tangan berulang (hand flapping, memutar jari, atau meremas tangan di garis tengah atau hand wringing)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -24637,7 +24637,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#Sign_F43</IRI>
-    <Literal xml:lang="id">Asimetri gerak tubuh dini (dominasi satu tangan sebelum usia 12 bulan atau kelemahan satu sisi tubuh / hemiparesis)</Literal>
+    <Literal xml:lang="id">Asimetri gerak tubuh dini (dominasi satu tangan sebelum usia 12 bulan atau kelemahan satu sisi tubuh atau hemiparesis)</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty IRI="#entryStatus" />
@@ -40245,7 +40245,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#VisualImpairment</IRI>
-    <Literal xml:lang="id">Gangguan penglihatan yang tidak dapat sepenuhnya dikoreksi hanya dengan kacamata biasa, mulai dari penglihatan rendah (low vision) hingga kebutaan total. Evaluasi dokter mata anak penting untuk memaksimalkan sisa penglihatan dan menentukan alat bantu belajar.</Literal>
+    <Literal xml:lang="id">Gangguan penglihatan yang tidak dapat sepenuhnya dikoreksi hanya dengan kacamata biasa, mulai dari penglihatan rendah (low vision) hingga kebutaan total. Evaluasi dokter spesialis mata anak penting untuk memaksimalkan sisa penglihatan dan menentukan alat bantu belajar.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40350,7 +40350,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#MildID</IRI>
-    <Literal xml:lang="id">Disabilitas intelektual ringan adalah tingkat hambatan intelektual di mana anak belajar lebih lambat dibanding teman sebaya, namun tetap mampu menguasai baca-tulis-hitung dasar dan keterampilan hidup mandiri dengan dukungan minimal hingga berkala.</Literal>
+    <Literal xml:lang="id">Disabilitas intelektual ringan adalah tingkat hambatan intelektual di mana anak belajar lebih lambat dibanding teman sebaya, namun tetap mampu menguasai membaca, menulis, dan berhitung dasar dan keterampilan hidup mandiri dengan dukungan minimal hingga berkala.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40370,7 +40370,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#AutismSpectrumDisorder</IRI>
-    <Literal xml:lang="id">Autism Spectrum Disorder (ASD / autisme) adalah gangguan perkembangan saraf yang memengaruhi dua area utama: hambatan komunikasi-interaksi sosial (seperti kontak mata minim atau sulit berteman) serta pola perilaku, minat, atau respons sensori yang terbatas dan berulang. Spektrumnya sangat beragam dari yang butuh dukungan ringan hingga intensif; intervensi dini membantu anak berkembang jauh lebih baik.</Literal>
+    <Literal xml:lang="id">Autism Spectrum Disorder (ASD / autisme) adalah gangguan perkembangan saraf yang memengaruhi dua area utama: hambatan komunikasi dan interaksi sosial (seperti kontak mata minim atau sulit berteman) serta pola perilaku, minat, atau respons sensori yang terbatas dan berulang. Spektrumnya sangat beragam dari yang butuh dukungan ringan hingga intensif; intervensi dini membantu anak berkembang jauh lebih baik.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40485,7 +40485,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#GeneticAndChromosomalCondition</IRI>
-    <Literal xml:lang="id">Kelompok kondisi bawaan yang disebabkan oleh perubahan pada gen tunggal, sebagian kromosom, atau jumlah kromosom sejak pembuahan. Sebagian kondisi memiliki ciri fisik khas dan memengaruhi tumbuh kembang sehingga perlu pemantauan dokter genetika/anak secara terpadu.</Literal>
+    <Literal xml:lang="id">Kelompok kondisi bawaan yang disebabkan oleh perubahan pada gen tunggal, sebagian kromosom, atau jumlah kromosom sejak pembuahan. Sebagian kondisi memiliki ciri fisik khas dan memengaruhi tumbuh kembang sehingga perlu pemantauan dokter spesialis anak maupun genetika secara terpadu.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40495,7 +40495,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#DownSyndrome</IRI>
-    <Literal xml:lang="id">Sindrom Down (Trisomi 21) adalah kondisi kromosom bawaan akibat adanya salinan tambahan pada kromosom 21. Anak umumnya memiliki ciri wajah khas, tonus otot lebih lemas (hipotonia), serta keterlambatan perkembangan kognitif dan bicara ringan-sedang; dengan stimulasi dini dan pemantauan kesehatan rutin (jantung, tiroid, pendengaran), anak dapat tumbuh ceria dan berdaya.</Literal>
+    <Literal xml:lang="id">Sindrom Down (Trisomi 21) adalah kondisi kromosom bawaan akibat adanya salinan tambahan pada kromosom 21. Anak umumnya memiliki ciri wajah khas, tonus otot lebih lemas (hipotonia), serta keterlambatan perkembangan kognitif dan bicara ringan hingga sedang; dengan stimulasi dini dan pemantauan kesehatan rutin (jantung, tiroid, pendengaran), anak dapat tumbuh ceria dan berdaya.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40515,7 +40515,7 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#FragileXSyndrome</IRI>
-    <Literal xml:lang="id">Sindrom Fragile X adalah kelainan genetik terkait kromosom X (gen FMR1) yang merupakan penyebab keturunan paling umum dari disabilitas intelektual dan gejala mirip autisme, terutama lebih berat pada anak laki-laki. Anak sering menunjukkan kecemasan sosial, hiperaktivitas, telinga/wajah agak panjang, serta keterlambatan bicara.</Literal>
+    <Literal xml:lang="id">Sindrom Fragile X adalah kondisi bawaan akibat perubahan pada kromosom X (gen FMR1) yang menjadi salah satu penyebab keturunan paling umum dari hambatan belajar dan perilaku mirip autisme, dan umumnya tampak lebih jelas pada anak laki-laki. Pada kondisi ini, anak sering menunjukkan rasa cemas saat bersosialisasi, perilaku sangat aktif, keterlambatan bicara, serta ciri wajah atau telinga yang tampak agak memanjang.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
@@ -40770,12 +40770,12 @@
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#OppositionalDefiantDisorder</IRI>
-    <Literal xml:lang="id">Oppositional Defiant Disorder (ODD / gangguan sikap menentang) adalah pola menetap (&gt;=6 bulan) berupa suasana hati mudah marah/tersinggung, sering berdebat dengan orang dewasa, menolak perintah secara ekstrem, dan menyalahkan orang lain. Pelatihan pola asuh positif (Parent Training) dan terapi perilaku sangat membantu.</Literal>
+    <Literal xml:lang="id">Oppositional Defiant Disorder (ODD / gangguan sikap menentang) adalah pola menetap (&gt;=6 bulan) berupa suasana hati mudah marah atau tersinggung, sering berdebat dengan orang dewasa, menolak perintah secara ekstrem, dan menyalahkan orang lain. Pelatihan pola asuh positif (Parent Training) dan terapi perilaku sangat membantu.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />
     <IRI>#ConductDisorder</IRI>
-    <Literal xml:lang="id">Conduct Disorder (gangguan perilaku berat) adalah pola perilaku berulang dan menetap yang melanggar hak dasar orang lain atau norma sosial penting—seperti agresi fisik terhadap orang/hewan, merusak barang, mencuri, merundung, atau kabur dari rumah. Memerlukan intervensi komprehensif dari psikiater/psikolog anak dan sekolah.</Literal>
+    <Literal xml:lang="id">Conduct Disorder (gangguan perilaku berat) adalah pola perilaku berulang dan menetap yang melanggar hak dasar orang lain atau norma sosial penting—seperti agresi fisik terhadap orang/hewan, merusak barang, mencuri, merundung, atau kabur dari rumah. Memerlukan intervensi komprehensif dari psikiater maupun psikolog anak dan sekolah.</Literal>
   </AnnotationAssertion>
   <AnnotationAssertion>
     <AnnotationProperty abbreviatedIRI="skos:definition" />

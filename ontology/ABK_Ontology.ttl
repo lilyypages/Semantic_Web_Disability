@@ -5257,7 +5257,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :KPSP skos:altLabel "Kuesioner Pra Skrining Perkembangan" .
 :KPSP :needsVerification "true"^^xsd:boolean .
 :KMCK rdfs:label "KMCK"@en .
-:KMCK skos:definition "S fix verif"@id .
+:KMCK skos:definition "Instrumen skrining atau asesmen klinis terstandar untuk evaluasi tumbuh kembang anak."@id .
 :ASQ3 rdfs:label "Ages and Stages Questionnaires (ASQ-3)"@en .
 :ASQ3 skos:altLabel "ASQ-3" .
 :DenverII rdfs:label "Denver Developmental Screening Test II"@en .
@@ -5307,7 +5307,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :ABAS3 skos:altLabel "Adaptive Behavior Assessment System" .
 :TOWRE2 rdfs:label "TOWRE-2"@en .
 :TOWRE2 skos:altLabel "Test of Word Reading Efficiency" .
-:TOWRE2 skos:definition "Item asli tertulis 'Test of Silent Word Reading Efficiency'; nama yang benar Test of Word Reading Efficiency."@id .
+:TOWRE2 skos:definition "Tes terstandar untuk mengukur kelancaran dan ketepatan membaca kata pada anak."@id .
 :TOWRE2 :entryStatus "Koreksi" .
 :TOWRE2 :needsVerification "true"^^xsd:boolean .
 :CTOPP2 rdfs:label "CTOPP-2"@en .
@@ -5662,7 +5662,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :OralMotorFeedingTherapy rdfs:label "Oral-Motor and Feeding Therapy"@en .
 :OralMotorFeedingTherapy skos:altLabel "Terapi Oromotor dan Makan" .
 :OralMotorFeedingTherapy skos:altLabel "Orofacial Myofunctional Therapy" .
-:OralMotorFeedingTherapy skos:definition "Pengganti Orofacial Myofunctional Therapy dari file asli (terkait kesulitan menelan/mengunyah)."@id .
+:OralMotorFeedingTherapy skos:definition "Terapi untuk melatih kekuatan dan koordinasi otot mulut dalam mengunyah, menelan, serta mengontrol air liur."@id .
 :OralMotorFeedingTherapy :entryStatus "Koreksi" .
 :OralMotorFeedingTherapy :evidenceLevel "sedang" .
 :FluencyTherapy rdfs:label "Fluency Therapy"@en .
@@ -5746,7 +5746,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Hydrotherapy :evidenceLevel "terbatas-sedang" .
 :VestibularRehabilitation rdfs:label "Vestibular Rehabilitation"@en .
 :VestibularRehabilitation skos:altLabel "Rehabilitasi Vestibular" .
-:VestibularRehabilitation skos:definition "Dipetakan untuk disfungsi vestibular (TBI, sebagian SNHL), bukan Central HL seperti pada file asli."@id .
+:VestibularRehabilitation skos:definition "Terapi rehabilitasi untuk membantu memperbaiki gangguan keseimbangan dan pusing akibat masalah sistem vestibular."@id .
 :VestibularRehabilitation :entryStatus "Koreksi" .
 :VestibularRehabilitation :evidenceLevel "sedang" .
 :OrthoticProstheticGaitTraining rdfs:label "Orthotic and Prosthetic Gait Training"@en .
@@ -5789,7 +5789,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :CBIT :evidenceLevel "kuat" .
 :HabitReversalTraining rdfs:label "Habit Reversal Training"@en .
 :HabitReversalTraining skos:altLabel "HRT" .
-:HabitReversalTraining skos:definition "Komponen CBIT."@id .
+:HabitReversalTraining skos:definition "Teknik terapi perilaku untuk membantu anak mengenali dorongan tic dan menggantinya dengan gerakan yang lebih terkendali."@id .
 :HabitReversalTraining :evidenceLevel "kuat" .
 :ExposureResponsePrevention rdfs:label "Exposure and Response Prevention (ERP)"@en .
 :ExposureResponsePrevention skos:altLabel "ERP" .
@@ -6113,7 +6113,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :GraphicOrganizer :entryStatus "Baru" .
 :ScreenTinting rdfs:label "Screen Tinting / Colored Overlays"@en .
 :ScreenTinting skos:altLabel "Overlay Warna" .
-:ScreenTinting skos:definition "Bukti ilmiah terbatas."@id .
+:ScreenTinting skos:definition "Alat bantu pendukung yang dapat dicoba sesuai kenyamanan anak di bawah pendampingan terapis (bukti ilmiah masih terbatas)."@id .
 :ScreenTinting :needsVerification "true"^^xsd:boolean .
 :Calculator rdfs:label "Calculator"@en .
 :Calculator skos:altLabel "Kalkulator" .
@@ -6129,7 +6129,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :FidgetTools :entryStatus "Baru" .
 :WeightedBlanket rdfs:label "Weighted Blanket"@en .
 :WeightedBlanket skos:altLabel "Selimut Pemberat" .
-:WeightedBlanket skos:definition "Bukti ilmiah terbatas."@id .
+:WeightedBlanket skos:definition "Alat bantu pendukung yang dapat dicoba sesuai kenyamanan anak di bawah pendampingan terapis (bukti ilmiah masih terbatas)."@id .
 :WeightedBlanket :entryStatus "Baru" .
 :WeightedBlanket :needsVerification "true"^^xsd:boolean .
 :SafetyTech rdfs:label "Safety Technology"@en .
@@ -6333,20 +6333,20 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :MultipleDisability rdfs:comment "Dapat diturunkan: kondisi yang termasuk dua ragam disabilitas atau lebih. DeafBlindness adalah contoh."@id .
 :Sign_P7 rdfs:comment "Pada ASD, P7 berarti penarikan sosial; halusinasi mengarah ke gangguan psikotik. Ditandai red flag agar dirujuk."@id .
 :Sign_K1 rdfs:label "K1"@en .
-:Sign_K1 skos:definition "Bicara terlambat / tidak keluar suara sama sekali"@id .
+:Sign_K1 skos:definition "Bicara terlambat atau tidak keluar suara sama sekali"@id .
 :Sign_K2 rdfs:label "K2"@en .
-:Sign_K2 skos:definition "Artikulasi tidak jelas / kata rumpang / gagap / suara serak"@id .
+:Sign_K2 skos:definition "Artikulasi tidak jelas atau kata rumpang atau gagap atau suara serak"@id .
 :Sign_K3 rdfs:label "K3"@en .
-:Sign_K3 skos:definition "Bahasa tubuh dan mimik kaku / kontak mata minim"@id .
+:Sign_K3 skos:definition "Bahasa tubuh dan mimik kaku atau kontak mata minim"@id .
 :Sign_K4 rdfs:label "K4"@en .
 :Sign_K4 skos:definition "Kesulitan memahami kata-kata atau instruksi lisan"@id .
 :Sign_K5 rdfs:label "K5"@en .
-:Sign_K5 skos:definition "Echolalia / suara tak terkontrol (deheman, teriakan)"@id .
+:Sign_K5 skos:definition "Echolalia atau suara tak terkontrol (deheman, teriakan)"@id .
 :Sign_K6 rdfs:label "K6"@en .
-:Sign_K6 skos:definition "Regresi: kehilangan kemampuan yang sudah dikuasai (RED FLAG, rujuk segera)"@id .
+:Sign_K6 skos:definition "Kemunduran atau hilangnya kemampuan yang sebelumnya sudah dikuasai anak"@id .
 :Sign_K6 :entryStatus "Baru" .
 :Sign_S1 rdfs:label "S1"@en .
-:Sign_S1 skos:definition "Tidak merespons suara / tidak menoleh jika dipanggil / merespons suara tertentu saja"@id .
+:Sign_S1 skos:definition "Tidak merespons suara atau tidak menoleh jika dipanggil atau merespons suara tertentu saja"@id .
 :Sign_S2 rdfs:label "S2"@en .
 :Sign_S2 skos:definition "Gangguan penglihatan (menabrak, mendekatkan barang, memicingkan mata)"@id .
 :Sign_S3 rdfs:label "S3"@en .
@@ -6360,28 +6360,28 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F3 rdfs:label "F3"@en .
 :Sign_F3 skos:definition "Gerakan repetitif tanpa tujuan (mengepak, berkedip berlebih, menghentak bahu)"@id .
 :Sign_F4 rdfs:label "F4"@en .
-:Sign_F4 skos:definition "Kejang / kelojotan / hilang kesadaran sesaat / mata mendelik"@id .
+:Sign_F4 skos:definition "Kejang atau kelojotan atau hilang kesadaran sesaat atau mata mendelik"@id .
 :Sign_F5 rdfs:label "F5"@en .
-:Sign_F5 skos:definition "Sulit menelan / mengunyah / kontrol air liur lemah"@id .
+:Sign_F5 skos:definition "Sulit menelan atau mengunyah atau kontrol air liur lemah"@id .
 :Sign_F6 rdfs:label "F6"@en .
 :Sign_F6 skos:definition "Kelemahan/kelumpuhan anggota gerak, kehilangan kontrol BAB/BAK"@id .
 :Sign_F6 :entryStatus "Baru" .
 :Sign_B1 rdfs:label "B1"@en .
-:Sign_B1 skos:definition "Sulit membaca / mengeja / menukar huruf mirip (b/d, p/q)"@id .
+:Sign_B1 skos:definition "Sulit membaca atau mengeja atau menukar huruf mirip (b/d, p/q)"@id .
 :Sign_B2 rdfs:label "B2"@en .
-:Sign_B2 skos:definition "Tulisan sangat buruk / sulit memegang pensil / memindahkan ide ke tulisan"@id .
+:Sign_B2 skos:definition "Tulisan sangat buruk atau sulit memegang pensil atau memindahkan ide ke tulisan"@id .
 :Sign_B3 rdfs:label "B3"@en .
-:Sign_B3 skos:definition "Sulit memahami angka / matematika / konsep waktu dan uang"@id .
+:Sign_B3 skos:definition "Sulit memahami angka atau matematika atau konsep waktu dan uang"@id .
 :Sign_B4 rdfs:label "B4"@en .
-:Sign_B4 skos:definition "Keterlambatan kecerdasan umum / sulit memecahkan masalah sederhana sesuai usia"@id .
+:Sign_B4 skos:definition "Keterlambatan kecerdasan umum atau sulit memecahkan masalah sederhana sesuai usia"@id .
 :Sign_B5 rdfs:label "B5"@en .
-:Sign_B5 skos:definition "Mudah teralih / sulit fokus / sering lupa dan kehilangan barang"@id .
+:Sign_B5 skos:definition "Mudah teralih atau sulit fokus atau sering lupa dan kehilangan barang"@id .
 :Sign_P1 rdfs:label "P1"@en .
 :Sign_P1 skos:definition "Hiperaktif (tak bisa diam, memotong pembicaraan)"@id .
 :Sign_P2 rdfs:label "P2"@en .
-:Sign_P2 skos:definition "Sangat terikat rutinitas / marah jika ada perubahan kecil"@id .
+:Sign_P2 skos:definition "Sangat terikat rutinitas atau marah jika ada perubahan kecil"@id .
 :Sign_P3 rdfs:label "P3"@en .
-:Sign_P3 skos:definition "Menolak perintah ekstrem / bermusuhan dengan orang dewasa / membangkang"@id .
+:Sign_P3 skos:definition "Menolak perintah ekstrem atau bermusuhan dengan orang dewasa atau membangkang"@id .
 :Sign_P4 rdfs:label "P4"@en .
 :Sign_P4 skos:definition "Agresif, merusak barang, menyakiti orang/hewan, melanggar aturan kronis"@id .
 :Sign_P5 rdfs:label "P5"@en .
@@ -6389,11 +6389,11 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_P6 rdfs:label "P6"@en .
 :Sign_P6 skos:definition "Perilaku ritualistik berulang (cuci tangan, mengecek berulang)"@id .
 :Sign_P7 rdfs:label "P7"@en .
-:Sign_P7 skos:definition "Penarikan diri sosial drastis / halusinasi (pada ASD: hanya penarikan sosial)"@id .
+:Sign_P7 skos:definition "Penarikan diri sosial drastis atau halusinasi (pada ASD: hanya penarikan sosial)"@id .
 :Sign_P8 rdfs:label "P8"@en .
 :Sign_P8 skos:definition "Masalah pola makan ekstrem (menolak makan/tekstur, atau makan berlebih)"@id .
 :Sign_P9 rdfs:label "P9"@en .
-:Sign_P9 skos:definition "Murung / mudah marah berkepanjangan, hilang minat"@id .
+:Sign_P9 skos:definition "Murung atau mudah marah berkepanjangan, hilang minat"@id .
 :Sign_P9 :entryStatus "Baru" .
 :Ref_R1 rdfs:label "R1"@en .
 :Ref_R1 skos:definition "UU No. 8 Tahun 2016 tentang Penyandang Disabilitas (batang tubuh)"@id .
@@ -6520,7 +6520,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :RoutineCase :entryStatus "Baru" .
 :MonitorOnlyCase rdfs:label "Monitor Only Case"@en .
 :MonitorOnlyCase skos:altLabel "Kasus Pemantauan Berkala"@id .
-:MonitorOnlyCase skos:definition "Kasus gejala awal atau belum memenuhi batas usia diagnosis (misal tanda baca pada anak <6 tahun); lakukan stimulasi dan skrining berkala."@id .
+:MonitorOnlyCase skos:definition "Kasus gejala awal atau belum memenuhi batas usia diagnosis (misal tanda baca pada anak di bawah 6 tahun); lakukan stimulasi dan skrining berkala."@id .
 :MonitorOnlyCase :entryStatus "Baru" .
 :NeedsMoreObservationCase rdfs:label "Needs More Observation Case"@en .
 :NeedsMoreObservationCase skos:altLabel "Kasus Perlu Observasi Lanjutan"@id .
@@ -6536,15 +6536,15 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :NeedsHearingExclusionCase :entryStatus "Baru" .
 :DelayedWalkingCase rdfs:label "Delayed Walking Milestone Case"@en .
 :DelayedWalkingCase skos:altLabel "Kasus Keterlambatan Berjalan"@id .
-:DelayedWalkingCase skos:definition "Anak usia >=18 bulan yang belum mampu berjalan mandiri; melampaui batas milestone motorik kasar normal (12-15 bulan)."@id .
+:DelayedWalkingCase skos:definition "Anak usia minimal 18 bulan yang belum mampu berjalan mandiri; melampaui batas milestone motorik kasar normal (12-15 bulan)."@id .
 :DelayedWalkingCase :entryStatus "Baru" .
 :DelayedSpeechCase rdfs:label "Delayed Speech Milestone Case"@en .
 :DelayedSpeechCase skos:altLabel "Kasus Keterlambatan Bicara"@id .
-:DelayedSpeechCase skos:definition "Anak usia >=24 bulan dengan keterlambatan bicara yang telah berlangsung >=6 bulan."@id .
+:DelayedSpeechCase skos:definition "Anak usia minimal 24 bulan dengan keterlambatan bicara yang telah berlangsung minimal 6 bulan."@id .
 :DelayedSpeechCase :entryStatus "Baru" .
 :PersistentToeWalkingCase rdfs:label "Persistent Toe-Walking Case"@en .
 :PersistentToeWalkingCase skos:altLabel "Kasus Jalan Jinjit Persisten"@id .
-:PersistentToeWalkingCase skos:definition "Anak usia >=24 bulan dengan jalan jinjit persisten/kontraktur tendon Achilles; memerlukan evaluasi ortopedi atau kedokteran fisik segera."@id .
+:PersistentToeWalkingCase skos:definition "Anak usia minimal 24 bulan dengan jalan jinjit persisten/kontraktur tendon Achilles; memerlukan evaluasi ortopedi atau kedokteran fisik segera."@id .
 :PersistentToeWalkingCase :entryStatus "Baru" .
 :SuspectedLanguageDisorder rdfs:label "Suspected Language Disorder Case"@en .
 :SuspectedLanguageDisorder skos:altLabel "Dugaan Gangguan Bahasa"@id .
@@ -6556,15 +6556,15 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SuspectedSpeechSoundDisorder :entryStatus "Baru" .
 :SuspectedStuttering rdfs:label "Suspected Stuttering Case"@en .
 :SuspectedStuttering skos:altLabel "Dugaan Gagap (Stuttering)"@id .
-:SuspectedStuttering skos:definition "Kasus dugaan gangguan kefasihan/gagap dengan disfluensi bicara yang menetap >=6 bulan."@id .
+:SuspectedStuttering skos:definition "Kasus dugaan gangguan kefasihan/gagap dengan disfluensi bicara yang menetap minimal 6 bulan."@id .
 :SuspectedStuttering :entryStatus "Baru" .
 :SuspectedIntellectualDisability rdfs:label "Suspected Intellectual Disability Case"@en .
 :SuspectedIntellectualDisability skos:altLabel "Dugaan Disabilitas Intelektual"@id .
-:SuspectedIntellectualDisability skos:definition "Kasus dugaan disabilitas intelektual pada anak usia >=60 bulan dengan keterlambatan kognitif umum, komunikasi, dan fungsi adaptif."@id .
+:SuspectedIntellectualDisability skos:definition "Kasus dugaan disabilitas intelektual pada anak usia minimal 60 bulan dengan keterlambatan kognitif umum, komunikasi, dan fungsi adaptif."@id .
 :SuspectedIntellectualDisability :entryStatus "Baru" .
 :SuspectedGlobalDevelopmentalDelay rdfs:label "Suspected Global Developmental Delay Case"@en .
 :SuspectedGlobalDevelopmentalDelay skos:altLabel "Dugaan Keterlambatan Perkembangan Global"@id .
-:SuspectedGlobalDevelopmentalDelay skos:definition "Kasus dugaan GDD pada anak usia <60 bulan dengan keterlambatan di >=2 domain (motorik, komunikasi, kognitif)."@id .
+:SuspectedGlobalDevelopmentalDelay skos:definition "Kasus dugaan GDD pada anak usia di bawah 60 bulan dengan keterlambatan di minimal 2 domain (motorik, komunikasi, kognitif)."@id .
 :SuspectedGlobalDevelopmentalDelay :entryStatus "Baru" .
 :SuspectedCerebralPalsy rdfs:label "Suspected Cerebral Palsy Case"@en .
 :SuspectedCerebralPalsy skos:altLabel "Dugaan Cerebral Palsy"@id .
@@ -6576,7 +6576,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SuspectedVisualImpairment :entryStatus "Baru" .
 :SuspectedAnxietyDisorder rdfs:label "Suspected Anxiety Disorder Case"@en .
 :SuspectedAnxietyDisorder skos:altLabel "Dugaan Gangguan Kecemasan"@id .
-:SuspectedAnxietyDisorder skos:definition "Kasus dugaan gangguan kecemasan dengan gejala cemas berlebihan berlangsung >=3 bulan."@id .
+:SuspectedAnxietyDisorder skos:definition "Kasus dugaan gangguan kecemasan dengan gejala cemas berlebihan berlangsung minimal 3 bulan."@id .
 :SuspectedAnxietyDisorder :entryStatus "Baru" .
 :SuspectedOCD rdfs:label "Suspected OCD Case"@en .
 :SuspectedOCD skos:altLabel "Dugaan OCD"@id .
@@ -6588,7 +6588,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SuspectedDepression :entryStatus "Baru" .
 :SuspectedOppositionalDefiantDisorder rdfs:label "Suspected Oppositional Defiant Disorder Case"@en .
 :SuspectedOppositionalDefiantDisorder skos:altLabel "Dugaan ODD (Gangguan Menentang)"@id .
-:SuspectedOppositionalDefiantDisorder skos:definition "Kasus dugaan ODD dengan pola membangkang/menolak perintah dan mudah marah berlangsung >=6 bulan."@id .
+:SuspectedOppositionalDefiantDisorder skos:definition "Kasus dugaan ODD dengan pola membangkang/menolak perintah dan mudah marah berlangsung minimal 6 bulan."@id .
 :SuspectedOppositionalDefiantDisorder :entryStatus "Baru" .
 :SuspectedConductDisorder rdfs:label "Suspected Conduct Disorder Case"@en .
 :SuspectedConductDisorder skos:altLabel "Dugaan Gangguan Perilaku (Conduct)"@id .
@@ -6600,7 +6600,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SuspectedEatingDisorder :entryStatus "Baru" .
 :SuspectedTouretteSyndrome rdfs:label "Suspected Tourette Syndrome Case"@en .
 :SuspectedTouretteSyndrome skos:altLabel "Dugaan Sindrom Tourette"@id .
-:SuspectedTouretteSyndrome skos:definition "Kasus dugaan Sindrom Tourette dengan kombinasi motor tic dan vocal tic berlangsung >=12 bulan."@id .
+:SuspectedTouretteSyndrome skos:definition "Kasus dugaan Sindrom Tourette dengan kombinasi motor tic dan vocal tic berlangsung minimal 12 bulan."@id .
 :SuspectedTouretteSyndrome :entryStatus "Baru" .
 :SuspectedDownSyndrome rdfs:label "Suspected Down Syndrome Case"@en .
 :SuspectedDownSyndrome skos:altLabel "Dugaan Sindrom Down"@id .
@@ -6628,15 +6628,15 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SuspectedRettSyndrome :entryStatus "Baru" .
 :SuspectedADHDInattentive rdfs:label "Suspected ADHD Inattentive Case"@en .
 :SuspectedADHDInattentive skos:altLabel "Dugaan ADHD Tipe Inatentif"@id .
-:SuspectedADHDInattentive skos:definition "Kasus dugaan ADHD tipe inatentif (sulit fokus, tugas tidak tuntas) dengan onset <12 tahun, durasi >=6 bulan, dan teramati di >=2 setting."@id .
+:SuspectedADHDInattentive skos:definition "Kasus dugaan ADHD tipe inatentif (sulit fokus, tugas tidak tuntas) dengan onset di bawah 12 tahun, durasi minimal 6 bulan, dan teramati di minimal 2 setting."@id .
 :SuspectedADHDInattentive :entryStatus "Baru" .
 :SuspectedDyscalculia rdfs:label "Suspected Dyscalculia Case"@en .
 :SuspectedDyscalculia skos:altLabel "Dugaan Diskalkulia"@id .
-:SuspectedDyscalculia skos:definition "Kasus dugaan Diskalkulia pada anak usia >=72 bulan dengan hambatan spesifik konsep angka/matematika."@id .
+:SuspectedDyscalculia skos:definition "Kasus dugaan Diskalkulia pada anak usia minimal 72 bulan dengan hambatan spesifik konsep angka/matematika."@id .
 :SuspectedDyscalculia :entryStatus "Baru" .
 :SuspectedDysgraphia rdfs:label "Suspected Dysgraphia Case"@en .
 :SuspectedDysgraphia skos:altLabel "Dugaan Disgrafia"@id .
-:SuspectedDysgraphia skos:definition "Kasus dugaan Disgrafia pada anak usia >=72 bulan dengan hambatan spesifik menulis dan motorik tulis."@id .
+:SuspectedDysgraphia skos:definition "Kasus dugaan Disgrafia pada anak usia minimal 72 bulan dengan hambatan spesifik menulis dan motorik tulis."@id .
 :SuspectedDysgraphia :entryStatus "Baru" .
 :SuspectedFASD rdfs:label "Suspected FASD Case"@en .
 :SuspectedFASD skos:altLabel "Dugaan FASD"@id .
@@ -6696,7 +6696,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_K17 skos:definition "Kesulitan komunikasi pragmatis (sulit bergantian bicara, tidak memahami kiasan/sarkasme/aturan percakapan)"@id .
 :Sign_K17 :entryStatus "Baru" .
 :Sign_K18 rdfs:label "K18"@en .
-:Sign_K18 skos:definition "Minim gestur komunikatif (tidak menunjuk untuk berbagi minat / joint attention rendah, tidak melambai)"@id .
+:Sign_K18 skos:definition "Minim gestur komunikatif (tidak menunjuk untuk berbagi minat atau joint attention rendah, tidak melambai)"@id .
 :Sign_K18 :entryStatus "Baru" .
 :Sign_K19 rdfs:label "K19"@en .
 :Sign_K19 skos:definition "Berbicara lancar di rumah namun membisu total secara konsisten di sekolah atau situasi sosial tertentu"@id .
@@ -6801,7 +6801,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_S26 skos:definition "Kehilangan sensasi raba, nyeri, atau suhu di tungkai atau area tubuh di bawah tingkat lesi saraf"@id .
 :Sign_S26 :entryStatus "Baru" .
 :Sign_F7 rdfs:label "F7"@en .
-:Sign_F7 skos:definition "Belum mampu duduk mandiri pada usia >=9 bulan atau belum mampu berjalan mandiri pada usia >=18 bulan"@id .
+:Sign_F7 skos:definition "Belum mampu duduk mandiri pada usia minimal 9 bulan atau belum mampu berjalan mandiri pada usia minimal 18 bulan"@id .
 :Sign_F7 :entryStatus "Baru" .
 :Sign_F8 rdfs:label "F8"@en .
 :Sign_F8 skos:definition "Jalan jinjit persisten (toe walking) di atas usia 2 tahun atau otot betis/tendon Achilles tegang"@id .
@@ -6810,7 +6810,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F9 skos:definition "Kekakuan otot (spastisitas), tungkai menyilang seperti gunting (scissoring), atau refleks tendon berlebihan"@id .
 :Sign_F9 :entryStatus "Baru" .
 :Sign_F10 rdfs:label "F10"@en .
-:Sign_F10 skos:definition "Tonus otot sangat lemas (hipotonia / floppy baby) sejak bayi"@id .
+:Sign_F10 skos:definition "Tonus otot sangat lemas (hipotonia atau floppy baby) sejak bayi"@id .
 :Sign_F10 :entryStatus "Baru" .
 :Sign_F11 rdfs:label "F11"@en .
 :Sign_F11 skos:definition "Gerakan tidak terkendali, menggeliat, atau tersentak-sentak (diskinesia/distonia/koreoatetosis)"@id .
@@ -6837,10 +6837,10 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F18 skos:definition "Hilangnya kontrol kandung kemih atau usus (inkontinensia neurogenik) akibat gangguan saraf tulang belakang"@id .
 :Sign_F18 :entryStatus "Baru" .
 :Sign_F19 rdfs:label "F19"@en .
-:Sign_F19 skos:definition "Deformitas telapak kaki melengkung ke dalam dan ke bawah sejak lahir (clubfoot / CTEV)"@id .
+:Sign_F19 skos:definition "Deformitas telapak kaki melengkung ke dalam dan ke bawah sejak lahir (clubfoot atau CTEV)"@id .
 :Sign_F19 :entryStatus "Baru" .
 :Sign_F20 rdfs:label "F20"@en .
-:Sign_F20 skos:definition "Kelengkungan tulang belakang tidak simetris (bahu/pinggul miring, tulang belikat menonjol / skoliosis)"@id .
+:Sign_F20 skos:definition "Kelengkungan tulang belakang tidak simetris (bahu/pinggul miring, tulang belikat menonjol atau skoliosis)"@id .
 :Sign_F20 :entryStatus "Baru" .
 :Sign_F21 rdfs:label "F21"@en .
 :Sign_F21 skos:definition "Perawakan sangat pendek tidak proporsional (lengan/tungkai pendek, kepala relatif besar, dahi menonjol)"@id .
@@ -6849,16 +6849,16 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F22 skos:definition "Anggota gerak tidak lengkap (bawaan lahir atau pasca amputasi) yang membatasi mobilitas atau aktivitas"@id .
 :Sign_F22 :entryStatus "Baru" .
 :Sign_F23 rdfs:label "F23"@en .
-:Sign_F23 skos:definition "Celah nyata pada bibir dan/atau langit-langit mulut sejak lahir (sumbing / labiopalatoschisis)"@id .
+:Sign_F23 skos:definition "Celah nyata pada bibir dan/atau langit-langit mulut sejak lahir (sumbing atau labiopalatoschisis)"@id .
 :Sign_F23 :entryStatus "Baru" .
 :Sign_F24 rdfs:label "F24"@en .
 :Sign_F24 skos:definition "Benjolan/kantung terbuka atau tanda kulit abnormal (lesung/rambut) di tulang belakang bawah (spina bifida)"@id .
 :Sign_F24 :entryStatus "Baru" .
 :Sign_F25 rdfs:label "F25"@en .
-:Sign_F25 skos:definition "Ukuran lingkar kepala sangat kecil (< -2 SD / mikrosefali) dibanding standar usia"@id .
+:Sign_F25 skos:definition "Ukuran lingkar kepala sangat kecil (< -2 SD atau mikrosefali) dibanding standar usia"@id .
 :Sign_F25 :entryStatus "Baru" .
 :Sign_F26 rdfs:label "F26"@en .
-:Sign_F26 skos:definition "Ukuran lingkar kepala sangat besar (> +2 SD / makrosefali) atau pertambahan lingkar kepala terlalu cepat"@id .
+:Sign_F26 skos:definition "Ukuran lingkar kepala sangat besar (> +2 SD atau makrosefali) atau pertambahan lingkar kepala terlalu cepat"@id .
 :Sign_F26 :entryStatus "Baru" .
 :Sign_F27 rdfs:label "F27"@en .
 :Sign_F27 skos:definition "Tanda peningkatan tekanan intrakranial: ubun-ubun menonjol, muntah proyektil, mata sunsetting, atau letargi berat"@id .
@@ -6873,7 +6873,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F30 skos:definition "Dorongan sensorik tidak nyaman sebelum tic (premonitory urge) yang lega sementara setelah melakukan tic"@id .
 :Sign_F30 :entryStatus "Baru" .
 :Sign_F31 rdfs:label "F31"@en .
-:Sign_F31 skos:definition "Gerakan stereotipik tangan berulang (hand flapping, memutar jari, atau meremas tangan di garis tengah / hand wringing)"@id .
+:Sign_F31 skos:definition "Gerakan stereotipik tangan berulang (hand flapping, memutar jari, atau meremas tangan di garis tengah atau hand wringing)"@id .
 :Sign_F31 :entryStatus "Baru" .
 :Sign_F32 rdfs:label "F32"@en .
 :Sign_F32 skos:definition "Hilangnya kemampuan menggunakan tangan secara bermakna setelah sempat berkembang normal (khas sindrom Rett)"@id .
@@ -6909,7 +6909,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_F42 skos:definition "Tanda metabolik PKU: bau urine/keringat apek khas (mousy odor), kulit/rambut lebih pucat, ruam eksim berulang"@id .
 :Sign_F42 :entryStatus "Baru" .
 :Sign_F43 rdfs:label "F43"@en .
-:Sign_F43 skos:definition "Asimetri gerak tubuh dini (dominasi satu tangan sebelum usia 12 bulan atau kelemahan satu sisi tubuh / hemiparesis)"@id .
+:Sign_F43 skos:definition "Asimetri gerak tubuh dini (dominasi satu tangan sebelum usia 12 bulan atau kelemahan satu sisi tubuh atau hemiparesis)"@id .
 :Sign_F43 :entryStatus "Baru" .
 :Sign_F44 rdfs:label "F44"@en .
 :Sign_F44 skos:definition "Kontraktur sendi, keterbatasan rentang gerak (range of motion), atau nyeri muskuloskeletal kronis"@id .
@@ -7038,7 +7038,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Sign_P25 skos:definition "Pelanggaran berat hak orang lain/norma sosial: merundung (bullying), mencuri, membolos kronis, atau kabur dari rumah"@id .
 :Sign_P25 :entryStatus "Baru" .
 :Sign_P26 rdfs:label "P26"@en .
-:Sign_P26 skos:definition "Kesedihan mendalam, rasa tidak berharga, atau putus asa menetap hampir sepanjang hari selama >=2 minggu"@id .
+:Sign_P26 skos:definition "Kesedihan mendalam, rasa tidak berharga, atau putus asa menetap hampir sepanjang hari selama minimal 2 minggu"@id .
 :Sign_P26 :entryStatus "Baru" .
 :Sign_P27 rdfs:label "P27"@en .
 :Sign_P27 skos:definition "Gangguan tidur signifikan (insomnia/sulit tidur atau tidur berlebihan) disertai kelelahan berkepanjangan"@id .
@@ -7127,7 +7127,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Child_013 rdfs:label "Child_013"@en .
 :Child_013 skos:definition "Balita 26 bulan belum bicara (durasi 8 bln), kontak mata minim, tidak merespons suara, riwayat Rubella (uji M-CHAT-R/F + BERA + HighRiskHearingLoss + DelayedSpeech)."@id .
 :Child_014 rdfs:label "Child_014"@en .
-:Child_014 skos:definition "Anak 5 tahun (60 bln) mengalami kesulitan huruf awal <6 tahun (uji SWRL MonitorOnlyCase + Monitor, bukan SuspectedDyslexia)."@id .
+:Child_014 skos:definition "Anak 5 tahun (60 bln) mengalami kesulitan huruf awal di bawah 6 tahun (uji SWRL MonitorOnlyCase + Monitor, bukan SuspectedDyslexia)."@id .
 :Child_015 rdfs:label "Child_015"@en .
 :Child_015 skos:definition "Anak perempuan 10 tahun (120 bln) perawakan pendek dan ciri fisik khas (uji hasSex=Female -> SuspectedTurnerSyndrome + Karyotyping)."@id .
 :Child_016 rdfs:label "Child_016"@en .
@@ -7461,7 +7461,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :EducationSupport skos:notation "ICF:e130" .
 :EducationSupport rdfs:comment "WHO ICF e130 - Products and technology for education"@en .
 :HearingImpairment :evidenceLevel "High - WHO / JCIH 1-3-6 Guideline"@en .
-:HearingImpairment :goldenPeriodNote "Periode emas: skrining <1 bln, diagnosis <3 bln, intervensi/ABD <6 bln (target optimal <24 bln untuk perkembangan bicara)."@id .
+:HearingImpairment :goldenPeriodNote "Periode emas: skrining di bawah 1 bln, diagnosis di bawah 3 bln, intervensi/ABD di bawah 6 bln (target optimal di bawah 24 bln untuk perkembangan bicara)."@id .
 :CongenitalHypothyroidism :evidenceLevel "High - AAP / IDAI SHK Guideline"@en .
 :CongenitalHypothyroidism :goldenPeriodNote "Periode emas Kritis: mulai terapi levotiroksin <14-30 hari usia bayi untuk mencegah disabilitas intelektual permanen."@id .
 :Phenylketonuria :evidenceLevel "High - ACMG / Newborn Screening Guideline"@en .
@@ -7469,15 +7469,15 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Clubfoot :evidenceLevel "High - Ponseti International / Pediatric Ortho"@en .
 :Clubfoot :goldenPeriodNote "Periode emas: koreksi metode Ponseti idealnya dimulai pada minggu 1-4 setelah lahir (hasil terbaik sebelum anak mulai berjalan)."@id .
 :CerebralPalsy :evidenceLevel "High - Novak et al. 2017 JAMA Pediatrics"@en .
-:CerebralPalsy :goldenPeriodNote "Periode emas neuroplastisitas: deteksi dini <6 bln (GMA/HINE/MRI) dan intervensi motorik spesifik <24 bln."@id .
+:CerebralPalsy :goldenPeriodNote "Periode emas neuroplastisitas: deteksi dini di bawah 6 bln (GMA/HINE/MRI) dan intervensi motorik spesifik di bawah 24 bln."@id .
 :AutismSpectrumDisorder :evidenceLevel "High - AAP 2020 Clinical Report / DSM-5-TR"@en .
-:AutismSpectrumDisorder :goldenPeriodNote "Periode emas: skrining M-CHAT-R/F usia 18 & 24 bln; intervensi dini intensif <36 bln memberi hasil komunikasi terbaik."@id .
+:AutismSpectrumDisorder :goldenPeriodNote "Periode emas: skrining M-CHAT-R/F usia 18 & 24 bln; intervensi dini intensif di bawah 36 bln memberi hasil komunikasi terbaik."@id .
 :ADHD :evidenceLevel "High - AAP 2019 Guideline / DSM-5-TR"@en .
-:ADHD :goldenPeriodNote "Evaluasi menyeluruh sejak usia >=4 tahun; gejala harus muncul sebelum usia 12 tahun dan teramati di >=2 lingkungan."@id .
+:ADHD :goldenPeriodNote "Evaluasi menyeluruh sejak usia minimal 4 tahun; gejala harus muncul sebelum usia 12 tahun dan teramati di minimal 2 lingkungan."@id .
 :TouretteSyndrome :evidenceLevel "High - AAN 2019 Guideline / DSM-5-TR"@en .
-:TouretteSyndrome :goldenPeriodNote "Kriteria klinis: multiple motor tic + >=1 vocal tic berlangsung >=12 bulan dengan onset sebelum usia 18 tahun."@id .
+:TouretteSyndrome :goldenPeriodNote "Kriteria klinis: multiple motor tic + minimal 1 vocal tic berlangsung minimal 12 bulan dengan onset sebelum usia 18 tahun."@id .
 :Dyslexia :evidenceLevel "High - DSM-5-TR / IDA Clinical Consensus"@en .
-:Dyslexia :goldenPeriodNote "Identifikasi formal umumnya mulai usia >=6 tahun (kelas 1 SD), namun intervensi kesadaran fonologis efektif sejak dini."@id .
+:Dyslexia :goldenPeriodNote "Identifikasi formal umumnya mulai usia minimal 6 tahun (kelas 1 SD), namun intervensi kesadaran fonologis efektif sejak dini."@id .
 :Epilepsy :evidenceLevel "High - ILAE Classification & Guideline"@en .
 :Epilepsy :goldenPeriodNote "Penanganan kejang segera dan evaluasi EEG/neurologi anak mencegah risiko cedera dan gangguan kognitif sekunder."@id .
 :MuscularDystrophy :evidenceLevel "High - Birnkrant et al. Lancet Neurology"@en .
@@ -7502,7 +7502,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :Deafness skos:definition "Kondisi gangguan pendengaran berat hingga sangat berat (tunarungu) sehingga anak sangat terbatas atau tidak dapat mendengar suara percakapan tanpa alat bantu. Anak tunarungu memiliki kecerdasan normal dan dapat berkomunikasi serta berprestasi optimal melalui bahasa isyarat, implan koklea/ABD, dan pendidikan yang aksesibel."@id .
 :UnilateralDeafness skos:definition "Tuli satu sisi adalah kondisi ketika satu telinga mengalami kehilangan pendengaran berat sementara telinga lainnya masih mendengar normal. Meski anak tetap bisa mendengar di tempat tenang, ia sering kesulitan menentukan arah suara dan memahami percakapan di ruangan ramai."@id .
 :BilateralDeafness skos:definition "Tuli dua sisi adalah kehilangan pendengaran berat hingga sangat berat pada kedua telinga. Deteksi sejak bayi dan intervensi dini (bahasa isyarat, ABD berkekuatan tinggi, atau implan koklea) sangat krusial agar perkembangan bahasa dan sosial anak tidak tertinggal."@id .
-:VisualImpairment skos:definition "Gangguan penglihatan yang tidak dapat sepenuhnya dikoreksi hanya dengan kacamata biasa, mulai dari penglihatan rendah (low vision) hingga kebutaan total. Evaluasi dokter mata anak penting untuk memaksimalkan sisa penglihatan dan menentukan alat bantu belajar."@id .
+:VisualImpairment skos:definition "Gangguan penglihatan yang tidak dapat sepenuhnya dikoreksi hanya dengan kacamata biasa, mulai dari penglihatan rendah (low vision) hingga kebutaan total. Evaluasi dokter spesialis mata anak penting untuk memaksimalkan sisa penglihatan dan menentukan alat bantu belajar."@id .
 :LowVision skos:definition "Penglihatan rendah (low vision) adalah kondisi keterbatasan tajam penglihatan atau lapang pandang yang tetap mengganggu aktivitas harian meski sudah memakai kacamata. Anak masih memiliki sisa penglihatan fungsional yang dapat dioptimalkan dengan kaca pembesar, huruf cetak besar, pencahayaan kontras tinggi, dan akomodasi kelas."@id .
 :Blindness skos:definition "Kebutaan (tunanetra) adalah kondisi kehilangan penglihatan sangat berat atau total sehingga anak mengandalkan indra perabaan, pendengaran, dan penciuman untuk beraktivitas. Dengan pelatihan huruf Braille, orientasi mobilitas, dan teknologi pembaca layar (screen reader), anak dapat hidup mandiri dan belajar setara."@id .
 :CerebralVisualImpairment skos:definition "Cerebral Visual Impairment (CVI) adalah gangguan penglihatan yang berasal dari gangguan pemrosesan visual di otak, bukan karena kerusakan bola mata. Anak mungkin memiliki mata yang tampak sehat, tetapi kesulitan mengenali wajah atau mencari benda di latar yang ramai; terapi visual adaptif sangat membantu perkembangannya."@id .
@@ -7522,12 +7522,12 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :CraniofacialAnomaly skos:definition "Kelainan struktur tulang tengkorak atau wajah sejak lahir akibat gangguan penyatuan jaringan saat perkembangan janin. Kondisi ini dapat memengaruhi penampilan wajah, proses menyusu/makan, pendengaran, atau kejelasan bicara sehingga ditangani oleh tim kraniofasial terpadu."@id .
 :CleftLipPalate skos:definition "Bibir sumbing dan/atau celah langit-langit mulut adalah celah bawaan pada bibir atas atau atap mulut akibat jaringan wajah tidak menyatu sempurna di dalam kandungan. Kondisi ini dapat memengaruhi cara bayi menyusu, suara sengau, dan infeksi telinga, namun dapat diperbaiki melalui operasi bertahap serta terapi wicara."@id .
 :NeurodevelopmentalDisorder skos:definition "Kelompok gangguan perkembangan yang berasal dari perbedaan pertumbuhan dan kerja sistem saraf otak sejak masa awal kehidupan (sebelum masuk sekolah). Kondisi ini dapat memengaruhi komunikasi, interaksi sosial, perhatian, kemampuan belajar, atau koordinasi gerak anak."@id .
-:IntellectualDisability skos:definition "Disabilitas intelektual (tunagrahita) adalah kondisi yang muncul sejak masa perkembangan (<18 tahun) yang ditandai keterbatasan bermakna pada fungsi kecerdasan (penalaran, pemecahan masalah, belajar) sekaligus keterampilan adaptif sehari-hari. Dengan pendidikan fungsional dan dukungan keluarga, anak dapat mengembangkan kemandirian sesuai tingkat kemampuannya."@id .
-:MildID skos:definition "Disabilitas intelektual ringan adalah tingkat hambatan intelektual di mana anak belajar lebih lambat dibanding teman sebaya, namun tetap mampu menguasai baca-tulis-hitung dasar dan keterampilan hidup mandiri dengan dukungan minimal hingga berkala."@id .
+:IntellectualDisability skos:definition "Disabilitas intelektual (tunagrahita) adalah kondisi yang muncul sejak masa perkembangan (sebelum usia 18 tahun) yang ditandai keterbatasan bermakna pada fungsi kecerdasan (penalaran, pemecahan masalah, belajar) sekaligus keterampilan adaptif sehari-hari. Dengan pendidikan fungsional dan dukungan keluarga, anak dapat mengembangkan kemandirian sesuai tingkat kemampuannya."@id .
+:MildID skos:definition "Disabilitas intelektual ringan adalah tingkat hambatan intelektual di mana anak belajar lebih lambat dibanding teman sebaya, namun tetap mampu menguasai membaca, menulis, dan berhitung dasar dan keterampilan hidup mandiri dengan dukungan minimal hingga berkala."@id .
 :ModerateID skos:definition "Disabilitas intelektual sedang ditandai perkembangan bahasa, akademik, dan keterampilan bantu diri yang lebih lambat sehingga anak membutuhkan pengajaran bertahap dan dukungan konsisten dalam aktivitas harian serta sosial."@id .
 :SevereID skos:definition "Disabilitas intelektual berat ditandai keterbatasan komunikasi lisan dan pemahaman konsep yang cukup mendalam sehingga anak memerlukan bantuan rutin untuk perawatan diri, keamanan, dan komunikasi alternatif (AAC)."@id .
 :ProfoundID skos:definition "Disabilitas intelektual sangat berat merupakan tingkat hambatan intelektual dan adaptif paling tinggi, sering disertai keterbatasan motorik atau sensorik, sehingga anak memerlukan perawatan dan pendampingan penuh sepanjang waktu."@id .
-:AutismSpectrumDisorder skos:definition "Autism Spectrum Disorder (ASD / autisme) adalah gangguan perkembangan saraf yang memengaruhi dua area utama: hambatan komunikasi-interaksi sosial (seperti kontak mata minim atau sulit berteman) serta pola perilaku, minat, atau respons sensori yang terbatas dan berulang. Spektrumnya sangat beragam dari yang butuh dukungan ringan hingga intensif; intervensi dini membantu anak berkembang jauh lebih baik."@id .
+:AutismSpectrumDisorder skos:definition "Autism Spectrum Disorder (ASD / autisme) adalah gangguan perkembangan saraf yang memengaruhi dua area utama: hambatan komunikasi dan interaksi sosial (seperti kontak mata minim atau sulit berteman) serta pola perilaku, minat, atau respons sensori yang terbatas dan berulang. Spektrumnya sangat beragam dari yang butuh dukungan ringan hingga intensif; intervensi dini membantu anak berkembang jauh lebih baik."@id .
 :AutismLevel1 skos:definition "ASD Level 1 (membutuhkan dukungan) adalah spektrum autisme di mana anak biasanya mampu berbicara dalam kalimat penuh, tetapi kesulitan memulai percakapan dua arah, memahami aturan sosial tersirat, atau beradaptasi dengan perubahan rutinitas."@id .
 :AutismLevel2 skos:definition "ASD Level 2 (membutuhkan dukungan substansial) ditandai hambatan komunikasi verbal dan nonverbal yang jelas terlihat, respons interaksi sosial terbatas, serta perilaku berulang dan distres tinggi saat rutinitas berubah."@id .
 :AutismLevel3 skos:definition "ASD Level 3 (membutuhkan dukungan sangat substansial) ditandai hambatan komunikasi berat (sering non-verbal atau sangat minim kata) serta perilaku repetitif atau kepekaan sensori yang sangat memengaruhi fungsi harian sehingga memerlukan terapi intensif dan AAC."@id .
@@ -7550,13 +7550,13 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :DevelopmentalDelay skos:definition "Keterlambatan perkembangan adalah kondisi ketika anak belum mencapai satu atau beberapa tonggak perkembangan (motorik, bahasa, kognitif, atau sosial) sesuai batas usianya. Pemantauan rutin KPSP/SDIDTK dan stimulasi dini sangat penting untuk mengejar ketertinggalan."@id .
 :GlobalDevelopmentalDelay skos:definition "Global Developmental Delay (GDD) adalah diagnosis sementara bagi anak usia di bawah 5 tahun yang mengalami keterlambatan bermakna pada minimal dua bidang perkembangan sekaligus (misalnya motorik kasar, bicara, kognitif, dan bantu diri). Anak dengan GDD perlu evaluasi dokter tumbuh kembang untuk mencari penyebab dan memulai intervensi dini."@id .
 :DevelopmentalCoordinationDisorder skos:definition "Developmental Coordination Disorder (DCD / dispraksia) adalah gangguan koordinasi gerak yang membuat anak tampak sangat canggung, sering jatuh, serta kesulitan dalam aktivitas motorik seperti mengikat tali sepatu, menulis, atau menangkap bola meski tidak ada kelumpuhan otot."@id .
-:GeneticAndChromosomalCondition skos:definition "Kelompok kondisi bawaan yang disebabkan oleh perubahan pada gen tunggal, sebagian kromosom, atau jumlah kromosom sejak pembuahan. Sebagian kondisi memiliki ciri fisik khas dan memengaruhi tumbuh kembang sehingga perlu pemantauan dokter genetika/anak secara terpadu."@id .
+:GeneticAndChromosomalCondition skos:definition "Kelompok kondisi bawaan yang disebabkan oleh perubahan pada gen tunggal, sebagian kromosom, atau jumlah kromosom sejak pembuahan. Sebagian kondisi memiliki ciri fisik khas dan memengaruhi tumbuh kembang sehingga perlu pemantauan dokter spesialis anak maupun genetika secara terpadu."@id .
 :ChromosomalCondition skos:definition "Kondisi genetik yang disebabkan oleh kelebihan, kekurangan, atau perubahan susunan kromosom tubuh (seperti trisomi 21 atau kelainan kromosom seks X/Y)."@id .
-:DownSyndrome skos:definition "Sindrom Down (Trisomi 21) adalah kondisi kromosom bawaan akibat adanya salinan tambahan pada kromosom 21. Anak umumnya memiliki ciri wajah khas, tonus otot lebih lemas (hipotonia), serta keterlambatan perkembangan kognitif dan bicara ringan-sedang; dengan stimulasi dini dan pemantauan kesehatan rutin (jantung, tiroid, pendengaran), anak dapat tumbuh ceria dan berdaya."@id .
+:DownSyndrome skos:definition "Sindrom Down (Trisomi 21) adalah kondisi kromosom bawaan akibat adanya salinan tambahan pada kromosom 21. Anak umumnya memiliki ciri wajah khas, tonus otot lebih lemas (hipotonia), serta keterlambatan perkembangan kognitif dan bicara ringan hingga sedang; dengan stimulasi dini dan pemantauan kesehatan rutin (jantung, tiroid, pendengaran), anak dapat tumbuh ceria dan berdaya."@id .
 :TurnerSyndrome skos:definition "Sindrom Turner adalah kondisi kromosom yang hanya terjadi pada anak perempuan akibat hilangnya sebagian atau seluruh satu kromosom X. Ciri utamanya meliputi perawakan pendek, keterlambatan pubertas, kadang leher berselaput dan kesulitan visuospasial/matematika, sementara kemampuan bahasa umumnya baik; terapi hormon pertumbuhan sangat membantu."@id .
 :KlinefelterSyndrome skos:definition "Sindrom Klinefelter adalah kondisi kromosom yang hanya terjadi pada anak laki-laki akibat memiliki kromosom X tambahan (47,XXY). Anak sering bertubuh tinggi kurus dengan tungkai panjang, pubertas terlambat, serta kadang mengalami keterlambatan bicara atau kesulitan membaca ringan yang dapat dibantu terapi wicara dan dukungan belajar."@id .
 :GeneticDisorder skos:definition "Kelainan bawaan akibat perubahan (mutasi atau delesi) pada gen spesifik tertentu yang memengaruhi perkembangan otak, otot, metabolisme, atau ciri fisik anak."@id .
-:FragileXSyndrome skos:definition "Sindrom Fragile X adalah kelainan genetik terkait kromosom X (gen FMR1) yang merupakan penyebab keturunan paling umum dari disabilitas intelektual dan gejala mirip autisme, terutama lebih berat pada anak laki-laki. Anak sering menunjukkan kecemasan sosial, hiperaktivitas, telinga/wajah agak panjang, serta keterlambatan bicara."@id .
+:FragileXSyndrome skos:definition "Sindrom Fragile X adalah kondisi bawaan akibat perubahan pada kromosom X (gen FMR1) yang menjadi salah satu penyebab keturunan paling umum dari hambatan belajar dan perilaku mirip autisme, dan umumnya tampak lebih jelas pada anak laki-laki. Pada kondisi ini, anak sering menunjukkan rasa cemas saat bersosialisasi, perilaku sangat aktif, keterlambatan bicara, serta ciri wajah atau telinga yang tampak agak memanjang."@id .
 :PraderWilliSyndrome skos:definition "Sindrom Prader-Willi adalah kelainan genetik langka (kromosom 15) yang pada masa bayi ditandai otot sangat lemas dan sulit menyusu, lalu berubah pada usia balita menjadi rasa lapar terus-menerus (hiperfagia) yang berisiko obesitas berat. Pengaturan pola makan ketat dan terapi hormon pertumbuhan sangat penting."@id .
 :RettSyndrome skos:definition "Sindrom Rett adalah gangguan perkembangan saraf genetik langka (gen MECP2) yang hampir seluruhnya terjadi pada anak perempuan. Setelah tampak berkembang normal pada 6-18 bulan pertama, anak mengalami regresi cepat: kehilangan kemampuan bicara dan guna tangan bermakna, digantikan gerakan meremas tangan berulang (hand wringing)."@id .
 :WilliamsSyndrome skos:definition "Sindrom Williams adalah kelainan genetik langka (delesi kromosom 7) yang ditandai ciri wajah khas (elfin), sifat sangat ramah berlebihan kepada orang asing, kepekaan tinggi terhadap suara bising, kesulitan visuospasial/berhitung, serta risiko kelainan pembuluh darah jantung yang perlu dipantau."@id .
@@ -7576,8 +7576,8 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :SeizureDisorder skos:definition "Kelompok gangguan aktivitas listrik abnormal mendadak di otak yang menimbulkan episode kejang berulang atau perubahan kesadaran sesaat."@id .
 :Epilepsy skos:definition "Epilepsi adalah kondisi neurologis yang ditandai kecenderungan kejang berulang tanpa pemicu demam atau infeksi akut, baik berupa kelojotan seluruh tubuh maupun hanya tatapan kosong/melamun singkat yang tidak merespons panggilan (kejang absans). Sebagian besar anak epilepsi dapat terkontrol dengan baik menggunakan obat antikejang di bawah pengawasan dokter neurologi anak."@id .
 :BrainDevelopmentCondition skos:definition "Kelompok kondisi yang berkaitan dengan kelainan ukuran kepala, pertumbuhan struktur otak, atau aliran cairan otak sejak masa janin atau bayi."@id .
-:Microcephaly skos:definition "Mikrosefali adalah kondisi lingkar kepala bayi/anak yang jauh lebih kecil dari standar usianya (< -2 SD) akibat pertumbuhan otak yang terhambat (misalnya infeksi prenatal atau faktor genetik). Anak perlu pemantauan berkala karena berisiko mengalami keterlambatan perkembangan atau kejang."@id .
-:Macrocephaly skos:definition "Makrosefali adalah kondisi lingkar kepala anak yang jauh lebih besar dari standar usianya (> +2 SD). Meski sebagian bersifat bawaan keluarga yang jinak, kondisi ini harus dievaluasi dokter untuk menyingkirkan penumpukan cairan otak (hidrosefalus) atau sindrom tertentu."@id .
+:Microcephaly skos:definition "Mikrosefali adalah kondisi lingkar kepala bayi/anak yang jauh lebih kecil dari standar usianya (jauh di bawah batas normal seusianya) akibat pertumbuhan otak yang terhambat (misalnya infeksi prenatal atau faktor genetik). Anak perlu pemantauan berkala karena berisiko mengalami keterlambatan perkembangan atau kejang."@id .
+:Macrocephaly skos:definition "Makrosefali adalah kondisi lingkar kepala anak yang jauh lebih besar dari standar usianya (jauh di atas batas normal seusianya). Meski sebagian bersifat bawaan keluarga yang jinak, kondisi ini harus dievaluasi dokter untuk menyingkirkan penumpukan cairan otak (hidrosefalus) atau sindrom tertentu."@id .
 :Hydrocephalus skos:definition "Hidrosefalus adalah penumpukan cairan serebrospinal berlebih di dalam rongga otak yang dapat meningkatkan tekanan di dalam kepala. Tanda bahayanya meliputi lingkar kepala membesar cepat, ubun-ubun menonjol, muntah menyemprot, dan mata melihat ke bawah; penanganan bedah saraf (seperti VP shunt) segera sangat krusial."@id .
 :TicDisorder skos:definition "Gangguan tic adalah kondisi neurologis yang ditandai gerakan tubuh (motor tic) atau suara (vocal tic) yang muncul tiba-tiba, cepat, berulang, dan di luar kendali sadar anak."@id .
 :TouretteSyndrome skos:definition "Sindrom Tourette adalah gangguan saraf yang ditandai munculnya beberapa gerakan tak disengaja (motor tic seperti berkedip cepat atau mengedikkan bahu) sekaligus minimal satu suara tak disengaja (vocal tic seperti berdehem atau mendengus) yang berlangsung lebih dari 1 tahun sejak sebelum usia 18 tahun. Tic bukan kebiasaan disengaja, sering memburuk saat stres, biasanya mereda menjelang dewasa, dan dapat dikelola dengan terapi perilaku (CBIT) maupun pendampingan dokter."@id .
@@ -7607,8 +7607,8 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 :TraumaRelatedDisorder skos:definition "Kelompok gangguan emosi dan perilaku yang muncul setelah anak mengalami atau menyaksikan peristiwa traumatis, kekerasan, kehilangan berat, atau kejadian yang mengancam keselamatan."@id .
 :PTSD skos:definition "Post-Traumatic Stress Disorder (PTSD) adalah reaksi stres berat yang menetap setelah anak mengalami peristiwa traumatis, ditandai mimpi buruk atau kilas balik (flashback), kewaspadaan berlebihan, mudah terkejut, serta menghindari hal-hal yang mengingatkan pada trauma. Trauma-Focused CBT sangat efektif untuk pemulihan anak."@id .
 :DisruptiveImpulseControlConductDisorder skos:definition "Kelompok gangguan perilaku yang ditandai kesulitan berat mengendalikan emosi marah, perilaku menentang figur otoritas, atau pelanggaran aturan sosial dan hak orang lain secara berulang."@id .
-:OppositionalDefiantDisorder skos:definition "Oppositional Defiant Disorder (ODD / gangguan sikap menentang) adalah pola menetap (>=6 bulan) berupa suasana hati mudah marah/tersinggung, sering berdebat dengan orang dewasa, menolak perintah secara ekstrem, dan menyalahkan orang lain. Pelatihan pola asuh positif (Parent Training) dan terapi perilaku sangat membantu."@id .
-:ConductDisorder skos:definition "Conduct Disorder (gangguan perilaku berat) adalah pola perilaku berulang dan menetap yang melanggar hak dasar orang lain atau norma sosial penting—seperti agresi fisik terhadap orang/hewan, merusak barang, mencuri, merundung, atau kabur dari rumah. Memerlukan intervensi komprehensif dari psikiater/psikolog anak dan sekolah."@id .
+:OppositionalDefiantDisorder skos:definition "Oppositional Defiant Disorder (ODD atau gangguan sikap menentang) adalah pola perilaku yang menetap selama minimal 6 bulan, di mana anak tampak sering mudah marah atau tersinggung, kerap berdebat dengan orang dewasa, menolak mengikuti aturan secara ekstrem, serta cenderung menyalahkan orang lain atas kesalahannya. Pelatihan pola asuh positif (Parent Training) dan terapi perilaku sangat membantu."@id .
+:ConductDisorder skos:definition "Conduct Disorder (gangguan perilaku berat) adalah pola perilaku berulang dan menetap yang melanggar hak dasar orang lain atau norma sosial penting—seperti agresi fisik terhadap orang/hewan, merusak barang, mencuri, merundung, atau kabur dari rumah. Memerlukan intervensi komprehensif dari psikiater maupun psikolog anak dan sekolah."@id .
 :MultipleDisability skos:definition "Disabilitas ganda adalah kondisi ketika anak mengalami dua atau lebih ragam disabilitas secara bersamaan (contohnya tunanetra-tuli atau Cerebral Palsy disertai disabilitas intelektual) sehingga membutuhkan dukungan medis, terapi, dan pendidikan individual yang terkoordinasi."@id .
 :childName rdfs:label "child name"@en .
 :childName skos:altLabel "nama anak"@id .
@@ -7627,13 +7627,13 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 [ a swrl:Imp ; rdfs:label "SWRL_R05_Emergency_Hallucination" ; rdfs:comment "Halusinasi akut (Sign_P38) memicu urgensi Emergency."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_P38 ] ) ; swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Emergency ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R06_Urgent_Regression" ; rdfs:comment "Regresi kemampuan (Sign_K6) memicu urgensi Urgent."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K6 ] ) ; swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R07_Urgent_SevereWithdrawal" ; rdfs:comment "Penarikan diri drastis/gejala psikotik (Sign_P7) memicu urgensi Urgent."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_P7 ] ) ; swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R08_Urgent_PersistentToeWalking" ; rdfs:comment "Jalan jinjit persisten (Sign_F8) pada usia >=24 bulan memicu PersistentToeWalkingCase dan urgensi Urgent untuk evaluasi ortopedi."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F8 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "24"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PersistentToeWalkingCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R08_Urgent_PersistentToeWalking" ; rdfs:comment "Jalan jinjit persisten (Sign_F8) pada usia minimal 24 bulan memicu PersistentToeWalkingCase dan urgensi Urgent untuk evaluasi ortopedi."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F8 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "24"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PersistentToeWalkingCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R09_Urgent_Clubfoot" ; rdfs:comment "Deformitas kaki clubfoot/CTEV (Sign_F19) memicu urgensi Urgent untuk koreksi ortopedi dini."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F19 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedClubfoot ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R10_MultiSign_Multidisciplinary" ; rdfs:comment "Kasus dengan >=3 tanda teramati (MultiSignCase) memerlukan tinjauan multidisiplin."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :MultiSignCase ; swrl:argument1 :var_c ] ) ; swrl:head ( [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :needsMultidisciplinaryReview ; swrl:argument1 :var_c ; swrl:argument2 "true"^^xsd:boolean ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R11_DelayedWalking_18m" ; rdfs:comment "Anak usia >=18 bulan yang belum mampu berjalan (Sign_F7) diklasifikasikan DelayedWalkingCase dengan urgensi Urgent."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F7 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "18"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :DelayedWalkingCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R12_DelayedSpeech_24m_6mDur" ; rdfs:comment "Anak usia >=24 bulan dengan bicara terlambat (Sign_K1) berlangsung >=6 bulan memicu DelayedSpeechCase dan rujukan BERA."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K1 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "24"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :symptomDurationMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_d ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_d "6"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :DelayedSpeechCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_BERA ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R13_ADHD_OnsetElapsed" ; rdfs:comment "Deteksi ADHD termasuk yang baru disadari di usia remaja (misal 15 th): gejala B5+B19 dengan onset <144 bln (12 th), selisih usia-onset >=6 bln, dan >=2 setting."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B5 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B19 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :onsetAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_o ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_o "144"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:subtract ; swrl:arguments ( :var_elapsed :var_a :var_o ) ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_elapsed "6"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :observedSettingsCount ; swrl:argument1 :var_c ; swrl:argument2 :var_n ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_n "2"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedADHDInattentive ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Routine ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_Vanderbilt ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R14_Dyslexia_UnderAge_MonitorOnly" ; rdfs:comment "Kesulitan membaca (Sign_B1) pada anak usia <72 bulan (6 tahun) belum ditegakkan disleksia -> MonitorOnlyCase + Monitor."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B1 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_a "72"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :MonitorOnlyCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Monitor ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_KPSP ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R10_MultiSign_Multidisciplinary" ; rdfs:comment "Kasus dengan minimal 3 tanda teramati (MultiSignCase) memerlukan tinjauan multidisiplin."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :MultiSignCase ; swrl:argument1 :var_c ] ) ; swrl:head ( [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :needsMultidisciplinaryReview ; swrl:argument1 :var_c ; swrl:argument2 "true"^^xsd:boolean ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R11_DelayedWalking_18m" ; rdfs:comment "Anak usia minimal 18 bulan yang belum mampu berjalan (Sign_F7) diklasifikasikan DelayedWalkingCase dengan urgensi Urgent."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F7 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "18"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :DelayedWalkingCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R12_DelayedSpeech_24m_6mDur" ; rdfs:comment "Anak usia minimal 24 bulan dengan bicara terlambat (Sign_K1) berlangsung minimal 6 bulan memicu DelayedSpeechCase dan rujukan BERA."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K1 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "24"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :symptomDurationMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_d ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_d "6"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :DelayedSpeechCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_BERA ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R13_ADHD_OnsetElapsed" ; rdfs:comment "Deteksi ADHD termasuk yang baru disadari di usia remaja (misal 15 th): gejala B5+B19 dengan onset di bawah 144 bln (12 th), selisih usia-onset minimal 6 bln, dan minimal 2 setting."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B5 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B19 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :onsetAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_o ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_o "144"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:subtract ; swrl:arguments ( :var_elapsed :var_a :var_o ) ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_elapsed "6"^^xsd:integer ) ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :observedSettingsCount ; swrl:argument1 :var_c ; swrl:argument2 :var_n ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_n "2"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedADHDInattentive ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Routine ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_Vanderbilt ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R14_Dyslexia_UnderAge_MonitorOnly" ; rdfs:comment "Kesulitan membaca (Sign_B1) pada anak usia di bawah 72 bulan (6 tahun) belum ditegakkan disleksia -> MonitorOnlyCase + Monitor."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B1 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_a "72"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :MonitorOnlyCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Monitor ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_KPSP ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R15_ADHD_SingleSetting_NeedsObservation" ; rdfs:comment "Tanda ADHD (B5+P1) yang baru teramati di <2 setting -> NeedsMoreObservationCase + Monitor."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B5 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_P1 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :observedSettingsCount ; swrl:argument1 :var_c ; swrl:argument2 :var_n ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :var_n "2"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :NeedsMoreObservationCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Monitor ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R16_ASD_MCHAT_AgeWindow" ; rdfs:comment "Anak usia 16-30 bulan dengan bicara terlambat (K1) dan kontak mata minim (K3) direkomendasikan skrining M-CHAT-R/F."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K1 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K3 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :patientAgeMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_a ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_a "16"^^xsd:integer ) ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :var_a "30"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_MCHATRF ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R17_ASD_HearingExclusion_BERA" ; rdfs:comment "Aturan keamanan diagnosis banding: SuspectedASD yang juga tidak merespons suara (Sign_S1) wajib pemeriksaan BERA untuk menyingkirkan tuli terlebih dahulu."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedASD ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_S1 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :NeedsHearingExclusionCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_BERA ] ) ] .
@@ -7641,7 +7641,7 @@ oboInOwl:hasDbXref a owl:AnnotationProperty .
 [ a swrl:Imp ; rdfs:label "SWRL_R19_PerinatalRisk_MotorDelay" ; rdfs:comment "Anak dengan faktor risiko perinatal (prematur/BBLR/asfiksia/ikterus) dan keterlambatan motorik (Sign_F1) memicu HighRiskInfantCase, Urgent, dan GMA."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :childHasRiskFactor ; swrl:argument1 :var_c ; swrl:argument2 :var_rf ] [ a swrl:ClassAtom ; swrl:classPredicate :PerinatalFactor ; swrl:argument1 :var_rf ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F1 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :HighRiskInfantCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_GMA ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R20_SexFemale_TurnerSyndrome" ; rdfs:comment "Anak perempuan (Sex_Female) dengan gangguan pertumbuhan/pubertas (F40) dan ciri genetik khas (F35) memicu SuspectedTurnerSyndrome dan Karyotyping."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasSex ; swrl:argument1 :var_c ; swrl:argument2 :Sex_Female ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F40 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F35 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedTurnerSyndrome ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_Karyotyping ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R21_SexMale_KlinefelterSyndrome" ; rdfs:comment "Anak laki-laki (Sex_Male) dengan postur khas (F40) serta hambatan bicara/baca (K1+B1) memicu SuspectedKlinefelterSyndrome dan Karyotyping."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasSex ; swrl:argument1 :var_c ; swrl:argument2 :Sex_Male ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F40 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K1 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B1 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedKlinefelterSyndrome ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_Karyotyping ] ) ] .
-[ a swrl:Imp ; rdfs:label "SWRL_R22_Tourette_12m" ; rdfs:comment "Motor tic (F28) + vocal tic (K15) berlangsung >=12 bulan memicu SuspectedTouretteSyndrome, urgensi Routine, dan evaluasi YGTSS."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F28 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K15 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :symptomDurationMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_d ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_d "12"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedTouretteSyndrome ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Routine ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_YGTSS ] ) ] .
+[ a swrl:Imp ; rdfs:label "SWRL_R22_Tourette_12m" ; rdfs:comment "Motor tic (F28) + vocal tic (K15) berlangsung minimal 12 bulan memicu SuspectedTouretteSyndrome, urgensi Routine, dan evaluasi YGTSS."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F28 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_K15 ] [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :symptomDurationMonths ; swrl:argument1 :var_c ; swrl:argument2 :var_d ] [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :var_d "12"^^xsd:integer ) ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedTouretteSyndrome ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Routine ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_YGTSS ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R23_ADHD_AbsenceSeizureExclusion" ; rdfs:comment "Keamanan klinis: sulit fokus (B5) + tatapan kosong mendadak tak bisa dipanggil (F38) wajib singkirkan epilepsi absans lewat EEG sebelum label ADHD."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :ChildCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_B5 ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F38 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :NeedsSeizureExclusionCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_EEG ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R24_Dyslexia_VisionExclusion" ; rdfs:comment "Keamanan klinis: SuspectedDyslexia yang disertai tanda gangguan penglihatan (S2) wajib periksa tajam penglihatan/refraksi mata terlebih dahulu."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedDyslexia ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_S2 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :NeedsVisionExclusionCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :recommendsAssessment ; swrl:argument1 :var_c ; swrl:argument2 :Inst_VisualAcuity ] ) ] .
 [ a swrl:Imp ; rdfs:label "SWRL_R25_ToeWalking_Gowers_DMD" ; rdfs:comment "Keamanan klinis: jalan jinjit persisten (PersistentToeWalkingCase) disertai Gowers sign (F15) mengarah kuat ke dugaan Distrofi Otot (DMD) dengan urgensi Urgent."@id ; swrl:body ( [ a swrl:ClassAtom ; swrl:classPredicate :PersistentToeWalkingCase ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasObservedSign ; swrl:argument1 :var_c ; swrl:argument2 :Sign_F15 ] ) ; swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuspectedMuscularDystrophy ; swrl:argument1 :var_c ] [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasUrgency ; swrl:argument1 :var_c ; swrl:argument2 :Urgency_Urgent ] ) ] .

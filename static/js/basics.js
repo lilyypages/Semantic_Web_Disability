@@ -87,6 +87,14 @@
     return { yes, maybe, totalPositive: yes + maybe };
   }
 
+  function isAgeAppropriate(sign) {
+    if (sign.milestone_max_age_months !== null && sign.milestone_max_age_months !== undefined) {
+      // Sembunyikan pertanyaan yang batas usianya masih jauh di atas usia anak saat ini
+      return childAgeMonths >= sign.milestone_max_age_months - 12;
+    }
+    return true;
+  }
+
   function renderConcernGate() {
     concernGrid.innerHTML = categories
       .map((cat) => {
@@ -96,12 +104,13 @@
           desc: "Pilih bidang ini untuk melihat pertanyaan terkait.",
         };
         const isSel = selectedAreas.has(cat.category_id);
+        const ageCount = cat.signs.filter(isAgeAppropriate).length;
         return `
           <button type="button" class="concern-card ${isSel ? "selected" : ""}" data-cat="${escapeHtml(cat.category_id)}">
             <span class="concern-icon">${iconHtml(meta.icon)}</span>
             <span class="concern-title">${escapeHtml(meta.title)}</span>
             <span class="concern-desc">${escapeHtml(meta.desc)}</span>
-            <span class="concern-count">${cat.signs.length} pertanyaan (${Math.ceil(cat.signs.length / PAGE_SIZE)} halaman)</span>
+            <span class="concern-count">${ageCount} pertanyaan sesuai usia (${Math.max(1, Math.ceil(ageCount / PAGE_SIZE))} halaman)</span>
           </button>
         `;
       })
@@ -117,7 +126,7 @@
         startQuizBtn.disabled = selectedAreas.size === 0;
         const estQ = categories
           .filter((c) => selectedAreas.has(c.category_id))
-          .reduce((acc, c) => acc + c.signs.length, 0);
+          .reduce((acc, c) => acc + c.signs.filter(isAgeAppropriate).length, 0);
         startQuizBtn.textContent = selectedAreas.size
           ? `Mulai Jawab (±${estQ + PRIORITY_SAFETY_CODES.length} Pertanyaan Bertahap) →`
           : "Mulai Jawab Pertanyaan →";
@@ -159,7 +168,7 @@
       if (!selectedAreas.has(cat.category_id)) continue;
       const meta = AREA_META[cat.category_id] || { title: cat.category_label_id || cat.category_label };
       const remaining = cat.signs
-        .filter((s) => !seen.has(s.code))
+        .filter((s) => !seen.has(s.code) && isAgeAppropriate(s))
         .slice()
         .sort((a, b) => agePriorityScore(b) - agePriorityScore(a));
       remaining.forEach((s) => seen.add(s.code));
@@ -176,6 +185,20 @@
     }
   }
 
+  function formatQuestionText(rawDef) {
+    let text = String(rawDef || "").trim();
+    // Hapus catatan internal seperti (RED FLAG, rujuk segera) dari teks pertanyaan
+    text = text.replace(/\s*\(RED FLAG[^)]*\)/gi, "").trim();
+    // Ubah "Regresi: kehilangan..." menjadi kalimat yang lebih natural
+    text = text.replace(/^Regresi:\s*/i, "kemunduran atau hilangnya ");
+    // Huruf pertama jadi kecil jika disambung setelah "Apakah anak mengalami / menunjukkan"
+    if (text.length > 1) {
+      text = text.charAt(0).toLowerCase() + text.slice(1);
+    }
+    text = text.replace(/[?.!]+$/, "");
+    return `Apakah anak mengalami atau menunjukkan ${text}?`;
+  }
+
   function renderQuestionRowHtml(s, numLabel) {
     const ans = answers[s.code] || "";
     const rowCls = ans === "yes" ? "ans-yes" : ans === "maybe" ? "ans-maybe" : ans === "no" ? "ans-no" : "";
@@ -190,7 +213,7 @@
           <span class="sign-code">${escapeHtml(numLabel)}</span>
           ${badges.join("")}
         </div>
-        <p class="quiz-q-text">Apakah anak menunjukkan hal ini: <b>${escapeHtml(s.definition)}</b>?</p>
+        <p class="quiz-q-text">${escapeHtml(formatQuestionText(s.definition))}</p>
         <div class="tri-group">
           <button type="button" class="tri-btn yes ${ans === "yes" ? "active" : ""}" data-ans="yes">${iconHtml("check")} Ya, Jelas</button>
           <button type="button" class="tri-btn maybe ${ans === "maybe" ? "active" : ""}" data-ans="maybe">${iconHtml("help-circle")} Kadang / Ragu</button>
