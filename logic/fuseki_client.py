@@ -918,6 +918,20 @@ def _local_fetch_condition_detail(cid: str) -> dict[str, Any] | None:
         out.sort(key=lambda x: x["label"])
         return out
 
+    subconditions = []
+    for sub in idx.subclasses.get(cond, ()):
+        if sub == idx.NS.StrongSignProfileCondition:
+            continue
+        sub_id = strip_base_iri(str(sub))
+        sub_signs = len(idx.condition_core_signs.get(sub, set()) | idx.condition_supp_signs.get(sub, set()))
+        subconditions.append({
+            "id": sub_id,
+            "label": idx.get_label(sub) or sub_id,
+            "definition": idx.definitions[sub][0] if idx.definitions.get(sub) else "",
+            "sign_count": sub_signs,
+        })
+    subconditions.sort(key=lambda x: x["label"])
+
     detail = {
         "id": cid,
         "label": idx.get_label(cond) or cid,
@@ -932,6 +946,7 @@ def _local_fetch_condition_detail(cid: str) -> dict[str, Any] | None:
         "core_signs": core_signs,
         "supporting_signs": supp_signs,
         "total_signs": len(core_signs) + len(supp_signs),
+        "subconditions": subconditions,
         "care_pathway": care_pathway,
         "differential_diagnoses": _build_rel_list(ddx_targets),
         "comorbidities": _build_rel_list(comorb_targets),
@@ -1087,6 +1102,32 @@ def fetch_condition_detail(condition_id: str) -> tuple[dict[str, Any] | None, st
                     seen_comorb.add(tid)
                     comorb_list.append(entry)
 
+            sub_q = f"""
+            SELECT ?sub (SAMPLE(?sLbl) AS ?label) (SAMPLE(?sDef) AS ?definition) (COUNT(DISTINCT ?s) AS ?signCount)
+            WHERE {{
+              ?sub rdfs:subClassOf :{cid} .
+              FILTER(?sub != :{cid} && ?sub != :StrongSignProfileCondition)
+              OPTIONAL {{ ?sub rdfs:label ?sLbl . }}
+              OPTIONAL {{ ?sub skos:definition ?sDef . }}
+              OPTIONAL {{
+                ?sub rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ?sp ; owl:hasValue ?s ] .
+                FILTER(?sp IN (:hasCoreSign, :hasSupportingSign))
+              }}
+            }}
+            GROUP BY ?sub
+            """
+            sub_rows = _run_fuseki_select(sub_q)
+            subconditions = [
+                {
+                    "id": strip_base_iri(sr.get("sub")),
+                    "label": sr.get("label") or strip_base_iri(sr.get("sub")),
+                    "definition": sr.get("definition", ""),
+                    "sign_count": int(sr.get("signCount", "0")),
+                }
+                for sr in sub_rows
+            ]
+            subconditions.sort(key=lambda x: x["label"])
+
             detail = {
                 "id": cid,
                 "label": r.get("namaInggris") or cid,
@@ -1101,6 +1142,7 @@ def fetch_condition_detail(condition_id: str) -> tuple[dict[str, Any] | None, st
                 "core_signs": core_signs,
                 "supporting_signs": supp_signs,
                 "total_signs": len(core_signs) + len(supp_signs),
+                "subconditions": subconditions,
                 "care_pathway": care_pathway,
                 "differential_diagnoses": ddx_list,
                 "comorbidities": comorb_list,
