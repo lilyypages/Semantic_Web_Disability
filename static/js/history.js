@@ -1,5 +1,5 @@
 (async function () {
-  const { apiGet, apiDelete, apiUrl, escapeHtml, urgencyBadgeHtml, formatAgeMonths } = window.KindredAPI;
+  const { apiGet, apiPost, apiUrl, escapeHtml, urgencyBadgeHtml, formatAgeMonths } = window.KindredAPI;
 
   const listEl = document.getElementById("historyList");
   const sourceEl = document.getElementById("historySource");
@@ -73,32 +73,39 @@
 
       const caseMap = new Map(cases.map((c) => [c.case_id, c]));
       listEl.querySelectorAll("[data-detail]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const c = caseMap.get(btn.dataset.detail);
           if (!c) return;
-          const sexNorm = String(c.sex || "").toLowerCase().includes("female") || String(c.sex || "").toLowerCase().includes("perempuan")
-            ? "Female"
-            : String(c.sex || "").toLowerCase().includes("male") || String(c.sex || "").toLowerCase().includes("laki")
-            ? "Male"
-            : null;
-          const profile = {
-            child_name: c.child_name || c.case_id,
-            sex: sexNorm,
-            age_months: c.age_months ?? 36,
-            onset_age_months: c.onset_age_months ?? null,
-            duration_months: c.duration_months ?? null,
-            gestational_age_weeks: c.gestational_age_weeks ?? null,
-            settings_count: c.settings_count ?? 1,
-            risk_factors: [],
-            save_to_ontology: false,
-          };
-          const answers = {};
-          (c.observed_signs || []).forEach((code) => {
-            answers[code] = "yes";
-          });
-          sessionStorage.setItem("kindred_profile", JSON.stringify(profile));
-          sessionStorage.setItem("kindred_quiz_answers", JSON.stringify(answers));
-          window.location.href = "results.html";
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Memuat...";
+          try {
+            const sexNorm = String(c.sex || "").toLowerCase().includes("female") || String(c.sex || "").toLowerCase().includes("perempuan")
+              ? "Female"
+              : String(c.sex || "").toLowerCase().includes("male") || String(c.sex || "").toLowerCase().includes("laki")
+              ? "Male"
+              : null;
+            const payload = {
+              child_name: c.child_name || c.case_id,
+              sex: sexNorm,
+              age_months: c.age_months ?? 36,
+              onset_age_months: c.onset_age_months ?? null,
+              duration_months: c.duration_months ?? null,
+              gestational_age_weeks: c.gestational_age_weeks ?? null,
+              settings_count: c.settings_count ?? 1,
+              observed_signs: c.observed_signs || [],
+              possible_signs: [],
+              risk_factors: [],
+              save_to_ontology: false,
+            };
+            const res = await apiPost("/api/analyze", payload);
+            sessionStorage.setItem("kindred_last_result", JSON.stringify(res));
+            window.location.href = "results.html";
+          } catch (err) {
+            alert("Gagal memuat detail hasil: " + err.message);
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
         });
       });
     } catch (err) {
