@@ -19,6 +19,10 @@ FUSEKI_BASE_URL = os.getenv("FUSEKI_URL", "http://localhost:3030").rstrip("/")
 FUSEKI_DATASET = os.getenv("FUSEKI_DATASET", "abk")
 IS_VERCEL = bool(os.getenv("VERCEL"))
 
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
+SUPABASE_TABLE = os.getenv("SUPABASE_TABLE", "child_cases")
+
 SPARQL_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/sparql"
 UPDATE_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/update"
 DATA_ENDPOINT = f"{FUSEKI_BASE_URL}/{FUSEKI_DATASET}/data"
@@ -144,6 +148,86 @@ def _patch_rdflib_distinct_unbound() -> None:
     _rdflib_patched = True
 
 
+def _supabase_enabled() -> bool:
+    return bool(SUPABASE_URL and SUPABASE_KEY)
+
+
+def _supabase_headers() -> dict[str, str]:
+    return {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "Content-Type": "application/json",
+    }
+
+
+def _supabase_ttl_header() -> str:
+    return (
+        f"@prefix : <{BASE_IRI}> .\n"
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
+        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+        "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n"
+        "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n"
+    )
+
+
+def _supabase_insert_case(case_id: str, triples_text: str) -> bool:
+    if not _supabase_enabled():
+        return False
+    try:
+        resp = httpx.post(
+            f"{SUPABASE_URL}/rest/v1/{SUPABASE_TABLE}",
+            headers={**_supabase_headers(), "Prefer": "return=minimal"},
+            json={"case_id": case_id, "turtle_triples": triples_text},
+            timeout=6.0,
+        )
+        resp.raise_for_status()
+        return True
+    except Exception:
+        return False
+
+
+def _supabase_fetch_cases_ttl() -> str:
+    if not _supabase_enabled():
+        return ""
+    try:
+        resp = httpx.get(
+            f"{SUPABASE_URL}/rest/v1/{SUPABASE_TABLE}",
+            headers=_supabase_headers(),
+            params={"select": "case_id,turtle_triples", "order": "created_at.asc"},
+            timeout=8.0,
+        )
+        resp.raise_for_status()
+        rows = resp.json() or []
+        if not rows:
+            return ""
+        parts = [_supabase_ttl_header()]
+        for row in rows:
+            cid = row.get("case_id", "")
+            body = row.get("turtle_triples", "")
+            if body:
+                parts.append(f"# --- {cid} ---\n{body}\n")
+        return "\n".join(parts)
+    except Exception:
+        return ""
+
+
+def _supabase_delete_case(case_id: str) -> bool:
+    if not _supabase_enabled():
+        return False
+    try:
+        resp = httpx.delete(
+            f"{SUPABASE_URL}/rest/v1/{SUPABASE_TABLE}",
+            headers=_supabase_headers(),
+            params={"case_id": f"eq.{case_id}"},
+            timeout=6.0,
+        )
+        resp.raise_for_status()
+        return True
+    except Exception:
+        return False
+
+
 def _get_local_graph():
     """Muat graf lokal rdflib sekali secara thread-safe sebagai fallback bila Fuseki tidak aktif."""
     global _local_graph
@@ -168,6 +252,13 @@ def _get_local_graph():
                 g.parse(str(HISTORY_TTL_PATH), format="turtle")
             except Exception:
                 pass
+        if _supabase_enabled():
+            supa_ttl = _supabase_fetch_cases_ttl()
+            if supa_ttl:
+                try:
+                    g.parse(data=supa_ttl, format="turtle")
+                except Exception:
+                    pass
         _local_graph = g
         return _local_graph
 
@@ -1707,6 +1798,8 @@ def save_child_case_to_ontology(
 
     # Backup permanen ke ontology/cases_history.ttl agar bisa dibuka langsung di Protégé juga!
     _append_to_history_ttl(case_id, triples)
+    if _supabase_insert_case(case_id, "\n".join(triples)):
+        storage_mode = f"{storage_mode}+supabase"
 
     return {
         "case_id": case_id,
@@ -1946,6 +2039,7 @@ def delete_case_from_ontology(case_id: str) -> str:
     cid = sanitize_local_name(case_id)
     if not cid.startswith("Child_Web_"):
         raise ValueError("Hanya kasus riwayat input pengguna (Child_Web_*) yang boleh dihapus.")
+    _supabase_delete_case(cid)
     return run_sparql_update(f"DELETE WHERE {{ :{cid} ?p ?o . }}")
 
 
@@ -1966,10 +2060,15 @@ def export_ontology_turtle() -> tuple[str, str]:
 
     base_ttl = TTL_PATH.read_text(encoding="utf-8") if TTL_PATH.exists() else ""
     hist_ttl = HISTORY_TTL_PATH.read_text(encoding="utf-8") if HISTORY_TTL_PATH.exists() else ""
-    if hist_ttl:
-        # Strip duplicate @prefix lines from history file before concatenating
-        hist_body = "\n".join(
-            line for line in hist_ttl.splitlines() if not line.startswith("@prefix")
-        )
-        return base_ttl + "\n\n# === USER CASE HISTORY ===\n" + hist_body, "local_files"
+    supa_ttl = _supabase_fetch_cases_ttl() if _supabase_enabled() else ""
+    extra_parts = []
+    for raw in (hist_ttl, supa_ttl):
+        if raw:
+            body = "\n".join(
+                line for line in raw.splitlines() if not line.startswith("@prefix")
+            )
+            if body.strip():
+                extra_parts.append(body)
+    if extra_parts:
+        return base_ttl + "\n\n# === USER CASE HISTORY ===\n" + "\n".join(extra_parts), "local_files"
     return base_ttl, "local_files"
