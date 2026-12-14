@@ -33,9 +33,7 @@
           const typeBadge = c.is_user_case
             ? `<span class="chip green">Input Web Baru</span>`
             : `<span class="chip">Kasus Uji Bawaan</span>`;
-          const delBtn = c.is_user_case
-            ? `<button type="button" class="btn sm outline" data-del="${escapeHtml(c.case_id)}" style="color:#b42318;border-color:#fecdca">Hapus</button>`
-            : "";
+          const detailBtn = `<button type="button" class="btn sm outline" data-detail="${escapeHtml(c.case_id)}">Detail Hasil →</button>`;
           const metaParts = [
             `ID: <code>:${escapeHtml(c.case_id)}</code>`,
             c.sex ? `Sex: <b>${escapeHtml(c.sex)}</b>` : null,
@@ -56,7 +54,7 @@
                   </div>
                   <h3 style="font-size:20px">${escapeHtml(c.child_name)}</h3>
                 </div>
-                <div>${delBtn}</div>
+                <div>${detailBtn}</div>
               </div>
 
               <div class="history-meta">${metaParts.map((m) => `<span>${m}</span>`).join("")}</div>
@@ -73,16 +71,34 @@
         })
         .join("");
 
-      listEl.querySelectorAll("[data-del]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const cid = btn.dataset.del;
-          if (!confirm(`Hapus kasus riwayat ${cid} dari Fuseki?`)) return;
-          try {
-            await apiDelete(`/api/history/${encodeURIComponent(cid)}`);
-            loadHistory();
-          } catch (err) {
-            alert("Gagal menghapus: " + err.message);
-          }
+      const caseMap = new Map(cases.map((c) => [c.case_id, c]));
+      listEl.querySelectorAll("[data-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = caseMap.get(btn.dataset.detail);
+          if (!c) return;
+          const sexNorm = String(c.sex || "").toLowerCase().includes("female") || String(c.sex || "").toLowerCase().includes("perempuan")
+            ? "Female"
+            : String(c.sex || "").toLowerCase().includes("male") || String(c.sex || "").toLowerCase().includes("laki")
+            ? "Male"
+            : null;
+          const profile = {
+            child_name: c.child_name || c.case_id,
+            sex: sexNorm,
+            age_months: c.age_months ?? 36,
+            onset_age_months: c.onset_age_months ?? null,
+            duration_months: c.duration_months ?? null,
+            gestational_age_weeks: c.gestational_age_weeks ?? null,
+            settings_count: c.settings_count ?? 1,
+            risk_factors: [],
+            save_to_ontology: false,
+          };
+          const answers = {};
+          (c.observed_signs || []).forEach((code) => {
+            answers[code] = "yes";
+          });
+          sessionStorage.setItem("kindred_profile", JSON.stringify(profile));
+          sessionStorage.setItem("kindred_quiz_answers", JSON.stringify(answers));
+          window.location.href = "results.html";
         });
       });
     } catch (err) {
