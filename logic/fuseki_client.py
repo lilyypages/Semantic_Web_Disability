@@ -171,9 +171,9 @@ def _supabase_ttl_header() -> str:
     )
 
 
-def _supabase_insert_case(case_id: str, triples_text: str) -> bool:
+def _supabase_insert_case(case_id: str, triples_text: str) -> tuple[bool, str | None]:
     if not _supabase_enabled():
-        return False
+        return False, "SUPABASE_URL/SUPABASE_KEY belum diset"
     try:
         resp = httpx.post(
             f"{SUPABASE_URL}/rest/v1/{SUPABASE_TABLE}",
@@ -182,9 +182,9 @@ def _supabase_insert_case(case_id: str, triples_text: str) -> bool:
             timeout=6.0,
         )
         resp.raise_for_status()
-        return True
-    except Exception:
-        return False
+        return True, None
+    except Exception as exc:
+        return False, str(exc)
 
 
 def _supabase_fetch_cases_ttl() -> str:
@@ -515,6 +515,7 @@ def check_fuseki_health() -> dict[str, Any]:
             "mode": "local_rdflib_fallback",
             "ttl_exists": TTL_PATH.exists(),
             "triples": len(g),
+            "supabase_enabled": _supabase_enabled(),
             "note": err_msg,
         }
     except Exception as exc2:
@@ -1798,8 +1799,11 @@ def save_child_case_to_ontology(
 
     # Backup permanen ke ontology/cases_history.ttl agar bisa dibuka langsung di Protégé juga!
     _append_to_history_ttl(case_id, triples)
-    if _supabase_insert_case(case_id, "\n".join(triples)):
+    supa_ok, supa_err = _supabase_insert_case(case_id, "\n".join(triples))
+    if supa_ok:
         storage_mode = f"{storage_mode}+supabase"
+    elif supa_err:
+        storage_mode = f"{storage_mode} (supabase_err: {supa_err})"
 
     return {
         "case_id": case_id,
