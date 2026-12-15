@@ -1871,7 +1871,13 @@ def _local_fetch_case_history(only_user_cases: bool = False) -> list[dict[str, A
     skip_types = {ns.ChildCase, idx.OWL.NamedIndividual}
 
     items: list[dict[str, Any]] = []
+    supa_ttl = _supabase_fetch_cases_ttl() if _supabase_enabled() else ""
     with _GRAPH_LOCK:
+        if supa_ttl:
+            try:
+                g.parse(data=supa_ttl, format="turtle")
+            except Exception:
+                pass
         child_nodes = list(set(g.subjects(p_type, ns.ChildCase)))
         for ch in child_nodes:
             ch_str = str(ch)
